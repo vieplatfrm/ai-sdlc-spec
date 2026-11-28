@@ -21,3 +21,6 @@ repos:
 audit:
   git_repo:
     repo: vieplatfrm/ai-sdlc-audit
+
+runner:
+  agent_runs: local                # trial: CI starts no role agent (no LLM API cost); run `harness run` / `harness respond` locally
