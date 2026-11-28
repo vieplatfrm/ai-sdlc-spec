@@ -1,0 +1,16 @@
+# Values here override harness/harness.yaml of the pinned harness tag.
+# Maps merge key by key. Lists and scalars replace the default.
+pbi:
+  github:
+    owner: vieplatfrm
+    issue_repo: vieplatfrm/ai-sdlc-spec
+    project:
+      number: 7                    # TODO: set the real org Project number (gap G12)
+
+repos:
+  specs: vieplatfrm/ai-sdlc-spec
+  code: vieplatfrm/ai-sdlc-code1
+
+audit:
+  git_repo:
+    repo: vieplatfrm/ai-sdlc-audit
