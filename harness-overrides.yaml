@@ -5,7 +5,14 @@ pbi:
     owner: vieplatfrm
     issue_repo: vieplatfrm/ai-sdlc-spec
     project:
-      number: 2
+      number: 1                    # org Project "AI-SDLC harness development"
+      status_map:                  # this Project has no Waiting / Needs human options:
+        ready: Ready               # the labels harness:waiting and needs-human carry those states
+        in_progress: In progress
+        waiting: In progress
+        needs_human: In progress
+        in_review: In review
+        done: Done
 
 repos:
   specs: vieplatfrm/ai-sdlc-spec
