@@ -5,7 +5,7 @@ pbi:
     owner: vieplatfrm
     issue_repo: vieplatfrm/ai-sdlc-spec
     project:
-      number: 7                    # TODO: set the real org Project number (gap G12)
+      number: 2
 
 repos:
   specs: vieplatfrm/ai-sdlc-spec
