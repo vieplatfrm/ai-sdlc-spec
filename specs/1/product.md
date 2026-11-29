@@ -2,7 +2,7 @@
 artifact: product
 pbi: 1
 status: approved
-harness_version: 1.3.3
+harness_version: 1.3.4
 template_version: 1.1.0
 upstream: {}
 decisions:
@@ -63,7 +63,15 @@ INVEST check:
 |---|---|---|---|---|---|---|---|
 | US-01 | Yes | Yes | Yes | Yes | Yes | Yes | Page size: see Q3 |
 | US-02 | Yes | Yes | Yes | Yes | Yes | Yes | Detail fields: see Q1 |
-| US-03 | Yes | Yes | Yes | Yes | Yes | Yes | Uses the list from US-01. Category rule: see Q2 |
+| US-03 | Yes | Yes | Yes | Yes | Yes | Yes | Uses the list from US-01. A product can have many categories (Q2) |
+
+User flow (US-01 to US-03):
+
+```text
+[Product list] --choose category--> [Filtered list] --clear filter--> [Product list]
+      |                                   |
+      +--------open product---------------+--> [Product details]
+```
 
 ## Definition of Ready
 - [x] Each story passes INVEST.
@@ -91,8 +99,8 @@ Why it matters: It changes the data model and the filter result.
 | A. One category for each product | Simple filter and data model | Some products fit badly |
 | B. Many categories for each product | More flexible | More complex data model |
 
-Default used: A
-Reviewer action: choose A or B
+Default used: B (reviewer choice in PR #8)
+Reviewer action: set Q2 to B in the front matter decisions
 
 ### Q3. Does the product list show all products on one page?
 Why it matters: A long list can be slow to load and hard to read.
