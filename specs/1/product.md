@@ -2,7 +2,7 @@
 artifact: product
 pbi: 1
 status: approved
-harness_version: 1.3.0
+harness_version: 1.3.3
 template_version: 1.1.0
 upstream: {}
 decisions:
