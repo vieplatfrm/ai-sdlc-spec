@@ -2,14 +2,14 @@
 artifact: product
 pbi: 1
 status: approved
-harness_version: 1.3.4
+harness_version: 1.3.5
 template_version: 1.1.0
 upstream: {}
 decisions:
   Q1: A (default)
-  Q2: A (default)
   Q3: A (default)
   Q4: A (default)
+  Q2: 'B (reviewer manhnd1105, PR #8)'
 template: product
 section_lines:
   User stories: 30
@@ -100,7 +100,7 @@ Why it matters: It changes the data model and the filter result.
 | B. Many categories for each product | More flexible | More complex data model |
 
 Default used: B (reviewer choice in PR #8)
-Reviewer action: set Q2 to B in the front matter decisions
+Reviewer action: none. The reviewer chose B in PR #8.
 
 ### Q3. Does the product list show all products on one page?
 Why it matters: A long list can be slow to load and hard to read.
