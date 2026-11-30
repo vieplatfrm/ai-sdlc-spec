@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="560" viewBox="0 0 1020 560" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 941e19e57026cf508c9fc1697cbc6699d6cfbebd9b5b3499618981d104c8f0de -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1020" height="560" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">User flow: product catalog (US-01 to US-03)</text>
+<rect x="160" y="60" width="200" height="70" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="260.0" y="100.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Product list</text>
+<rect x="680" y="60" width="200" height="70" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="780.0" y="100.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Filtered list</text>
+<rect x="450" y="300" width="200" height="70" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="550.0" y="340.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Product details</text>
+<rect x="100" y="300" width="200" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="200.0" y="335.0" font-size="16" text-anchor="middle" fill="#1e1e1e">&quot;Page not found&quot;</text>
+<rect x="740" y="300" width="240" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="860.0" y="335.0" font-size="16" text-anchor="middle" fill="#1e1e1e">&quot;No products in this category&quot;</text>
+<rect x="450" y="460" width="200" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="550.0" y="495.0" font-size="16" text-anchor="middle" fill="#1e1e1e">&quot;Product not found&quot;</text>
+<line x1="360" y1="85" x2="668.0" y2="85.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="680.0,85.0 668.0,79.0 668.0,91.0" fill="#1e1e1e"/>
+<text x="520" y="75" font-size="13" text-anchor="middle" fill="#1e1e1e">choose category</text>
+<line x1="680" y1="115" x2="372.0" y2="115.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="360.0,115.0 372.0,121.0 372.0,109.0" fill="#1e1e1e"/>
+<text x="520" y="135" font-size="13" text-anchor="middle" fill="#1e1e1e">clear filter (go to page 1)</text>
+<line x1="330" y1="130" x2="472.1" y2="291.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="480.0,300.0 476.6,287.0 467.6,295.0" fill="#1e1e1e"/>
+<text x="360" y="220" font-size="13" text-anchor="end" fill="#1e1e1e">open product</text>
+<line x1="710" y1="130" x2="625.6" y2="289.4" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="620.0,300.0 630.9,292.2 620.3,286.6" fill="#1e1e1e"/>
+<text x="675" y="220" font-size="13" text-anchor="start" fill="#1e1e1e">open product</text>
+<line x1="200" y1="130" x2="200.0" y2="288.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="200.0,300.0 206.0,288.0 194.0,288.0" fill="#1e1e1e"/>
+<text x="190" y="220" font-size="13" text-anchor="end" fill="#1e1e1e">page number &gt; total pages</text>
+<line x1="840" y1="130" x2="840.0" y2="288.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="840.0,300.0 846.0,288.0 834.0,288.0" fill="#1e1e1e"/>
+<text x="850" y="220" font-size="13" text-anchor="start" fill="#1e1e1e">category has 0 products</text>
+<line x1="550" y1="370" x2="550.0" y2="448.0" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="550.0,460.0 556.0,448.0 544.0,448.0" fill="#1e1e1e"/>
+<text x="560" y="420" font-size="13" text-anchor="start" fill="#1e1e1e">product ID does not exist</text>
+<text x="20" y="545" font-size="12" fill="#495057">Blue box: page. Yellow dashed box: message to the shopper.</text></svg>
