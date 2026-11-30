@@ -2,7 +2,7 @@
 artifact: requirements
 pbi: 1
 status: approved
-harness_version: 1.4.0
+harness_version: 1.4.1
 template_version: 1.1.0
 upstream:
   product.md: cf9560e695765fb8e30bcab9863d10f13144331e
