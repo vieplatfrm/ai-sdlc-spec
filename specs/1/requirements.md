@@ -10,6 +10,7 @@ decisions:
   Q1: A (default)
   Q2: A (default)
   Q3: 'B (reviewer manhnd1105, PR #14)'
+  Q4: A (default)
 template: requirements
 section_lines:
   Context: 20
@@ -58,6 +59,7 @@ One statement per requirement. Use "shall". Use measurable values.
 | REQ-14 | The system shall show the full product list again, starting at page 1, when the shopper clears the filter. | US-03 |
 | REQ-15 | The system shall show an empty list with the message "No products in this category" when the chosen category does not exist or has 0 products. | US-03 |
 | REQ-16 | The system shall show each price with its currency and 2 decimal places. | US-01, US-02 |
+| REQ-17 | The system shall show a change to product data in the product list, the filtered list and the product details page 5 minutes or less after the change (Q4: A). | US-01, US-02, US-03 |
 
 ## Scenarios
 Each scenario has the tag of the requirement it proves.
@@ -180,6 +182,19 @@ Feature: Product catalog
     When the shopper filters the list by "Toys"
     Then the shopper sees an empty list
     And the shopper sees the message "No products in this category"
+
+  @REQ-17
+  Scenario Outline: The shopper sees changed product data after 5 minutes or less
+    Given the product "Blue mug" has the category "Kitchen" and the price 9.50 EUR
+    And the price of "Blue mug" changes to 12.00 EUR
+    When the shopper opens the <view> 5 minutes after the change
+    Then the shopper sees the price "12.00 EUR" for "Blue mug"
+
+    Examples:
+      | view                          |
+      | product list                  |
+      | product list filtered by "Kitchen" |
+      | product details of "Blue mug" |
 ```
 
 ## Business rules
@@ -190,13 +205,14 @@ Feature: Product catalog
 | BR-03 | The catalog is read-only for shoppers. Shoppers cannot add, change or delete products. |
 | BR-04 | A shopper does not need to log in to see the catalog. |
 | BR-05 | Each product has exactly 1 price in 1 currency (see Q2). |
+| BR-06 | Product data that the shopper sees can be up to 5 minutes old (Q4: A). Real-time stock and price changes are out of scope (product.md). |
 
 ## Quality requirements
 ISO/IEC 25010:2023. Give a measurable target or `N/A: <reason>`.
 
 | Characteristic | Target |
 |---|---|
-| Functional suitability | 100% of the scenarios tagged REQ-01..REQ-16 pass. |
+| Functional suitability | 100% of the scenarios tagged REQ-01..REQ-17 pass. |
 | Performance efficiency | p95 server response 500 ms or less for a list page, a filtered page and a details page, at 50 requests/s with 10,000 products. |
 | Compatibility | The pages work on the 2 latest major versions of Chrome, Firefox, Safari and Edge. |
 | Interaction capability | The pages pass WCAG 2.2 level AA checks with 0 errors. The pages work at a screen width of 360 px and larger. |
@@ -239,3 +255,16 @@ Why it matters: A link or a bookmark can point to a page that no longer exists.
 
 Default used: B (reviewer choice in PR #14)
 Reviewer action: none. The reviewer chose B in PR #14.
+
+### Q4. How old can the product data be when the shopper sees it?
+Why it matters: A cache makes pages faster, but the shopper can see old prices. Real-time changes are out of scope.
+The SA chooses the cache product. This answer sets the maximum age that the cache can have.
+
+| Option | Result | Cost |
+|---|---|---|
+| A. 5 minutes or less | Good cache use. Price changes show quickly | Low |
+| B. 60 seconds or less | Shoppers see changes almost at once | More load on the database |
+| C. 1 hour or less | Best cache use and lowest load | Shoppers can see an old price for up to 1 hour |
+
+Default used: A
+Reviewer action: choose A, B or C
