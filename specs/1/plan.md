@@ -2,7 +2,7 @@
 artifact: plan
 pbi: 1
 status: approved
-harness_version: 1.4.3
+harness_version: 1.4.4
 template_version: 1.1.0
 upstream:
   solution.md: 4d96d502b401d243266c6efbd851f5b6adcfebd1
