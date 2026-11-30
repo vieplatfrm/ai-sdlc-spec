@@ -2,14 +2,14 @@
 artifact: requirements
 pbi: 1
 status: approved
-harness_version: 1.3.6
+harness_version: 1.4.0
 template_version: 1.1.0
 upstream:
   product.md: cf9560e695765fb8e30bcab9863d10f13144331e
 decisions:
   Q1: A (default)
   Q2: A (default)
-  Q3: A (default)
+  Q3: 'B (reviewer manhnd1105, PR #14)'
 template: requirements
 section_lines:
   Context: 20
@@ -32,7 +32,10 @@ A shopper can open one product and see its name, price, description, categories 
 A shopper can filter the list by one category. A product can have many categories (product Q2: B).
 
 ## Context
-N/A: There is one actor (shopper) and one system. There are no external systems in scope. The user flow is in product.md.
+There is one actor (shopper) and one system. There are no external systems in scope.
+The diagram shows the user flow of the shopper through the pages (US-01 to US-03) and the messages for each error case.
+
+![User flow](diagrams/ba-user-flow.svg)
 
 ## Requirements
 One statement per requirement. Use "shall". Use measurable values.
@@ -43,7 +46,7 @@ One statement per requirement. Use "shall". Use measurable values.
 | REQ-02 | The system shall show the name, price and one image for each product in the product list. | US-01 |
 | REQ-03 | The system shall sort the product list by product name, A to Z, so that each product is on exactly one page. | US-01 |
 | REQ-04 | The system shall show the page number and the total number of pages, with controls to go to the previous page and the next page. | US-01 |
-| REQ-05 | The system shall show the last page when the shopper asks for a page number larger than the total number of pages. | US-01 |
+| REQ-05 | The system shall show the message "Page not found" when the shopper asks for a page number larger than the total number of pages (Q3: B). | US-01 |
 | REQ-06 | The system shall show the message "No products yet" when the catalog has 0 products. | US-01 |
 | REQ-07 | The system shall show the name, price, description, all categories and one image of a product on the product details page. | US-02 |
 | REQ-08 | The system shall show a placeholder image when a product has no image. | US-01, US-02 |
@@ -99,7 +102,7 @@ Feature: Product catalog
   Scenario: The shopper asks for a page that does not exist
     Given the catalog has 45 products
     When the shopper opens page 9 of the product list
-    Then the shopper sees page 3 of 3
+    Then the shopper sees the message "Page not found"
 
   @REQ-06
   Scenario: The catalog is empty
@@ -234,5 +237,5 @@ Why it matters: A link or a bookmark can point to a page that no longer exists.
 | A. Show the last page | No dead end | Low |
 | B. Show the message "Page not found" | Clear for the shopper | The shopper must go back |
 
-Default used: A
-Reviewer action: choose A or B
+Default used: B (reviewer choice in PR #14)
+Reviewer action: none. The reviewer chose B in PR #14.
