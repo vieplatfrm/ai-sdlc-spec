@@ -2,13 +2,13 @@
 artifact: plan
 pbi: 1
 status: approved
-harness_version: 1.4.4
+harness_version: 1.4.5
 template_version: 1.1.0
 upstream:
   solution.md: 4d96d502b401d243266c6efbd851f5b6adcfebd1
 decisions:
   Q1: 'B (reviewer manhnd1105, PR #21)'
-  Q2: A (default)
+  Q2: 'B (reviewer manhnd1105, PR #21)'
 template: plan
 section_lines:
   Tasks: 40
@@ -40,7 +40,7 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-06 | Web pages, list: `html` escape tag (TH-02), layout, `GET /products?page=n`, paging `nav` with `aria-label`, `/static` and `placeholder.svg`, fluid CSS from 360 px, axe check. Cucumber features | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-08, REQ-16 | T-05 | M |
 | T-07 | Web pages, details: `GET /products/:id`, all categories, image or placeholder, `alt` = name, "Product not found" 404. Cucumber features | REQ-07, REQ-08, REQ-09, REQ-16 | T-06 | S |
 | T-08 | Web pages, filter: category list, `?category=<slug>` with `encodeURIComponent` (TH-03), "Clear filter" link to `/products`, "No products in this category". Cucumber features | REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15 | T-06 | M |
-| T-09 | Reverse proxy (Q1: B, Q2): config file in the code repo. TLS only, HTTP redirects to HTTPS (TH-05). HSTS header (TH-06). Rate limit for each client IP (TH-04). No proxy cache, pass `Cache-Control` from the app (REQ-17). Test that starts the proxy and the app and checks each control | REQ-17 | T-05 | S |
+| T-09 | Reverse proxy Caddy (Q1: B, Q2: B): `Caddyfile` in the code repo. Caddy build with the `caddy-ratelimit` plugin (`xcaddy`, pinned versions). TLS only, HTTP redirects to HTTPS (TH-05). HSTS header (TH-06). Rate limit for each client IP (TH-04). No proxy cache, pass `Cache-Control` from the app (REQ-17). Test that starts the proxy and the app and checks each control | REQ-17 | T-05 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -70,7 +70,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 | Cache hides data changes in tests | `@REQ-17` scenario is slow or flaky | Inject the clock into the cache (T-04). Never wait in real time |
 | HTML pages and JSON API show different rules | REQ scenarios pass on one output and fail on the other | All rules in the service (T-03). Routers are thin. Same feature data for both |
 | Reviewer chooses Q1 B or C or Q2 B in solution.md | T-02, T-06, T-07 and T-08 change | Plan follows the merged defaults. The repository hides SQLite (ADR-01) |
-| The proxy product is not chosen yet | T-09 config and test change | T-09 uses the Q2 default. Only T-09 depends on the product |
+| The Caddy rate limit plugin is not in the standard Caddy build | TH-04 control is missing if the standard build is deployed | T-09 builds Caddy with `xcaddy` and pinned plugin versions. The test fails if the rate limit does not apply |
 | Deployed proxy differs from the config in the code repo | TH-04, TH-05, TH-06 controls fail in production | Operations deploy the T-09 file without changes. QE checks the headers at release |
 
 ## Open questions
@@ -83,7 +83,7 @@ Why it matters: TH-04, TH-05 and TH-06 depend on the proxy. No task in the code 
 | B. Add task T-09: proxy configuration file and a test in the code repo | All controls are in one place | 1 more PR. The proxy product must be chosen |
 
 Default used: A
-Reviewer action: choose A or B
+Reviewer action: B (reviewer manhnd1105, PR #21)
 Decision: B (reviewer). T-09 adds the proxy configuration and its test.
 
 ### Q2. Which reverse proxy product does T-09 configure?
@@ -95,4 +95,5 @@ Why it matters: T-09 needs one product for its config file and test. solution.md
 | B. Caddy | Automatic certificates and HSTS with little config | Rate limit needs a plugin |
 
 Default used: A
-Reviewer action: choose A or B
+Reviewer action: B (reviewer manhnd1105, PR #21)
+Decision: B (reviewer). T-09 configures Caddy, built with the `caddy-ratelimit` plugin.
