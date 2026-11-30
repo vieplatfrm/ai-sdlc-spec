@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 25a937d11b6ad2ed75d18181fd879410fa32b632fb40400796430769445a9aee -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1080" height="500" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Scenarios view: use cases and the REQ-nn that drive them</text>
+<rect x="250" y="60" width="520" height="410" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="265" y="85" font-size="14" font-weight="bold" fill="#1e1e1e">ShopLite catalog (read-only, no login: BR-03, BR-04)</text>
+<ellipse cx="115.0" cy="260.0" rx="75.0" ry="30.0" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="115.0" y="264.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Shopper</text>
+<ellipse cx="510.0" cy="150.0" rx="210.0" ry="40.0" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="510.0" y="144.4" font-size="16" text-anchor="middle" fill="#1e1e1e">UC-1 List products</text>
+<text x="510.0" y="165.2" font-size="16" text-anchor="middle" fill="#1e1e1e">REQ-01..REQ-06, REQ-08, REQ-16</text>
+<ellipse cx="510.0" cy="260.0" rx="210.0" ry="40.0" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="510.0" y="254.4" font-size="16" text-anchor="middle" fill="#1e1e1e">UC-2 Open one product</text>
+<text x="510.0" y="275.2" font-size="16" text-anchor="middle" fill="#1e1e1e">REQ-07, REQ-08, REQ-09, REQ-16</text>
+<ellipse cx="510.0" cy="370.0" rx="210.0" ry="40.0" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="510.0" y="364.4" font-size="16" text-anchor="middle" fill="#1e1e1e">UC-3 Filter by one category</text>
+<text x="510.0" y="385.2" font-size="16" text-anchor="middle" fill="#1e1e1e">REQ-10..REQ-15</text>
+<line x1="190" y1="250" x2="330" y2="165" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="190" y1="260" x2="300" y2="260" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="190" y1="270" x2="330" y2="355" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<ellipse cx="930.0" cy="140.0" rx="80.0" ry="30.0" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="930.0" y="144.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Operator</text>
+<rect x="800" y="240" width="260" height="100" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="930.0" y="275.0" font-size="15" text-anchor="middle" fill="#1e1e1e">UC-4 Change product data</text>
+<text x="930.0" y="294.5" font-size="15" text-anchor="middle" fill="#1e1e1e">with the seed job</text>
+<text x="930.0" y="314.0" font-size="15" text-anchor="middle" fill="#1e1e1e">(product admin: out of scope)</text>
+<line x1="930" y1="170" x2="930" y2="240" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="800" y="380" font-size="14" fill="#1e1e1e">REQ-17: the shopper sees the</text>
+<text x="800" y="400" font-size="14" fill="#1e1e1e">change in 120 s or less (ADR-02)</text>
+</svg>

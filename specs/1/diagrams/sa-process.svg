@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="700" viewBox="0 0 1260 700" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 60ec47f4b8d5323d258aa2e5af8b7d236f27ea229bcee502e960b975d2d90e24 -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1260" height="700" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Process view: filtered list request (REQ-11, REQ-13, REQ-17)</text>
+<rect x="30" y="55" width="160" height="46" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="110.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Browser</text>
+<line x1="110" y1="101" x2="110" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="240" y="55" width="160" height="46" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="320.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Router</text>
+<line x1="320" y1="101" x2="320" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="450" y="55" width="160" height="46" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Service</text>
+<line x1="530" y1="101" x2="530" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="660" y="55" width="160" height="46" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="740.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Cache</text>
+<line x1="740" y1="101" x2="740" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="870" y="55" width="160" height="46" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="950.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">Repository</text>
+<line x1="950" y1="101" x2="950" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1080" y="55" width="160" height="46" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1160.0" y="82.8" font-size="16" text-anchor="middle" fill="#1e1e1e">SQLite</text>
+<line x1="1160" y1="101" x2="1160" y2="600" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<line x1="110" y1="140" x2="316" y2="140" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="213.0" y="132" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET ?category=kitchen&amp;page=2</text>
+<line x1="320" y1="180" x2="526" y2="180" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="423.0" y="172" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">list(kitchen, 2): check input</text>
+<line x1="530" y1="220" x2="736" y2="220" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="633.0" y="212" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">get(key)</text>
+<line x1="740" y1="260" x2="534" y2="260" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="637.0" y="252" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">miss</text>
+<line x1="530" y1="300" x2="946" y2="300" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="738.0" y="292" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">count + page</text>
+<line x1="950" y1="340" x2="1156" y2="340" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1053.0" y="332" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">SELECT ... LIMIT 20</text>
+<line x1="1160" y1="380" x2="954" y2="380" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1057.0" y="372" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">rows</text>
+<line x1="950" y1="420" x2="534" y2="420" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="742.0" y="412" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">rows, total</text>
+<line x1="530" y1="460" x2="736" y2="460" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="633.0" y="452" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">set(key, result, 60 s)</text>
+<line x1="530" y1="500" x2="324" y2="500" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="427.0" y="492" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">page result or Page not found</text>
+<line x1="320" y1="540" x2="114" y2="540" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="217.0" y="532" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">HTML, max-age=60</text>
+<rect x="60" y="620" width="1160" height="60" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640.0" y="644.8" font-size="15" text-anchor="middle" fill="#1e1e1e">Cache hit: the Service skips Repository and SQLite.</text>
+<text x="640.0" y="664.2" font-size="15" text-anchor="middle" fill="#1e1e1e">Worst data age = 60 s server cache + 60 s browser cache = 120 s, so 300 s or less (REQ-17, BR-06).</text>
+</svg>
