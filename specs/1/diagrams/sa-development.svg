@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="470" viewBox="0 0 1160 470" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: e38ce21e796f60a52806927af4e02742372ff05b90963aae1b46935fb8890baf -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1160" height="470" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Development view: modules in the code repo (gray = exists, blue = new)</text>
+<rect x="40" y="60" width="320" height="110" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="52" y="100.0" font-size="15" font-weight="bold" fill="#1e1e1e">src/ (exists, changed)</text>
+<text x="52" y="119.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">app.js    createApp(deps)</text>
+<text x="52" y="139.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">server.js open DB, listen</text>
+<rect x="40" y="210" width="320" height="90" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="52" y="240.0" font-size="15" font-weight="bold" fill="#1e1e1e">src/config.js (new)</text>
+<text x="52" y="259.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">PAGE_SIZE, CACHE_TTL_S</text>
+<text x="52" y="279.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">DB_PATH</text>
+<rect x="420" y="60" width="360" height="240" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="432" y="116.2" font-size="15" font-weight="bold" fill="#1e1e1e">src/catalog/ (new)</text>
+<text x="432" y="135.8" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">web.routes.js  HTML pages</text>
+<text x="432" y="155.2" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">api.routes.js  JSON API</text>
+<text x="432" y="174.8" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">service.js     paging, errors</text>
+<text x="432" y="194.2" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">price.js       9.50 EUR</text>
+<text x="432" y="213.8" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">cache.js       TTL + LRU</text>
+<text x="432" y="233.2" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">repository.js  SQL</text>
+<text x="432" y="252.8" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">views/         escaped HTML</text>
+<rect x="840" y="60" width="290" height="110" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="852" y="100.0" font-size="15" font-weight="bold" fill="#1e1e1e">db/ (new)</text>
+<text x="852" y="119.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">schema.sql  tables</text>
+<text x="852" y="139.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">seed.js     JSON to SQLite</text>
+<rect x="840" y="200" width="290" height="100" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="852" y="235.0" font-size="15" font-weight="bold" fill="#1e1e1e">public/ (new)</text>
+<text x="852" y="254.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">placeholder.svg</text>
+<text x="852" y="274.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">styles.css</text>
+<rect x="40" y="340" width="740" height="100" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="52" y="375.0" font-size="15" font-weight="bold" fill="#1e1e1e">tests/ (exists: cucumber-js + supertest)</text>
+<text x="52" y="394.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">features/catalog/*.feature  @REQ-01..@REQ-17</text>
+<text x="52" y="414.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">steps/catalog.steps.js      SQLite :memory:</text>
+<rect x="840" y="340" width="290" height="100" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="852" y="375.0" font-size="15" font-weight="bold" fill="#1e1e1e">package.json (changed)</text>
+<text x="852" y="394.5" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">+ better-sqlite3</text>
+<text x="852" y="414.0" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve" fill="#1e1e1e">+ c8 (dev)</text>
+<line x1="360" y1="115" x2="420" y2="115" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="390.0" y="105" font-size="14" text-anchor="middle" fill="#1e1e1e" paint-order="stroke" stroke="#ffffff" stroke-width="4">mounts</text>
+<line x1="780" y1="115" x2="840" y2="115" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="560" y1="340" x2="560" y2="300" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="570" y="328" font-size="13" fill="#1e1e1e">createApp(deps)</text>
+</svg>
