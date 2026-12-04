@@ -24,3 +24,6 @@ audit:
 
 runner:
   agent_runs: local                # trial: CI starts no role agent (no LLM API cost); run `harness run` / `harness respond` locally
+
+review:
+  human_merge: no-open-questions   # the harness turns on auto-merge for a PR with no open question
