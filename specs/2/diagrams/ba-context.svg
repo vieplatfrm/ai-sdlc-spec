@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="420" viewBox="0 0 1130 420" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 1958d4cc5bdbfa9a22d7e0e5b0387464ec84d25fa4efedd27918ff0cea57264b -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1130" height="420" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Context: shopping cart</text>
+<g stroke="#1e1e1e" stroke-width="2">
+<rect x="30" y="100" width="150" height="80" rx="8" fill="#ffec99"/>
+<rect x="430" y="100" width="200" height="80" rx="8" fill="#d0ebff"/>
+<rect x="880" y="100" width="220" height="80" rx="8" fill="#e9ecef"/>
+<rect x="430" y="310" width="200" height="80" rx="8" fill="#e9ecef"/>
+<line x1="180" y1="140" x2="430" y2="140" marker-end="url(#ah)"/>
+<line x1="630" y1="140" x2="880" y2="140" marker-end="url(#ah)"/>
+<line x1="530" y1="180" x2="530" y2="310" marker-end="url(#ah)"/>
+</g>
+<g font-size="16" text-anchor="middle" fill="#1e1e1e">
+<text x="105" y="146">Shopper</text>
+<text x="530" y="136">Shopping cart</text><text x="530" y="156">system</text>
+<text x="990" y="136">Product, price and</text><text x="990" y="156">stock source (existing)</text>
+<text x="530" y="346">Browser storage</text><text x="530" y="366">of the shopper</text>
+</g>
+<g font-size="14" text-anchor="middle" fill="#1e1e1e">
+<text x="305" y="109">add, change, remove,</text><text x="305" y="127">open cart</text>
+<text x="755" y="109">get product, price</text><text x="755" y="127">and stock (read only)</text>
+<text x="630" y="249">keep and read the cart</text>
+</g>
+</svg>

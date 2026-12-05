@@ -1,0 +1,16 @@
+{"type":"excalidraw","version":2,"source":"sdlc-harness","appState":{"viewBackgroundColor":"#ffffff"},"files":{},"elements":[
+{"id":"sh","type":"rectangle","x":30,"y":100,"width":150,"height":80,"backgroundColor":"#ffec99","fillStyle":"solid","roughness":0,"boundElements":[{"type":"text","id":"sht"}]},
+{"id":"sht","type":"text","x":40,"y":130,"width":130,"height":20,"text":"Shopper","originalText":"Shopper","fontSize":16,"fontFamily":2,"textAlign":"center","verticalAlign":"middle","containerId":"sh","lineHeight":1.25},
+{"id":"sys","type":"rectangle","x":430,"y":100,"width":200,"height":80,"backgroundColor":"#d0ebff","fillStyle":"solid","roughness":0,"boundElements":[{"type":"text","id":"syst"}]},
+{"id":"syst","type":"text","x":440,"y":120,"width":180,"height":40,"text":"Shopping cart\nsystem","originalText":"Shopping cart\nsystem","fontSize":16,"fontFamily":2,"textAlign":"center","verticalAlign":"middle","containerId":"sys","lineHeight":1.25},
+{"id":"src","type":"rectangle","x":880,"y":100,"width":220,"height":80,"backgroundColor":"#e9ecef","fillStyle":"solid","roughness":0,"boundElements":[{"type":"text","id":"srct"}]},
+{"id":"srct","type":"text","x":890,"y":120,"width":200,"height":40,"text":"Product, price and\nstock source (existing)","originalText":"Product, price and\nstock source (existing)","fontSize":16,"fontFamily":2,"textAlign":"center","verticalAlign":"middle","containerId":"src","lineHeight":1.25},
+{"id":"br","type":"rectangle","x":430,"y":310,"width":200,"height":80,"backgroundColor":"#e9ecef","fillStyle":"solid","roughness":0,"boundElements":[{"type":"text","id":"brt"}]},
+{"id":"brt","type":"text","x":440,"y":330,"width":180,"height":40,"text":"Browser storage\nof the shopper","originalText":"Browser storage\nof the shopper","fontSize":16,"fontFamily":2,"textAlign":"center","verticalAlign":"middle","containerId":"br","lineHeight":1.25},
+{"id":"a1","type":"arrow","x":180,"y":140,"width":250,"height":0,"points":[[0,0],[250,0]],"endArrowhead":"arrow"},
+{"id":"a1l","type":"text","x":185,"y":95,"width":240,"height":35,"text":"add, change, remove,\nopen cart","originalText":"add, change, remove,\nopen cart","fontSize":14,"fontFamily":2,"textAlign":"center","lineHeight":1.25},
+{"id":"a2","type":"arrow","x":630,"y":140,"width":250,"height":0,"points":[[0,0],[250,0]],"endArrowhead":"arrow"},
+{"id":"a2l","type":"text","x":635,"y":95,"width":240,"height":35,"text":"get product, price\nand stock (read only)","originalText":"get product, price\nand stock (read only)","fontSize":14,"fontFamily":2,"textAlign":"center","lineHeight":1.25},
+{"id":"a3","type":"arrow","x":530,"y":180,"width":0,"height":130,"points":[[0,0],[0,130]],"endArrowhead":"arrow"},
+{"id":"a3l","type":"text","x":540,"y":235,"width":180,"height":18,"text":"keep and read the cart","originalText":"keep and read the cart","fontSize":14,"fontFamily":2,"textAlign":"center","lineHeight":1.25}
+]}
