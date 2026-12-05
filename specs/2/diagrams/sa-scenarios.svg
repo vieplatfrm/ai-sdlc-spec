@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="520" viewBox="0 0 1300 520" font-family="Helvetica, Arial, sans-serif">
-<!-- source-sha256: 46961f3e6916c9887ab05b145c712c77a0b41c65512851b7fb56a6fd955e3fd7 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="662" viewBox="0 0 1320 662" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: e63607ffa35ca8d2e7b8fd976fdede9910c9cdc2b19fc24460646b7331d61362 -->
 <defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
-<rect width="1300" height="520" fill="#ffffff"/>
-<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Scenarios view: shopper use cases and the REQ-nn that drive them</text>
+<rect width="1320" height="662" fill="#ffffff"/>
 <rect x="30" y="240" width="140" height="60" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
 <text x="100.0" y="265.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Shopper</text>
 <text x="100.0" y="284.5" font-size="15" text-anchor="middle" fill="#1e1e1e">(no sign-in)</text>
@@ -26,25 +25,25 @@
 <text x="880.0" y="277.0" font-size="15" text-anchor="middle" fill="#1e1e1e">checks every</text>
 <text x="880.0" y="296.0" font-size="15" text-anchor="middle" fill="#1e1e1e">change</text>
 <rect x="1030" y="100" width="240" height="70" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
-<text x="1150.0" y="130.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart cookie</text>
+<text x="1150.0" y="130.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart in localStorage</text>
 <text x="1150.0" y="149.5" font-size="15" text-anchor="middle" fill="#1e1e1e">product IDs, quantities</text>
 <rect x="1030" y="370" width="240" height="70" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
 <text x="1150.0" y="400.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Catalog SQLite</text>
 <text x="1150.0" y="419.5" font-size="15" text-anchor="middle" fill="#1e1e1e">price, stock (current)</text>
-<line x1="170" y1="270.0" x2="250" y2="92.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="170" y1="270.0" x2="250" y2="182.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="170" y1="270.0" x2="250" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="170" y1="270.0" x2="250" y2="362.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="170" y1="270.0" x2="250" y2="452.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690" y1="92.0" x2="790" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690" y1="182.0" x2="790" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690" y1="272.0" x2="790" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690" y1="362.0" x2="790" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690" y1="452.0" x2="790" y2="272.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="970" y1="272.0" x2="1030" y2="135.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="953.75" y="184.5" width="92.5" height="19" fill="#ffffff"/>
-<text x="1000.0" y="197.5" font-size="13" text-anchor="middle" fill="#364fc7">read, write</text>
-<line x1="970" y1="272.0" x2="1030" y2="405.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="942.5" y="319.5" width="115.0" height="19" fill="#ffffff"/>
+<polyline points="170,270.0 250,92.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="170,270.0 250,182.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="170,270.0 250,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="170,270.0 250,362.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="170,270.0 250,452.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690,92.0 790,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690,182.0 790,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690,272.0 790,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690,362.0 790,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690,452.0 790,272.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="970,272.0 1030,135.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="970,272.0 1030,405.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="925.0" y="179" font-size="13" text-anchor="middle" fill="#364fc7">lines in request,</text>
+<text x="925.0" y="196" font-size="13" text-anchor="middle" fill="#364fc7">new lines back</text>
 <text x="1000.0" y="332.5" font-size="13" text-anchor="middle" fill="#364fc7">read each time</text>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Scenarios view: shopper use cases and the REQ-nn that drive them</text>
 </svg>

@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" font-family="Helvetica, Arial, sans-serif">
-<!-- source-sha256: 10a16cdc773070d54197d60e06f29f65881a68e87183c2d3069e542cd5026a40 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="520" viewBox="0 0 1420 520" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 154620a5579a4ae50634f07d5b9f199120dbf815998cb955738b725c05f657ca -->
 <defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
-<rect width="1400" height="520" fill="#ffffff"/>
-<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Logical view: cart components</text>
+<rect width="1420" height="520" fill="#ffffff"/>
 <rect x="20" y="230" width="180" height="90" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
 <text x="110.0" y="261.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Browser</text>
 <text x="110.0" y="280.0" font-size="15" text-anchor="middle" fill="#1e1e1e">cart page, cart.js,</text>
-<text x="110.0" y="299.0" font-size="15" text-anchor="middle" fill="#1e1e1e">__Host-cart cookie</text>
+<text x="110.0" y="299.0" font-size="15" text-anchor="middle" fill="#1e1e1e">localStorage cart</text>
 <rect x="300" y="230" width="200" height="90" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
 <text x="400.0" y="261.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart router</text>
 <text x="400.0" y="280.0" font-size="15" text-anchor="middle" fill="#1e1e1e">GET /cart, POST /cart/*</text>
-<text x="400.0" y="299.0" font-size="15" text-anchor="middle" fill="#1e1e1e">same-origin check</text>
+<text x="400.0" y="299.0" font-size="15" text-anchor="middle" fill="#1e1e1e">JSON body, 4 kB</text>
 <rect x="580" y="230" width="220" height="90" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
 <text x="690.0" y="261.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart service</text>
 <text x="690.0" y="280.0" font-size="15" text-anchor="middle" fill="#1e1e1e">limits, stock,</text>
 <text x="690.0" y="299.0" font-size="15" text-anchor="middle" fill="#1e1e1e">totals</text>
 <rect x="580" y="60" width="220" height="80" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
-<text x="690.0" y="95.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart cookie codec</text>
-<text x="690.0" y="114.5" font-size="15" text-anchor="middle" fill="#1e1e1e">parse, check, write</text>
+<text x="690.0" y="95.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart payload codec</text>
+<text x="690.0" y="114.5" font-size="15" text-anchor="middle" fill="#1e1e1e">parse, check lines</text>
 <rect x="300" y="410" width="200" height="80" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
 <text x="400.0" y="445.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Cart views</text>
 <text x="400.0" y="464.5" font-size="15" text-anchor="middle" fill="#1e1e1e">html tag escapes</text>
@@ -39,18 +38,17 @@
 <rect x="1160" y="410" width="210" height="80" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
 <text x="1265.0" y="445.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">SQLite catalog.db</text>
 <text x="1265.0" y="464.5" font-size="15" text-anchor="middle" fill="#1e1e1e">products.stock</text>
-<line x1="200" y1="275.0" x2="300" y2="275.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="218.75" y="230.0" width="62.5" height="34" fill="#ffffff"/>
-<text x="250.0" y="243.0" font-size="13" text-anchor="middle" fill="#364fc7">POST or</text>
-<text x="250.0" y="258.0" font-size="13" text-anchor="middle" fill="#364fc7">fetch</text>
-<line x1="500" y1="275.0" x2="580" y2="275.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="400.0" y1="320" x2="400.0" y2="410" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690.0" y1="230" x2="690.0" y2="140" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="800" y1="275.0" x2="880" y2="275.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="1100" y1="275.0" x2="1160" y2="275.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="1265.0" y1="320" x2="1265.0" y2="410" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="690.0" y1="320" x2="690.0" y2="410" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="880" y1="100.0" x2="800" y2="275.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="6 4"/>
-<rect x="815.0" y="170.5" width="70.0" height="19" fill="#ffffff"/>
+<polyline points="200,275.0 300,275.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="500,275.0 580,275.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="400.0,320 400.0,410" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690.0,230 690.0,140" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="800,275.0 880,275.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1100,275.0 1160,275.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1265.0,320 1265.0,410" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="690.0,320 690.0,410" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="880,100.0 800,275.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="6 4"/>
+<text x="250.0" y="243.0" font-size="13" text-anchor="middle" fill="#364fc7">fetch with</text>
+<text x="250.0" y="260.0" font-size="13" text-anchor="middle" fill="#364fc7">cart lines</text>
 <text x="850.0" y="183.5" font-size="13" text-anchor="middle" fill="#364fc7">settings</text>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Logical view: cart components</text>
 </svg>
