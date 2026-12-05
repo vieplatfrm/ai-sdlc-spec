@@ -2,11 +2,11 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 2`. Do not edit it.
 
-Current step: PO (waiting)
+Current step: PO (in review)
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
-| PO | waiting | - | - | E1 PBI #2 has no 'ready' label |
+| PO | in review | this PR | - | - |
 | BA | waiting | - | - | E1 missing: product.md |
 | SA | waiting | - | - | E1 missing: requirements.md |
 | TL | waiting | - | - | E1 missing: solution.md |
