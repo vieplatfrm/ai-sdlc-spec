@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="420" viewBox="0 0 1300 420" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: b55812edb00108040ba61d40eb7cfa8d30bd7a0c336730d3d866d3b4ea01743f -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1300" height="420" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Physical view: nodes and the trust boundary</text>
+<rect x="20" y="60" width="300" height="320" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="30" y="80" font-size="14" font-style="italic" fill="#495057">Internet (untrusted)</text>
+<rect x="380" y="60" width="900" height="320" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="390" y="80" font-size="14" font-style="italic" fill="#495057">Host (trusted)</text>
+<rect x="50" y="160" width="240" height="100" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<text x="170.0" y="196.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Shopper browser</text>
+<text x="170.0" y="215.0" font-size="15" text-anchor="middle" fill="#1e1e1e">__Host-cart cookie</text>
+<text x="170.0" y="234.0" font-size="15" text-anchor="middle" fill="#1e1e1e">Secure, HttpOnly, Lax</text>
+<rect x="410" y="160" width="220" height="100" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="520.0" y="196.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Caddy proxy</text>
+<text x="520.0" y="215.0" font-size="15" text-anchor="middle" fill="#1e1e1e">TLS, HSTS,</text>
+<text x="520.0" y="234.0" font-size="15" text-anchor="middle" fill="#1e1e1e">rate limit</text>
+<rect x="690" y="160" width="220" height="100" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="800.0" y="196.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Node 22 app</text>
+<text x="800.0" y="215.0" font-size="15" text-anchor="middle" fill="#1e1e1e">port 3000</text>
+<text x="800.0" y="234.0" font-size="15" text-anchor="middle" fill="#1e1e1e">cart + catalog</text>
+<rect x="980" y="160" width="260" height="100" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1110.0" y="196.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">catalog.db volume</text>
+<text x="1110.0" y="215.0" font-size="15" text-anchor="middle" fill="#1e1e1e">prices + stock</text>
+<text x="1110.0" y="234.0" font-size="15" text-anchor="middle" fill="#1e1e1e">daily backup</text>
+<rect x="980" y="300" width="260" height="60" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1110.0" y="325.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">Seed job or operator</text>
+<text x="1110.0" y="344.5" font-size="15" text-anchor="middle" fill="#1e1e1e">writes stock</text>
+<line x1="290" y1="210.0" x2="410" y2="210.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="311.25" y="191.0" width="77.5" height="19" fill="#ffffff"/>
+<text x="350.0" y="204.0" font-size="13" text-anchor="middle" fill="#364fc7">HTTPS 443</text>
+<line x1="630" y1="210.0" x2="690" y2="210.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="617.5" y="191.0" width="85.0" height="19" fill="#ffffff"/>
+<text x="660.0" y="204.0" font-size="13" text-anchor="middle" fill="#364fc7">HTTP local</text>
+<line x1="910" y1="210.0" x2="980" y2="210.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="928.75" y="191.0" width="32.5" height="19" fill="#ffffff"/>
+<text x="945.0" y="204.0" font-size="13" text-anchor="middle" fill="#364fc7">SQL</text>
+<line x1="1110.0" y1="300" x2="1110.0" y2="260" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+</svg>

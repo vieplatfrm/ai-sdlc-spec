@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 1a76642371e651ed311f0d5953a31da4198e22830d526e88b50ec6b71f9ef0bf -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1300" height="600" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Development view: modules in the code repo (new, changed, reused)</text>
+<rect x="30" y="60" width="600" height="320" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="40" y="80" font-size="14" font-style="italic" fill="#495057">src/cart/ (new)</text>
+<rect x="680" y="60" width="590" height="200" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="690" y="80" font-size="14" font-style="italic" fill="#495057">src/catalog/ (reuse)</text>
+<rect x="680" y="300" width="590" height="140" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="690" y="320" font-size="14" font-style="italic" fill="#495057">src/ (changed)</text>
+<rect x="30" y="410" width="600" height="170" rx="6" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="40" y="430" font-size="14" font-style="italic" fill="#495057">src/public/ and tests/ (new)</text>
+<rect x="50" y="100" width="170" height="60" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="135.0" y="125.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">router.js</text>
+<text x="135.0" y="144.5" font-size="15" text-anchor="middle" fill="#1e1e1e">routes</text>
+<rect x="240" y="100" width="170" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="325.0" y="125.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">service.js</text>
+<text x="325.0" y="144.5" font-size="15" text-anchor="middle" fill="#1e1e1e">rules</text>
+<rect x="430" y="100" width="180" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="520.0" y="125.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">cookie.js</text>
+<text x="520.0" y="144.5" font-size="15" text-anchor="middle" fill="#1e1e1e">codec</text>
+<rect x="50" y="200" width="170" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="135.0" y="225.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">input.js</text>
+<text x="135.0" y="244.5" font-size="15" text-anchor="middle" fill="#1e1e1e">quantity check</text>
+<rect x="240" y="200" width="170" height="60" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="325.0" y="225.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">views.js</text>
+<text x="325.0" y="244.5" font-size="15" text-anchor="middle" fill="#1e1e1e">cart page</text>
+<rect x="430" y="200" width="180" height="60" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="520.0" y="225.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">source.js</text>
+<text x="520.0" y="244.5" font-size="15" text-anchor="middle" fill="#1e1e1e">timeout</text>
+<rect x="700" y="100" width="220" height="70" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="810.0" y="130.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">repository.js</text>
+<text x="810.0" y="149.5" font-size="15" text-anchor="middle" fill="#1e1e1e">+ findStock(ids)</text>
+<rect x="940" y="100" width="140" height="70" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1010.0" y="140.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">price.js</text>
+<rect x="1100" y="100" width="150" height="70" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1175.0" y="140.0" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">html.js</text>
+<rect x="700" y="180" width="220" height="60" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="810.0" y="205.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">views.js</text>
+<text x="810.0" y="224.5" font-size="15" text-anchor="middle" fill="#1e1e1e">+ Add to cart form</text>
+<rect x="700" y="340" width="170" height="70" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<text x="785.0" y="370.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">app.js</text>
+<text x="785.0" y="389.5" font-size="15" text-anchor="middle" fill="#1e1e1e">mount cart</text>
+<rect x="890" y="340" width="170" height="70" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<text x="975.0" y="370.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">config.js</text>
+<text x="975.0" y="389.5" font-size="15" text-anchor="middle" fill="#1e1e1e">+ 3 settings</text>
+<rect x="1080" y="340" width="175" height="70" rx="8" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1167.5" y="370.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">db/ schema, open</text>
+<text x="1167.5" y="389.5" font-size="15" text-anchor="middle" fill="#1e1e1e">+ stock column</text>
+<rect x="50" y="460" width="260" height="70" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="180.0" y="490.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">public/cart.js</text>
+<text x="180.0" y="509.5" font-size="15" text-anchor="middle" fill="#1e1e1e">swaps &lt;main&gt;</text>
+<rect x="330" y="460" width="280" height="70" rx="8" fill="#e5dbff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="470.0" y="490.5" font-size="15" text-anchor="middle" fill="#1e1e1e" font-weight="bold">features/cart/*.feature</text>
+<text x="470.0" y="509.5" font-size="15" text-anchor="middle" fill="#1e1e1e">@REQ-nn tags</text>
+<line x1="220" y1="130.0" x2="240" y2="130.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="410" y1="130.0" x2="430" y2="130.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="410" y1="130.0" x2="430" y2="230.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="610" y1="230.0" x2="700" y2="135.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+</svg>
