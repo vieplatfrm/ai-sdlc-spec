@@ -7,7 +7,7 @@ template_version: 1.1.0
 upstream:
   product.md: 90f9b40c40d32882830ea9c317829db836e8ac19
 decisions:
-  Q1: A (default)
+  Q1: "B (reviewer manhnd1105, PR #42)"
   Q2: A (default)
   Q3: A (default)
   Q4: A (default)
@@ -49,7 +49,7 @@ The actor is the shopper. The system uses an existing source of product, price a
 | REQ-05 | The system shall delete a cart 30 days after the last change to the cart (Q3: A). | US-01 |
 | REQ-06 | The system shall reject an add of a new product when the cart already has 50 cart lines, and show the message "Cart is full" (Q2: A). | US-01 |
 | REQ-07 | The system shall set the quantity of a cart line to the whole number of 1 or more that the shopper gives, within the available stock. | US-02 |
-| REQ-08 | The system shall reject a quantity that is not a whole number of 1 or more, keep the cart unchanged and show the message "Enter a whole number of 1 or more" (Q1: A). | US-01, US-02 |
+| REQ-08 | The system shall reject a quantity that is not a whole number of 1 or more, except 0 for an existing cart line (REQ-23), keep the cart unchanged and show the message "Enter a whole number of 1 or more". | US-01, US-02 |
 | REQ-09 | The system shall remove a cart line when the shopper removes the product. | US-03 |
 | REQ-10 | The system shall show the message "Your cart is empty" and the total 0.00 when the cart has 0 cart lines. | US-03, US-04 |
 | REQ-11 | The system shall show the cart total as the sum of current unit price times quantity for all cart lines with an available product. | US-04 |
@@ -60,10 +60,11 @@ The actor is the shopper. The system uses an existing source of product, price a
 | REQ-16 | The system shall flag each cart line with a quantity larger than the available stock, and show the available stock, when the cart opens or changes. | US-05 |
 | REQ-17 | The system shall keep the quantity of a flagged cart line until the shopper changes or removes the line. | US-05 |
 | REQ-18 | The system shall show the message "Product not available" on the line of a product that the data source no longer has, and keep the line until the shopper removes it (Q4: A). | US-03, US-04 |
-| REQ-19 | The system shall reject an add or a quantity change when the data source gives no answer in 3 seconds, keep the cart unchanged and show the message "Cart not changed. Try again" (Q5: A). | US-01, US-02, US-05 |
+| REQ-19 | The system shall reject an add or a quantity change to 1 or more when the data source gives no answer in 3 seconds, keep the cart unchanged and show the message "Cart not changed. Try again" (Q5: A). | US-01, US-02, US-05 |
 | REQ-20 | The system shall show the message "Prices and stock are not available" and no totals when the cart opens and the data source gives no answer in 3 seconds (Q5: A). | US-04 |
 | REQ-21 | The system shall apply each change from any tab of the same browser to the latest stored cart. | US-01, US-02, US-03 |
 | REQ-22 | The system shall show the updated cart lines and cart total after each add, quantity change or removal, without a page reload by the shopper. | US-04 |
+| REQ-23 | The system shall remove a cart line when the shopper sets the quantity of the line to 0 (Q1: B). | US-02, US-03 |
 
 ## Scenarios
 Each scenario has the tag of the requirement it proves. "Mug" costs 9.50 EUR and has a stock of 5, unless a step says otherwise.
@@ -111,10 +112,19 @@ Feature: Shopping cart
     Then the cart has 2 "Mug" and the shopper sees "Enter a whole number of 1 or more"
     Examples:
       | value |
-      | 0     |
       | -1    |
       | 1.5   |
       | abc   |
+  @REQ-08
+  Scenario: Reject an add with quantity 0
+    Given an empty cart
+    When the shopper adds "Mug" with quantity 0
+    Then the cart is empty and the shopper sees "Enter a whole number of 1 or more"
+  @REQ-23
+  Scenario: Set a quantity to 0
+    Given the cart has 2 "Mug" and 1 "Pan"
+    When the shopper sets the quantity of "Mug" to 0
+    Then the cart has only "Pan"
   @REQ-09 @REQ-10
   Scenario: Remove the last product
     Given the cart has only "Mug"
@@ -181,7 +191,7 @@ ISO/IEC 25010:2023. Give a measurable target or `N/A: <reason>`.
 
 | Characteristic | Target |
 |---|---|
-| Functional suitability | 100% of the scenarios tagged REQ-01..REQ-22 pass. |
+| Functional suitability | 100% of the scenarios tagged REQ-01..REQ-23 pass. |
 | Performance efficiency | 95% of cart opens and changes show the result in 1 second or less (product Q2: A), at 50 requests/s with 50 cart lines. |
 | Compatibility | The cart works on the 2 latest major versions of Chrome, Firefox, Safari and Edge. |
 | Interaction capability | 0 errors in WCAG 2.2 level AA checks. The cart works at a screen width of 360 px and larger. |
@@ -199,7 +209,7 @@ Why it matters: A shopper can use 0 to mean "remove".
 | A. Reject 0. The shopper uses the remove action | No removal by mistake | One more action for the shopper |
 | B. Remove the cart line | Fewer actions | A typing error can remove a product |
 Default used: A
-Reviewer action: choose A or B
+Reviewer action: B (reviewer manhnd1105, PR #42)
 
 ### Q2. How many different products can one cart hold?
 Why it matters: A limit bounds the browser storage and the performance test.
