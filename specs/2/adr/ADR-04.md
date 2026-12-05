@@ -28,11 +28,11 @@ When the data source gives no answer in 3 seconds, the cart rejects adds and cha
 
 ## Decision outcome
 Chosen option: "A", because it meets REQ-19 and REQ-20 today and keeps the service the same for a remote source.
-- On a timeout or a database error, a change returns 503 with "Cart not changed. Try again" and does not write the cookie.
+- On a timeout or a database error, a change returns 503 with "Cart not changed. Try again" and gives no `data-cart`, so `cart.js` does not write the store.
 - Cart open returns 200 with "Prices and stock are not available", the lines without prices, and no totals.
 - Removal (REQ-09, REQ-23) does not need the data source, so it works during a failure.
 
 ## Consequences
-- Good: The cookie stays unchanged on every failure, so no cart line is lost.
+- Good: The store stays unchanged on every failure, so no cart line is lost.
 - Good: The timeout is the config value `CART_SOURCE_TIMEOUT_MS`, default 3000.
 - Bad: A slow SQLite query that does not wait for a lock still blocks the process. Indexed lookups of 50 IDs make this very unlikely.
