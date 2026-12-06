@@ -66,9 +66,10 @@ The table holds new work only. Catalog (issue #1) and cart (issue #2) have no ro
 
 | ID | Title | Summary | Priority | Depends on |
 |---|---|---|---|---|
-| P-01 | Checkout and place order | A guest shopper enters made-up delivery details, reviews the cart and places an order, with old orders deleted after 30 days (Q3, Q7). | high | none |
+| P-01 | Checkout and place order | A guest shopper enters made-up delivery details, reviews the cart and places an order, with old orders deleted after 30 days (Q3, Q7). | high | P-04 |
 | P-02 | Pay with test payment | A shopper pays an order with a simulated payment and sees success or failure (Q4). | high | P-01 |
 | P-03 | View an order | A shopper opens an order without sign-in and sees its products, total and payment state (Q2, Q3). | medium | P-01 |
+| P-04 | Foundation: deployment base | The deployment base: the environment of the architecture, a deploy command with a smoke test, and one thin page that is deployed and loads. No shop features (Q5, Q6). | high | none |
 
 ## Risks
 - The quality report of issue #2 has no evidence for the performance target, the ZAP scan or browsers other than Chrome.
