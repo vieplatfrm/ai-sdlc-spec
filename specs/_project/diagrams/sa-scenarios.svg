@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="300" viewBox="0 0 1180 300" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 3b13860edadb0f0cde273f2ab6576eecbd7e7f3d742b49f27e790229f62f3e8d -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1180" height="300" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Scenarios view: the purchase journey of a guest shopper</text>
+<rect x="20" y="110" width="150" height="80" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="95.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Guest shopper</text>
+<text x="95.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">or demo viewer</text>
+<rect x="230" y="110" width="150" height="80" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="305.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Browse catalog</text>
+<text x="305.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">(exists, #1)</text>
+<rect x="420" y="110" width="150" height="80" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="495.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Cart</text>
+<text x="495.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">(exists, #2)</text>
+<rect x="610" y="110" width="150" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="685.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Checkout</text>
+<text x="685.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">P-01</text>
+<rect x="800" y="110" width="150" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="875.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Test payment</text>
+<text x="875.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">P-02</text>
+<rect x="990" y="110" width="170" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1075.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">View order</text>
+<text x="1075.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">P-03</text>
+<rect x="230" y="220" width="530" height="50" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="495.0" y="251.0" font-size="16" text-anchor="middle" fill="#1e1e1e">P-04 Foundation: deploy command, smoke test, one page</text>
+<line x1="170" y1="150" x2="230" y2="150" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="380" y1="150" x2="420" y2="150" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="570" y1="150" x2="610" y2="150" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="760" y1="150" x2="800" y2="150" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="950" y1="150" x2="990" y2="150" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="20" y="62" font-size="13" fill="#1e1e1e">Goal G-01: product list to paid order in 3 minutes or less. Grey boxes exist. Blue boxes are new work.</text>
+</svg>

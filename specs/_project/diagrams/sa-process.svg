@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="300" viewBox="0 0 1260 300" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: e47c454536558a895c9cf804abd8d194a036894ccdf6aac992883398eb997d12 -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1260" height="300" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Process view: place an order and pay (one transaction)</text>
+<rect x="20" y="110" width="130" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="85.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Browser</text>
+<rect x="260" y="110" width="130" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="325.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">proxy</text>
+<rect x="500" y="110" width="130" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="565.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">app</text>
+<rect x="740" y="110" width="130" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="805.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">SQLite</text>
+<rect x="980" y="110" width="250" height="70" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1105.0" y="141.0" font-size="16" text-anchor="middle" fill="#1e1e1e">cleanup: delete orders</text>
+<text x="1105.0" y="161.0" font-size="16" text-anchor="middle" fill="#1e1e1e">older than 30 days</text>
+<line x1="150" y1="145" x2="260" y2="145" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="174" y="134" width="63" height="18" fill="#ffffff"/>
+<text x="205" y="148" font-size="13" text-anchor="middle" fill="#1e1e1e">1 order</text>
+<line x1="390" y1="145" x2="500" y2="145" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="418" y="134" width="55" height="18" fill="#ffffff"/>
+<text x="445" y="148" font-size="13" text-anchor="middle" fill="#1e1e1e">2 HTTP</text>
+<line x1="630" y1="145" x2="740" y2="145" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="662" y="134" width="47" height="18" fill="#ffffff"/>
+<text x="685" y="148" font-size="13" text-anchor="middle" fill="#1e1e1e">3 SQL</text>
+<line x1="980" y1="145" x2="870" y2="145" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="902" y="134" width="47" height="18" fill="#ffffff"/>
+<text x="925" y="148" font-size="13" text-anchor="middle" fill="#1e1e1e">daily</text>
+<text x="20" y="232" font-size="13" fill="#1e1e1e">Step 3 reduces stock and creates the order together. A repeated pay request does not pay twice.</text>
+<text x="20" y="257" font-size="13" fill="#1e1e1e">Rate limit: 600 requests per minute for each client address, in the proxy. One app instance only.</text>
+</svg>

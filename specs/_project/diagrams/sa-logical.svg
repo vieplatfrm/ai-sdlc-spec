@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="330" viewBox="0 0 1180 330" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: af113135d262a19e1f7f82895e431300a74648bc847e50cb302e22214b258e3e -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1180" height="330" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Logical view: containers of ShopLite</text>
+<rect x="20" y="120" width="160" height="80" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="100.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Browser</text>
+<text x="100.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">HTML, cart in</text>
+<text x="100.0" y="186.0" font-size="16" text-anchor="middle" fill="#1e1e1e">localStorage</text>
+<rect x="230" y="60" width="920" height="240" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="240" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host boundary (Docker Compose, one host)</text>
+<rect x="260" y="120" width="170" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="345.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">proxy</text>
+<text x="345.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Caddy: TLS,</text>
+<text x="345.0" y="186.0" font-size="16" text-anchor="middle" fill="#1e1e1e">rate limit</text>
+<rect x="490" y="120" width="260" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="620.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">app (Node.js, Express)</text>
+<text x="620.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">catalog, cart, checkout,</text>
+<text x="620.0" y="186.0" font-size="16" text-anchor="middle" fill="#1e1e1e">payment, orders, cleanup</text>
+<rect x="820" y="120" width="170" height="80" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="905.0" y="156.0" font-size="16" text-anchor="middle" fill="#1e1e1e">data volume</text>
+<text x="905.0" y="176.0" font-size="16" text-anchor="middle" fill="#1e1e1e">SQLite file</text>
+<rect x="820" y="220" width="170" height="60" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="905.0" y="256.0" font-size="16" text-anchor="middle" fill="#1e1e1e">backup (daily)</text>
+<line x1="180" y1="160" x2="260" y2="160" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="196" y="149" width="47" height="18" fill="#ffffff"/>
+<text x="220" y="163" font-size="13" text-anchor="middle" fill="#1e1e1e">HTTPS</text>
+<line x1="430" y1="160" x2="490" y2="160" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="441" y="149" width="38" height="18" fill="#ffffff"/>
+<text x="460" y="163" font-size="13" text-anchor="middle" fill="#1e1e1e">HTTP</text>
+<line x1="750" y1="160" x2="820" y2="160" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="770" y="149" width="30" height="18" fill="#ffffff"/>
+<text x="785" y="163" font-size="13" text-anchor="middle" fill="#1e1e1e">SQL</text>
+<line x1="905" y1="220" x2="905" y2="200" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="886" y="199" width="38" height="18" fill="#ffffff"/>
+<text x="905" y="213" font-size="13" text-anchor="middle" fill="#1e1e1e">copy</text>
+<text x="260" y="227" font-size="13" fill="#1e1e1e">Only proxy publishes ports.</text>
+<text x="260" y="243" font-size="13" fill="#1e1e1e">Backup removes order rows.</text>
+</svg>

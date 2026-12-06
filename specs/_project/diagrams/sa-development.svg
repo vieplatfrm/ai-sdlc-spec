@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="330" viewBox="0 0 1180 330" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 0a8677bf4f4ebe31e1d1d38d9ba4477e239fc7749d0aad2a53cc59e238e6fd6c -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1180" height="330" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Development view: code repo and spec repo</text>
+<rect x="20" y="60" width="300" height="240" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="30" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Specs repo (ai-sdlc-spec)</text>
+<rect x="40" y="110" width="260" height="50" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="170.0" y="141.0" font-size="16" text-anchor="middle" fill="#1e1e1e">brief.md, architecture.md</text>
+<rect x="40" y="180" width="260" height="50" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="170.0" y="211.0" font-size="16" text-anchor="middle" fill="#1e1e1e">adr/ADR-nn.md</text>
+<rect x="400" y="60" width="760" height="240" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="410" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Code repo (ai-sdlc-code1)</text>
+<rect x="420" y="110" width="220" height="50" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530.0" y="131.0" font-size="16" text-anchor="middle" fill="#1e1e1e">src/catalog, src/cart,</text>
+<text x="530.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">src/checkout, src/orders</text>
+<rect x="660" y="110" width="220" height="50" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="770.0" y="131.0" font-size="16" text-anchor="middle" fill="#1e1e1e">src/db, src/config.js,</text>
+<text x="770.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">src/public</text>
+<rect x="900" y="110" width="240" height="50" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1020.0" y="131.0" font-size="16" text-anchor="middle" fill="#1e1e1e">src/deploy: compose, deploy.sh,</text>
+<text x="1020.0" y="151.0" font-size="16" text-anchor="middle" fill="#1e1e1e">smoke.js, backup.js</text>
+<rect x="420" y="190" width="360" height="50" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="600.0" y="221.0" font-size="16" text-anchor="middle" fill="#1e1e1e">tests: unit (node --test), cucumber features</text>
+<rect x="800" y="190" width="340" height="50" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="970.0" y="221.0" font-size="16" text-anchor="middle" fill="#1e1e1e">harness-overrides.yaml: commands</text>
+<line x1="300" y1="135" x2="420" y2="135" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="332" y="124" width="55" height="18" fill="#ffffff"/>
+<text x="360" y="138" font-size="13" text-anchor="middle" fill="#1e1e1e">drives</text>
+<text x="420" y="272" font-size="13" fill="#1e1e1e">One module for each area. Configuration from environment variables, checked in config.js.</text>
+</svg>
