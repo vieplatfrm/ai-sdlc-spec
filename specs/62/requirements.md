@@ -1,7 +1,7 @@
 ---
 artifact: requirements
 pbi: 62
-status: approved
+status: stale
 harness_version: 1.16.3
 template_version: 1.1.0
 upstream:
