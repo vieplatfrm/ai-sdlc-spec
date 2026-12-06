@@ -1,7 +1,7 @@
 ---
 artifact: requirements
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.16.3
 template_version: 1.1.0
 upstream:
@@ -97,9 +97,9 @@ One statement per requirement. Use "shall". Use measurable values.
 | REQ-15 | The smoke test shall use only Node.js built-in modules. | US-02 |
 | REQ-16 | The system shall serve the thin page over HTTPS with the text "ShopLite" and a link to the product list, and with no checkout, payment or order element. | US-03 |
 | REQ-17 | The service `backup` shall write one copy of the database each day with the SQLite backup function. | US-04 |
+| REQ-18 | The deploy command shall keep the stored data and exit with code 0 when the person runs it again on the same commit or on an earlier commit. | US-01 |
 | REQ-19 | The smoke test shall accept an untrusted certificate only for the host name `localhost`. | US-02 |
 | REQ-20 | Each backup copy shall hold 0 order rows. | US-04 |
-| REQ-18 | The deploy command shall keep the stored data and exit with code 0 when the person runs it again on the same commit or on an earlier commit. | US-01 |
 
 ## Scenarios
 Each scenario has the tag of the requirement it proves.
