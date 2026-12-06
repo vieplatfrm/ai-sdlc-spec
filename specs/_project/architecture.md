@@ -2,7 +2,7 @@
 artifact: project-architecture
 pbi: _project
 status: approved
-harness_version: 1.16.1
+harness_version: 1.16.2
 template_version: 1.1.0
 upstream:
   brief.md: 87582c04d29528ec80f7a7cae7032600be699df7
