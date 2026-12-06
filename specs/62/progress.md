@@ -2,14 +2,15 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 62`. Do not edit it.
 
-Current step: PO (ready)
+Current step: BA (in review)
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
-| PO | ready | - | - | - |
-| BA | waiting | - | - | waits for the step before |
-| SA | waiting | - | - | waits for the step before |
-| TL | waiting | - | - | waits for the step before |
-| QE-1 | waiting | - | - | waits for the step before |
+| BA | in review | this PR | specs/62/requirements.md | - |
+| TL | waiting | - | - | E2 requirements.md status=stale; E3 project:architecture.md CI=failure on 9b3da121 |
+| SA | waiting | - | - | E1 missing: plan.md |
+| QE-1 | waiting | - | - | E1 missing: plan.md, adr-log.md; E2 requirements.md status=stale |
 | Dev | waiting | - | - | waits for plan.md |
-| QE-2 | waiting | - | - | waits for the step before |
+| QE-2 | waiting | - | - | E1 missing: test-spec.md |
+| DevOps | waiting | - | - | E1 missing: quality-report.md; E3 project:architecture.md CI=failure on 9b3da121 |
+| BA demo | waiting | - | - | E1 missing: deployment.md, quality-report.md; E2 requirements.md status=stale |
