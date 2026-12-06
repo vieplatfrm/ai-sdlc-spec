@@ -29,7 +29,7 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
-    uses: vieplatfrm/ai-sdlc-harness/.github/workflows/validate.yml@v1.13.0
+    uses: vieplatfrm/ai-sdlc-harness/.github/workflows/validate.yml@v1.15.0
     with:
       kind: specs
       harness_repo: vieplatfrm/ai-sdlc-harness
@@ -81,7 +81,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.route.outputs.matrix) }}
-    uses: vieplatfrm/ai-sdlc-harness/.github/workflows/run-role.yml@v1.13.0
+    uses: vieplatfrm/ai-sdlc-harness/.github/workflows/run-role.yml@v1.15.0
     with:
       role: ${{ matrix.role }}
       pbi: ${{ matrix.pbi }}
