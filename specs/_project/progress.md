@@ -2,9 +2,9 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi _project`. Do not edit it.
 
-Current step: PO brief (ready)
+Current step: SA architecture (in review)
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
-| PO brief | ready | - | - | - |
-| SA architecture | waiting | - | - | E1 missing: brief.md |
+| PO brief | done | #54 merged | specs/_project/brief.md | - |
+| SA architecture | in review | this PR | specs/_project/architecture.md | - |

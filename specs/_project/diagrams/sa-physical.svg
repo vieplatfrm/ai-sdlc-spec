@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: e497f2a9f71b821d821677fb94d620dacfb2b98bca7158ed3e8b600c0cc5ff95 -->
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1280" height="400" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Physical view: deployment of environment demo</text>
+<rect x="20" y="140" width="160" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="100.0" y="171.0" font-size="16" text-anchor="middle" fill="#1e1e1e">DevOps step</text>
+<text x="100.0" y="191.0" font-size="16" text-anchor="middle" fill="#1e1e1e">deploy, smoke</text>
+<rect x="20" y="250" width="160" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="100.0" y="291.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Person (operator)</text>
+<rect x="330" y="60" width="930" height="320" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="340" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host (one Linux host): Docker Engine, Compose project shoplite</text>
+<rect x="360" y="140" width="170" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="445.0" y="171.0" font-size="16" text-anchor="middle" fill="#1e1e1e">proxy</text>
+<text x="445.0" y="191.0" font-size="16" text-anchor="middle" fill="#1e1e1e">ports 80, 443</text>
+<rect x="580" y="140" width="200" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="680.0" y="171.0" font-size="16" text-anchor="middle" fill="#1e1e1e">app</text>
+<text x="680.0" y="191.0" font-size="16" text-anchor="middle" fill="#1e1e1e">port 3000 private</text>
+<rect x="830" y="140" width="170" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="915.0" y="181.0" font-size="16" text-anchor="middle" fill="#1e1e1e">volume: SQLite</text>
+<rect x="1030" y="140" width="200" height="70" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1130.0" y="181.0" font-size="16" text-anchor="middle" fill="#1e1e1e">backup: 7 copies</text>
+<rect x="360" y="250" width="420" height="60" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="570.0" y="286.0" font-size="16" text-anchor="middle" fill="#1e1e1e">~/.config/shoplite: demo.env, secrets/</text>
+<line x1="180" y1="175" x2="360" y2="175" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="214" y="164" width="112" height="18" fill="#ffffff"/>
+<text x="270" y="178" font-size="13" text-anchor="middle" fill="#1e1e1e">deploy, smoke</text>
+<line x1="180" y1="284" x2="360" y2="282" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="222" y="272" width="96" height="18" fill="#ffffff"/>
+<text x="270" y="286" font-size="13" text-anchor="middle" fill="#1e1e1e">sets values</text>
+<line x1="530" y1="175" x2="580" y2="175" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="780" y1="175" x2="830" y2="175" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1030" y1="175" x2="1000" y2="175" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="342" font-size="13" fill="#1e1e1e">Single environment: demo. Rollback: deploy the previous good commit.</text>
+</svg>
