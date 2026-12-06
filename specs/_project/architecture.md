@@ -1,7 +1,7 @@
 ---
 artifact: project-architecture
 pbi: _project
-status: approved
+status: stale
 harness_version: 1.15.0
 template_version: 1.1.0
 upstream:
