@@ -33,7 +33,7 @@ jobs:
     with:
       kind: specs
       harness_repo: vieplatfrm/ai-sdlc-harness
-      harness_ref: v1.11.0
+      harness_ref: v1.16.3
     secrets: inherit
 
   route:
@@ -58,7 +58,7 @@ jobs:
         run: |
           echo "HARNESS_HOME=$RUNNER_TEMP/harness" >> "$GITHUB_ENV"
           git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
-            clone --quiet --depth 1 --branch v1.11.0 "https://github.com/vieplatfrm/ai-sdlc-harness.git" "$RUNNER_TEMP/harness"
+            clone --quiet --depth 1 --branch v1.16.3 "https://github.com/vieplatfrm/ai-sdlc-harness.git" "$RUNNER_TEMP/harness"
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -88,5 +88,5 @@ jobs:
       task: ${{ matrix.task }}
       pr_number: ${{ matrix.pr_number }}
       harness_repo: vieplatfrm/ai-sdlc-harness
-      harness_ref: v1.11.0
+      harness_ref: v1.16.3
     secrets: inherit
