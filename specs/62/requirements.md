@@ -1,7 +1,7 @@
 ---
 artifact: requirements
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.16.3
 template_version: 1.1.0
 upstream:
@@ -336,5 +336,5 @@ Why it matters: The brief allows no paid service, and the PBI names no public ho
 | C. HTTP only | No certificate work | Fails the ASVS level 1 target |
 
 Default used: A
-Why the default: It keeps goal G-03 (no paid service). REQ-17 follows from this default.
+Why the default: It keeps goal G-03 (no paid service). REQ-17 follows from this default. It matches Q1 of the project architecture (host `localhost`).
 Reviewer action: choose A, B or C
