@@ -2,15 +2,16 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 62`. Do not edit it.
 
-Current step: BA (in review)
+Current step: TL requirements (in review)
+Workflow: technical
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
-| BA | in review | this PR | specs/62/requirements.md | - |
-| TL | waiting | - | - | E2 requirements.md status=stale; E3 project:architecture.md CI=failure on 9b3da121 |
+| TL requirements | in review | this PR | specs/62/requirements.md | - |
+| TL | waiting | - | - | E2 requirements.md status=stale; E5 requirements.md has no upstream SHA for project:architecture.md |
 | SA | waiting | - | - | E1 missing: plan.md |
-| QE-1 | waiting | - | - | E1 missing: plan.md, adr-log.md; E2 requirements.md status=stale |
+| QE-1 | waiting | - | - | E1 missing: plan.md, adr-log.md; E2 requirements.md status=stale; E5 requirements.md has no upstream |
 | Dev | waiting | - | - | waits for plan.md |
 | QE-2 | waiting | - | - | E1 missing: test-spec.md |
-| DevOps | waiting | - | - | E1 missing: quality-report.md; E3 project:architecture.md CI=failure on 9b3da121 |
-| BA demo | waiting | - | - | E1 missing: deployment.md, quality-report.md; E2 requirements.md status=stale |
+| DevOps | waiting | - | - | E1 missing: quality-report.md |
+| TL demo | waiting | - | - | E1 missing: deployment.md, quality-report.md; E2 requirements.md status=stale; E5 requirements.md ha |
