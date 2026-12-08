@@ -4,5 +4,5 @@ Requests that a role passed to a later role. The harness writes this file. Do no
 
 | ID | From | To | Request | Source | Status | Answer |
 |---|---|---|---|---|---|---|
-| H-01 | plan | adr | Block run-time network access out of the host for app and backup with an internal Compose network (PBI 62 H-01). P-01 to P-03 meet it again. | TL run | open |  |
-| H-02 | plan | adr | Choose the app base image: node:22-bookworm-slim or node:22-alpine (PBI 62 H-02). Native modules like better-sqlite3 and later PBIs depend on it. | TL run | open |  |
+| H-01 | plan | adr | Block run-time network access out of the host for app and backup with an internal Compose network (PBI 62 H-01). P-01 to P-03 meet it again. | TL run | done | I created ADR-03: app and backup only on the internal Compose network backend. Only proxy is on edge and publishes ports (REQ-08, REQ-21). (SA) |
+| H-02 | plan | adr | Choose the app base image: node:22-bookworm-slim or node:22-alpine (PBI 62 H-02). Native modules like better-sqlite3 and later PBIs depend on it. | TL run | done | I created ADR-04: node:22-bookworm-slim, pinned to a patch version, build and run stages, USER node. Alpine is rejected because of musl and native modules. (SA) |
