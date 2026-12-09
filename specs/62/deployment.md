@@ -40,7 +40,7 @@ FAILED
 |---|---|---|---|---|
 | T-03.1 | resource | Outgoing HTTPS for the image build | done | The build step of `deploy.sh` passed. The images were built. |
 | T-05.1 | config | `SITE_ADDRESS` in `~/.config/shoplite/demo.env` | declined | The setting is optional. I did not read the file. The deploy used the default `localhost`. |
-| T-05.2 | resource | Host ports 80 and 443 | pending-person | Port 80 is not free: "port is already allocated". A person must free ports 80 and 443 and keep port 3000 closed. |
+| T-05.2 | resource | Host ports 80 and 443 | pending-person | Port 80 is not free: "port is already allocated". A person must free ports 80 and 443, or (reviewer choice Q1: B) a developer must move `proxy` to other ports. Keep port 3000 closed. |
 | T-05.3 | resource | Docker Engine with Docker Compose v2 | done | `docker compose` built the images and started `app`. |
 | T-06.1 | resource | `git` and Docker Compose v2 on the `PATH` | done | `deploy.sh` ran `git` and `docker compose`. |
 | T-06.2 | config | `~/.config/shoplite/demo.env` | declined | The file is optional. I did not read host config files. The deploy used the default values. |
@@ -57,6 +57,7 @@ FAILED
 
 ## Risks
 - Another service answers on port 80 and returns 404. The smoke checks reached that service, not ShopLite.
-- `app` is healthy, but `proxy` and `backup` are not running. A person must free port 80, then run the deploy again.
+- `app` is healthy, but `proxy` and `backup` are not running. Per reviewer choice Q1: B, a developer must move `proxy` to other ports, then run the deploy again.
 - The quality report is FAIL (D-01 to D-08). This deploy is the first real run and does not close them.
 - Open Question Q1: How do we continue? Options: A. A person frees ports 80 and 443 and runs the deploy again (default). B. Move `proxy` to other ports. Default used: A.
+  Reviewer chose B: move `proxy` to other host ports. The ports are set in the code repo, which I cannot change. A developer must make the ports configurable and then run the deploy again.
