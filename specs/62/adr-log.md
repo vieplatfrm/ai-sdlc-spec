@@ -1,7 +1,7 @@
 ---
 artifact: adr-log
 pbi: 62
-status: approved
+status: stale
 harness_version: 1.20.0
 template_version: 1.1.0
 upstream:
