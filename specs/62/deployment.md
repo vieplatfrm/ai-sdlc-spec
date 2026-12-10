@@ -1,7 +1,7 @@
 ---
 artifact: deployment
 pbi: 62
-status: approved
+status: stale
 harness_version: 1.19.1
 template_version: 1.1.0
 upstream:
