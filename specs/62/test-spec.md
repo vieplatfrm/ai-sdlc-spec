@@ -1,13 +1,13 @@
 ---
 artifact: test-spec
 pbi: 62
-status: stale
-harness_version: 1.19.1
+status: approved
+harness_version: 1.20.0
 template_version: 1.1.0
 upstream:
   requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
-  plan.md: f883c4b2838ee32ae07e5f65e5792fee7333d869
-  adr-log.md: a767db2b66313338fa658e418f7717e99f6c0d36
+  plan.md: 2e4b64b3e9f434b04d44802d5b30f0daa1c4fb33
+  adr-log.md: ed57e68d019b2412421f5a23e3c0f0e498337a2c
 decisions:
   Q1: A (default)
 template: test-spec
@@ -25,12 +25,12 @@ no_na:
 # Test specification: Foundation: deployment base
 
 ## Summary
-66 test cases: 43 unit (TC-01..TC-43), 8 integration (TC-44..TC-51) and 15 end-to-end (TC-52..TC-66).
-They cover REQ-01..REQ-21, TH-16..TH-24 and each testable quality target. Availability 99.0% each month needs monitoring. The p95 load test is in P-01 (requirements Q2).
+75 test cases: 50 unit, 9 integration and 16 end-to-end. TC-67..TC-75 are new for rework round 1 (F-01: the proxy ports can move).
+They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availability needs monitoring. The p95 load test is in P-01.
 1 open question uses default A.
 
 ## Test cases
-Unit = Node test runner in one process. It uses static file reads, temp SQLite files, fake `docker` and `git` on `PATH`, and local servers. Integration = Cucumber + supertest on `createApp`, or one real Docker build (Docker-gated). End-to-end = real deploy on the `demo` host.
+Unit = Node test runner in one process. It uses static file reads, temp SQLite files, fake `docker` and `git` on `PATH`, and local servers. Integration = Cucumber + supertest on `createApp`, or one real Docker build (Docker-gated). End-to-end = real deploy on the `demo` host. There, `HTTP` and `HTTPS` mean the 2 proxy ports (8080 and 8443 in the plan).
 
 | ID | REQ | Scenario | Level | Expected result |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Unit = Node test runner in one process. It uses static file reads, temp SQLite f
 | TC-14 | REQ-06 | Volumes in `compose.yaml` | unit | Named volume `data` at `/data` in `app` and `backup`. `DB_PATH=/data/catalog.db` |
 | TC-15 | REQ-07 | No `~/.config/shoplite/demo.env` (temp `HOME`) | unit | Exit 0. A note is printed. No `--env-file` argument |
 | TC-16 | REQ-07 | File exists in temp `HOME` | unit | Each `docker compose` call has `--env-file <path>` |
-| TC-17 | REQ-08 | `ports` entries in `compose.yaml` (TH-17) | unit | Only `proxy` has `ports`: exactly `80:80` and `443:443`. No `network_mode: host` |
+| TC-17 | REQ-08 | `ports` in `compose.yaml` with `HTTP_PORT` and `HTTPS_PORT` unset (TH-17) | unit | Only `proxy` has `ports`: the values resolve to `80:80` and `443:443`. No `network_mode: host` |
 | TC-18 | REQ-09 | Restart policy in `compose.yaml` | unit | `restart: unless-stopped` on all 3 services |
 | TC-19 | REQ-11 | Smoke against local servers where all checks pass | unit | 5 `PASS` lines in order `health`, `products`, `cart page`, `redirect`, `thin page`. Exit 0 |
 | TC-20 | REQ-11 | Check list in `smoke.js` | unit | 5 named functions. A test adds 1 function and gets 6 lines (Maintainability) |
@@ -78,8 +78,8 @@ Unit = Node test runner in one process. It uses static file reads, temp SQLite f
 | TC-42 | REQ-20 | `app.Dockerfile` and `app.Dockerfile.dockerignore` (TH-18, TH-22, TH-24) | unit | Pinned `node:22.x.y-bookworm-slim`. `npm ci --omit=dev`. `USER node`. Ignore `.git`, `.env*`, `*.db`, `tests`. No secret in `ENV` or `ARG` |
 | TC-43 | REQ-21 | Networks in `compose.yaml` | unit | `backend` has `internal: true`. `app`, `backup` only on `backend`. `proxy` on `edge` and `backend` |
 | TC-44 | REQ-01 | `@REQ-01` `docker compose -f src/deploy/compose.yaml config --services` | integration | Exactly `proxy`, `app`, `backup` |
-| TC-45 | REQ-03 | `@REQ-03` real build fails (temp repo, Dockerfile step `RUN false`) | integration | Exit not 0. 0 `shoplite` containers |
-| TC-46 | REQ-04 | `@REQ-04` temp repo where `/health` gives 500 | integration | Exit not 0 at 120 s or less after the start of `up` |
+| TC-45 | REQ-03 | `@REQ-03` real build fails (temp repo, Dockerfile step `RUN false`) | integration | Exit not 0. No container starts |
+| TC-46 | REQ-04 | `@REQ-04` temp repo where `/health` gives 500, on free proxy ports | integration | Exit not 0 at 120 s or less after the start of `up`. The cause is the unhealthy `app`, not a port conflict |
 | TC-47 | REQ-10 | `@REQ-10` supertest `GET /health` | integration | 200, `status` `ok`, in 1 s or less |
 | TC-48 | REQ-20 | File list and config of the built app image | integration | No `.git`, `.env`, `*.db`, `tests`. User `node`, uid not 0. No secret in `Env` |
 | TC-49 | REQ-02 | `npm audit` and pinned Caddy version (TH-24) | integration | 0 high or critical findings. Caddy tag has a patch version |
@@ -88,18 +88,27 @@ Unit = Node test runner in one process. It uses static file reads, temp SQLite f
 | TC-52 | REQ-02 | `@REQ-02` deploy on a clean `demo` host | e2e | Exit 0. 3 running services. `app` healthy. 10 min or less |
 | TC-53 | REQ-05 | `@REQ-05` after a deploy, inspect images | e2e | Tag and label equal the printed commit ID |
 | TC-54 | REQ-06 | `@REQ-06` 3 products stored. Deploy same commit, then earlier commit, then current again | e2e | Each exit 0 in 10 min or less. 3 products stay (Flexibility) |
-| TC-55 | REQ-07 | `@REQ-07` deploy with no file, then with `SITE_ADDRESS=localhost:443` in `demo.env` | e2e | Each exit 0. `proxy` has the value from the file |
-| TC-56 | REQ-08 | `@REQ-08` other host connects to ports 80, 443, 3000 | e2e | 80, 443 accepted. 3000 refused |
+| TC-55 | REQ-07 | `@REQ-07` temp `HOME`, ports in the environment: deploy with no file, then with `SITE_ADDRESS=shoplite.localhost` (no port) in `demo.env` | e2e | Each exit 0. `proxy` has the value from the file |
+| TC-56 | REQ-08 | `@REQ-08` other host connects to `HTTP`, `HTTPS` and 3000. List the published ports of `shoplite` | e2e | `HTTP`, `HTTPS` accepted. 3000 refused. Only `proxy` publishes these 2 ports. If they are not 80 and 443, record a deviation from REQ-08 (plan Q3) |
 | TC-57 | REQ-09 | `@REQ-09` `sudo kill -9` the host PID of the `app` process | e2e | `GET /health` 200 in 60 s or less |
 | TC-58 | REQ-09 | `docker compose stop app`, then wait 90 s | e2e | `app` stays stopped |
-| TC-59 | REQ-11 | `@REQ-11` smoke after the deploy | e2e | 5 `PASS`. Exit 0 |
+| TC-59 | REQ-11 | `@REQ-11` smoke after the deploy, with no port variables in the shell | e2e | 5 `PASS`. Exit 0 |
 | TC-60 | REQ-12 | `@REQ-12` delete all products in a test copy, then smoke | e2e | `FAIL products`. Exit 1 |
 | TC-61 | REQ-13 | `@REQ-13` time 5 smoke runs | e2e | Each 30 s or less |
-| TC-62 | REQ-15 | `@REQ-15` smoke with `SMOKE_BASE_URL=https://example.org` mapped to the host | e2e | Certificate rejected. Exit 1 |
-| TC-63 | REQ-16 | Thin page in Chrome, Edge, Firefox, WebKit at 360 px | e2e | 200 over HTTPS. No horizontal scroll (Compatibility) |
-| TC-64 | REQ-20 | `@REQ-20` secret scan of repo history, image files, service logs (Q1). Owner of `/data` | e2e | 0 findings. `/data` owned by `node` (TH-22) |
+| TC-62 | REQ-15 | `@REQ-15` smoke with `SMOKE_BASE_URL=https://example.org:<HTTPS>` mapped to the host | e2e | HTTPS checks `FAIL` with a TLS error. Exit 1 |
+| TC-63 | REQ-16 | Thin page on `HTTPS` in Chrome, Edge, Firefox, WebKit at 360 px | e2e | 200 over HTTPS. No horizontal scroll (Compatibility) |
+| TC-64 | REQ-20 | `@REQ-20` secret scan of repo history, image files, service logs (Q1). Owner of `/data` | e2e | 3 scans run with 0 findings. A missing `gitleaks` fails the test. `/data` owned by `node` (TH-22) |
 | TC-65 | REQ-21 | `app` and `backup` connect to `example.org:443` and `1.1.1.1:443` | e2e | Each fails in 5 s or less |
 | TC-66 | REQ-21 | `@REQ-21` read `/proc/net/tcp` and `tcp6` of each container each 0.5 s during a smoke run | e2e | 0 remote addresses outside the `demo` host |
+| TC-67 | REQ-08 | Outline: `HTTP_PORT`/`HTTPS_PORT` = 8080/8443, 8080/unset, unset/8443, empty/empty | unit | Published `8080:80` + `8443:8443`, `8080:80` + `443:443`, `80:80` + `8443:8443`, `80:80` + `443:443` |
+| TC-68 | REQ-08 | `proxy` environment in `compose.yaml` and the Caddy site address | unit | `PUBLIC_HTTPS_PORT=${HTTPS_PORT:-443}`. No `HTTPS_PORT` passed. Site ends with `:{$PUBLIC_HTTPS_PORT:443}` |
+| TC-69 | REQ-08 | Real proxy: `PUBLIC_HTTPS_PORT` differs from `https_port`. Send HTTP, then HTTPS on the public port | integration | `Location` is `https://localhost:<public port>/`. HTTPS on that port answers |
+| TC-70 | REQ-11 | Outline for each port: environment and file, file only (with comments and a quoted value), neither | unit | Environment value, file value (as Compose reads it), then default 80 or 443 |
+| TC-71 | REQ-11 | `demo.env` in a temp `HOME` sets the ports of 2 local servers. Run smoke (F-01 regression) | unit | Smoke calls those 2 ports. 5 `PASS`. Exit 0 |
+| TC-72 | REQ-12 | Outline: public HTTPS 8443 with `Location` port 8443, none, 443. Public 443 with none, 443, 8443 | unit | 8443: only 8443 passes. 443: none and 443 pass. Others `FAIL redirect`, exit 1 |
+| TC-73 | REQ-11 | `SMOKE_BASE_URL` set, with a moved `HTTP_PORT` | unit | HTTPS checks use `SMOKE_BASE_URL`. The redirect check uses `HTTP_PORT` |
+| TC-74 | REQ-02 | Helper in `tests/deploy/host.js`: temp `HOME` with and without `demo.env` | unit | With file: `--env-file <path>` and the file ports. Without: no `--env-file`, ports 80 and 443 |
+| TC-75 | REQ-02 | Another service holds 80 and 443. `demo.env` moves the ports. Deploy, then smoke (F-01 regression) | e2e | Both exit 0. `proxy`, `app`, `backup` run. 5 `PASS`. The other service still runs |
 
 ## Test data
 | Data set | Content | Source |
@@ -109,36 +118,40 @@ Unit = Node test runner in one process. It uses static file reads, temp SQLite f
 | Fake tools | `docker` and `git` shell stubs that log arguments and exit with a set code | `tests/deploy/fakes/` |
 | Smoke servers | Local HTTP and HTTPS servers with one route set for each case. Self-signed certificate | Made at test start with `node:crypto` |
 | Backups | 0, 6, 7 and 10 empty copies with dates in the name | Temp folder |
+| Host files | `demo.env` with `HTTP_PORT` and `HTTPS_PORT` | Temp `HOME`. Never change the real file |
 | Bad repos | Temp git clone with `RUN false` or a `/health` that gives 500 | Test helper |
 
 - Use a fake clock for backup days and smoke limits. TC-24, TC-46 and TC-57 alone wait in real time.
+- Each smoke and deploy unit test uses a temp `HOME` and clears `HTTP_PORT` and `HTTPS_PORT`.
 - Use no real secret and no production data. Make a test copy of the volume before TC-60.
 
 ## How to run
 1. Run `npm ci` with Node 22.
 2. Run unit tests: `npm test`.
 3. Run the Cucumber features: `npx cucumber-js`. One REQ: `npx cucumber-js --tags @REQ-15`.
-4. Run the Docker-gated tests: `npm run test:deploy`. They skip with a message when Docker is not there.
-5. On the `demo` host, run end-to-end tests: `SHOPLITE_E2E=1 npm run test:deploy`.
-6. From another host, run TC-56: `SHOPLITE_HOST=<demo address> npx cucumber-js --tags @REQ-08`.
-7. Run the scan of TC-64: `gitleaks git .`, `gitleaks dir <image export>` and `docker compose logs | gitleaks stdin`.
-8. CI runs steps 2 to 4 on each PR. Run steps 5 to 7 in T-08 and before each demo.
+4. Run the port tests: `node --test tests/smoke/smoke.test.js tests/proxy/proxy.test.js tests/deploy/host.test.js`.
+5. Run the Docker-gated tests: `npm run test:deploy`. They skip with a message when Docker is not there.
+6. On the `demo` host, install `gitleaks`. Set `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`.
+7. On the `demo` host, run end-to-end tests: `SHOPLITE_E2E=1 npm run test:deploy`.
+8. From another host, run TC-56: `SHOPLITE_HOST=<demo address> HTTP_PORT=8080 HTTPS_PORT=8443 npx cucumber-js --tags @REQ-08`.
+9. Run the scans of TC-64: `gitleaks git .`, `gitleaks dir <image export>` and `docker compose -p shoplite logs | gitleaks stdin`.
+10. CI runs steps 2 to 5 on each PR. Run steps 6 to 9 after T-11 and before each demo.
 
 ## Coverage
 | REQ | Test cases |
 |---|---|
 | REQ-01 | TC-01, TC-44 |
-| REQ-02 | TC-02, TC-49, TC-52 |
+| REQ-02 | TC-02, TC-49, TC-52, TC-74, TC-75 |
 | REQ-03 | TC-03, TC-04, TC-05, TC-06, TC-45 |
 | REQ-04 | TC-07, TC-08, TC-46 |
 | REQ-05 | TC-10, TC-11, TC-53 |
 | REQ-06 | TC-12, TC-13, TC-14, TC-54 |
 | REQ-07 | TC-15, TC-16, TC-55 |
-| REQ-08 | TC-17, TC-56 |
+| REQ-08 | TC-17, TC-56, TC-67, TC-68, TC-69 |
 | REQ-09 | TC-18, TC-57, TC-58 |
 | REQ-10 | TC-09, TC-47 |
-| REQ-11 | TC-19, TC-20, TC-59 |
-| REQ-12 | TC-21, TC-22, TC-23, TC-60 |
+| REQ-11 | TC-19, TC-20, TC-59, TC-70, TC-71, TC-73 |
+| REQ-12 | TC-21, TC-22, TC-23, TC-60, TC-72 |
 | REQ-13 | TC-24, TC-25, TC-61 |
 | REQ-14 | TC-26, TC-27 |
 | REQ-15 | TC-28, TC-29, TC-62 |
@@ -159,4 +172,5 @@ Why it matters: The scenario names "a secret scanner" but no tool. The tool must
 | B. A small Node script with regular expressions in `tests/deploy/` | No install | Fewer rules. The team keeps the rules |
 
 Default used: A
+Why the default: Known rules find more than a script that the team must keep.
 Reviewer action: choose A or B
