@@ -2,7 +2,7 @@
 artifact: plan
 pbi: 62
 status: approved
-harness_version: 1.19.1
+harness_version: 1.20.0
 template_version: 1.1.0
 upstream:
   requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
@@ -10,6 +10,7 @@ upstream:
 decisions:
   Q1: A (default)
   Q2: A (default)
+  Q3: A (default)
 template: plan
 section_lines:
   Design: 40
@@ -24,6 +25,9 @@ section_lines:
   Definition of Done: 12
   Risks: 15
   Open questions: 60
+  Rework: 60
+optional_sections:
+  - Rework
 no_na:
   - Summary
   - Design
@@ -38,6 +42,7 @@ The detailed design of this PBI and its tasks. It follows `project:architecture.
 ## Summary
 Add the Compose project `shoplite`, the deploy and smoke commands, the daily backup and the thin page `/foundation` in 8 tasks (T-01..T-08).
 Critical path: T-04 → T-05 → T-06 → T-08 (4 PRs). T-01, T-02, T-03 and T-04 can start in parallel.
+Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3).
 
 ## Design
 - Use the Physical view as it is: one host, environment `demo`, Compose project `shoplite`, files in `src/deploy/` (ADR-01, D-06).
@@ -163,6 +168,9 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-06 | Deploy command: `deploy.sh` (steps 1 to 7 of Behaviour). Docker-gated tests in `tests/deploy/` and the script `test:deploy` in `package.json` | REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07 | T-02, T-05 | M |
 | T-07 | Smoke command: `smoke.js` with the 5 checks, time limits and the TLS rule. Unit tests with a local HTTP server and a test of the TLS options function. Test that it loads only built-in modules | REQ-11, REQ-12, REQ-13, REQ-14, REQ-15 | T-01 | M |
 | T-08 | End-to-end deploy checks on Docker: deploy then smoke, port 3000 refused, app restart in 60 s, `example.org` certificate rejected, secret scan, outgoing connections record. README deploy section and deployment request rows in the dev notes | REQ-02, REQ-08, REQ-09, REQ-15, REQ-20, REQ-21 | T-06, T-07 | M |
+| T-09 | Rework F-01: `compose.yaml` takes the proxy ports from `HTTP_PORT` and `HTTPS_PORT` (defaults 80 and 443). The Caddy site has the public HTTPS port. Regression test: the published ports follow the 2 variables. Files: `src/deploy/compose.yaml`, `src/proxy/Caddyfile`, `tests/unit/compose.test.js`, `tests/unit/proxy-config.test.js`, `tests/proxy/proxy.test.js` | REQ-02, REQ-08 | T-08 | S |
+| T-10 | Rework F-01: `smoke.js` finds the 2 ports, and its redirect check compares the port. Regression test: a `demo.env` in a temporary `HOME` moves the ports, and the smoke run calls them. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-08 | S |
+| T-11 | Rework F-01: the end-to-end tests use the host ports and give the host file to each Compose call. Regression test: the new helper gives `--env-file` and the moved ports. Files: `tests/deploy/host.js`, `tests/deploy/host.test.js`, `tests/deploy/e2e.test.js`, `README.md` | REQ-02, REQ-08 | T-09, T-10 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -171,6 +179,8 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 2. T-05 (after T-03 and T-04) and T-07 (after T-01)
 3. T-06 (after T-02 and T-05)
 4. T-08 (after T-06 and T-07)
+5. Rework round 1: T-09 and T-10 in parallel
+6. T-11 (after T-09 and T-10). Then do the person steps in Rework, deploy and run the demo
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
@@ -182,6 +192,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 - [ ] Each threat control of the task (TH-16 to TH-24) has a test.
 - [ ] Docker-gated tests skip with a clear message when Docker is not there, and pass on the `demo` host.
 - [ ] T-08: one deploy and one smoke run on the `demo` host end with code 0.
+- [ ] T-11: `SHOPLITE_E2E=1 npm run test:deploy` passes on the `demo` host with the moved ports.
 
 ## Risks
 | Risk | Effect | Mitigation |
@@ -192,6 +203,8 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 | Caddy tries to install its local root in a trust store | Log noise or an outgoing call | Check the `proxy` log in T-08. Add `skip_install_trust` to the Caddyfile if necessary |
 | A volume from an earlier run has files owned by `root` | `app` cannot write `catalog.db` | T-03 sets `/data` owner. T-08 tests a deploy on a clean host and a second deploy |
 | The `example.org` check needs a name that points to the host | REQ-15 test is wrong | Use the `servername` and `lookup` options of `node:https` to send `example.org` to `127.0.0.1` |
+| A public host name with moved ports gets no trusted certificate | Browsers reject the site | Move the ports only with `localhost`. Keep 80 and 443 for a public name |
+| The end-to-end tests never ran on a host | A test can fail for a cause other than F-01 | Run them after T-11. The next demo records each new finding |
 | The SA chooses another option in H-01 or H-02 | T-03 and T-05 change | Both are 1 file each. Start T-03 and T-05 after the ADRs merge if possible |
 
 ## Open questions
@@ -219,3 +232,44 @@ Why it matters: The image tag says a commit. A changed file makes the tag false 
 Default used: A
 Why the default: The DevOps step deploys a clean merged branch, so A has no cost there.
 Reviewer action: choose A or B
+
+### Q3. Which ports does REQ-08 permit when the `demo` host moves the proxy ports?
+Why it matters: REQ-08, the Security target and the Physical view name ports 80 and 443. The reviewer chose other ports (`deployment.md` Q1: B).
+
+| Option | Result | Cost |
+|---|---|---|
+| A. Defaults stay 80 and 443. This host sets 2 other ports for `proxy` | The deploy can run. Only `proxy` publishes ports, and `app` stays closed | REQ-08 does not pass word for word on this host |
+| B. As A, and a person first changes REQ-08 to "the 2 proxy ports" | The demo checks a true requirement | A requirements change and an architecture update before the demo |
+| C. A person frees ports 80 and 443. Skip T-09 to T-11 | No change to code or requirements | The other service on the host must stop or move |
+
+Default used: A
+Why the default: It follows the reviewer choice and keeps the intent of REQ-08: only `proxy` is a public entry point.
+Reviewer action: choose A, B or C
+
+## Rework
+
+### Round 1 (demo 9394c77)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-01 | T-09, T-10, T-11 | Another container (`ecommerce-control-plane`) holds host ports 80 and 443. `compose.yaml` fixes `proxy` to these ports |
+
+- `backup` did not run for the same cause: the failed start of `proxy` stopped `docker compose up`. It needs no task of its own.
+- The 404 answers came from the other service. `smoke.js` and `e2e.test.js` also assume ports 80 and 443.
+
+Design change. It replaces the `proxy` ports in Compose details:
+- Ports: `${HTTP_PORT:-80}:80` and `${HTTPS_PORT:-443}:${HTTPS_PORT:-443}`.
+- `compose.yaml` passes `PUBLIC_HTTPS_PORT` to `proxy`, with the value `${HTTPS_PORT:-443}`.
+- Do not pass `HTTPS_PORT` to `proxy`: the Caddyfile already uses that name for `https_port`.
+- The Caddy site address gets the suffix `:{$PUBLIC_HTTPS_PORT:443}`, so that the HTTP redirect names the public port.
+- This redirect behaviour is not proven. The proxy test of T-09 sets a public port that differs from `https_port` and checks `Location`.
+- The proxy test that exists must set `PUBLIC_HTTPS_PORT` to its HTTPS port.
+- `smoke.js` reads each port from the environment, then from `~/.config/shoplite/demo.env`, then uses 80 or 443. It uses built-in modules only (REQ-14).
+- `SMOKE_BASE_URL` still replaces the HTTPS address. The redirect check always uses the HTTP port.
+- In `e2e.test.js`, the health request uses the `get` function of `smoke.js`, because `fetch` rejects the local certificate.
+
+A person does this on the `demo` host before the next deploy:
+1. Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000.
+2. Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`.
+3. Install `gitleaks`, so that TC-64 scans for secrets (deployment request T-08.1).
+
+After the deploy, the thin page is at `https://localhost:8443/foundation`.
