@@ -11,6 +11,7 @@ decisions:
   Q1: A (default)
   Q2: A (default)
   Q3: A (default)
+  Q4: A (default)
 template: plan
 section_lines:
   Design: 40
@@ -42,7 +43,7 @@ The detailed design of this PBI and its tasks. It follows `project:architecture.
 ## Summary
 Add the Compose project `shoplite`, the deploy and smoke commands, the daily backup and the thin page `/foundation` in 8 tasks (T-01..T-08).
 Critical path: T-04 → T-05 → T-06 → T-08 (4 PRs). T-01, T-02, T-03 and T-04 can start in parallel.
-Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3).
+Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3). Round 2 adds T-12 (smoke product list).
 
 ## Design
 - Use the Physical view as it is: one host, environment `demo`, Compose project `shoplite`, files in `src/deploy/` (ADR-01, D-06).
@@ -171,6 +172,7 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-09 | Rework F-01: `compose.yaml` takes the proxy ports from `HTTP_PORT` and `HTTPS_PORT` (defaults 80 and 443). The Caddy site has the public HTTPS port. Regression test: the published ports follow the 2 variables. Files: `src/deploy/compose.yaml`, `src/proxy/Caddyfile`, `tests/unit/compose.test.js`, `tests/unit/proxy-config.test.js`, `tests/proxy/proxy.test.js` | REQ-02, REQ-08 | T-08 | S |
 | T-10 | Rework F-01: `smoke.js` finds the 2 ports, and its redirect check compares the port. Regression test: a `demo.env` in a temporary `HOME` moves the ports, and the smoke run calls them. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-08 | S |
 | T-11 | Rework F-01: the end-to-end tests use the host ports and give the host file to each Compose call. Regression test: the new helper gives `--env-file` and the moved ports. Files: `tests/deploy/host.js`, `tests/deploy/host.test.js`, `tests/deploy/e2e.test.js`, `README.md` | REQ-02, REQ-08 | T-09, T-10 | S |
+| T-12 | Rework F-01: the `products` check of `smoke.js` reads the list from `products`, as `GET /api/products` returns it. The fake shop uses the same field. Regression test: the check passes against the real `createApp` with 1 product. It fails before the fix. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-11 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -181,6 +183,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 4. T-08 (after T-06 and T-07)
 5. Rework round 1: T-09 and T-10 in parallel
 6. T-11 (after T-09 and T-10). Then do the person steps in Rework, deploy and run the demo
+7. Rework round 2: T-12. Then do the person steps in Round 2, deploy and run the demo
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
@@ -193,6 +196,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 - [ ] Docker-gated tests skip with a clear message when Docker is not there, and pass on the `demo` host.
 - [ ] T-08: one deploy and one smoke run on the `demo` host end with code 0.
 - [ ] T-11: `SHOPLITE_E2E=1 npm run test:deploy` passes on the `demo` host with the moved ports.
+- [ ] T-12: after the deploy on the `demo` host, the smoke command prints 5 `PASS` lines and exits 0.
 
 ## Risks
 | Risk | Effect | Mitigation |
@@ -206,6 +210,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 | A public host name with moved ports gets no trusted certificate | Browsers reject the site | Move the ports only with `localhost`. Keep 80 and 443 for a public name |
 | The end-to-end tests never ran on a host | A test can fail for a cause other than F-01 | Run them after T-11. The next demo records each new finding |
 | The SA chooses another option in H-01 or H-02 | T-03 and T-05 change | Both are 1 file each. Start T-03 and T-05 after the ADRs merge if possible |
+| The deploy step starts before a person writes `demo.env` | F-01 occurs again | Do the Round 2 person steps before the deploy step starts |
 
 ## Open questions
 ### Q1. Which name has the ignore file of the app image?
@@ -246,6 +251,18 @@ Default used: A
 Why the default: It follows the reviewer choice and keeps the intent of REQ-08: only `proxy` is a public entry point.
 Reviewer action: choose A, B or C
 
+### Q4. Does round 2 also fix the major test defects D-03 and D-04 of the quality report?
+Why it matters: TC-64 and TC-66 cannot prove REQ-20 and REQ-21. The open finding F-01 does not name them.
+
+| Option | Result | Cost |
+|---|---|---|
+| A. No. Plan only the work for F-01 | Round 2 stays small | The next demo can fail REQ-20 and REQ-21, and need round 3 |
+| B. Yes. Add 1 task for TC-64 and 1 task for TC-66 | The next demo can have proof for REQ-20 and REQ-21 | 2 more PRs for defects that are not demo findings |
+
+Default used: A
+Why the default: A rework round plans tasks for the open findings of the demo.
+Reviewer action: choose A or B
+
 ## Rework
 
 ### Round 1 (demo 9394c77)
@@ -273,3 +290,21 @@ A person does this on the `demo` host before the next deploy:
 3. Install `gitleaks`, so that TC-64 scans for secrets (deployment request T-08.1).
 
 After the deploy, the thin page is at `https://localhost:8443/foundation`.
+
+### Round 2 (demo f9aa695)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-01 | T-12, and the person steps below | `~/.config/shoplite/demo.env` did not set the 2 ports, so `proxy` used port 80. After that, D-01 makes the `products` check fail |
+
+- The port conflict needs no new code. T-09 to T-11 are merged, but the person steps of round 1 were not done.
+- `proxy` and `backup` stayed in state `Created` for the same cause. The 404 answers did not come from ShopLite.
+- D-01 is a code bug: `smoke.js` reads `items`, but the API returns `products`. T-12 fixes it.
+- D-02 to D-09 of the quality report get no task in this round (Q3, Q4).
+
+A person does this on the `demo` host. Do steps 1 to 4 before the next deploy step starts:
+1. Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000.
+2. Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env` of the user who runs the deploy.
+3. Install `gitleaks` (deployment request T-08.1).
+4. Decide Q3. With moved ports, REQ-08 is not true word for word, so the demo can fail it.
+5. Before `SHOPLITE_E2E=1 npm run test:deploy`, run `sudo -v` (deployment request T-11.1).
+6. These tests stop the `shoplite` project (TC-46). Run the deploy again after them, before the demo.
