@@ -1,11 +1,11 @@
 ---
 artifact: adr-madr
 pbi: 62
-status: stale
-harness_version: 1.20.0
+status: approved
+harness_version: 1.22.1
 template_version: 1.1.0
 upstream:
-  plan.md: 2e4b64b3e9f434b04d44802d5b30f0daa1c4fb33
+  plan.md: dc612f17f26e5a78e69989d63ff8ef5a8da87e64
 decisions: {}
 template: adr-madr
 ---

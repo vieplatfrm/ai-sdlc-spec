@@ -1,11 +1,11 @@
 ---
 artifact: adr-madr
 pbi: 62
-status: stale
-harness_version: 1.20.0
+status: approved
+harness_version: 1.22.1
 template_version: 1.1.0
 upstream:
-  plan.md: 2e4b64b3e9f434b04d44802d5b30f0daa1c4fb33
+  plan.md: dc612f17f26e5a78e69989d63ff8ef5a8da87e64
 decisions: {}
 template: adr-madr
 ---
@@ -37,7 +37,8 @@ The host ports of `proxy` come from `HTTP_PORT` and `HTTPS_PORT`, with the defau
 
 ## Consequences
 - Good: a code flaw or a changed package in `app` or `backup` cannot open a connection out of the host.
-- Good: a static test of `compose.yaml` proves the rule (T-05). An end-to-end test records 0 outgoing connections (T-08).
+- Good: a static test of `compose.yaml` checks that the rule is in the file (T-05).
+- Bad: no test proves 0 outgoing connections at run time yet. The end-to-end test of T-08 (TC-66) cannot prove REQ-21 (plan Q4).
 - Good: no host firewall setup, so a clean host gets the same rule from the deploy command.
 - Bad: a later outside call from `app` (an email or a real payment provider) needs a new ADR that changes this rule. The brief permits no provider now (D-03).
 - Bad: `proxy` is on `edge`, so the rule does not block it. With a public DNS name, Caddy calls the ACME server for a certificate. With `localhost`, it makes no outside call.
