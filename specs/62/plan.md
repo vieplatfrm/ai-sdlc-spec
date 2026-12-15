@@ -2,7 +2,7 @@
 artifact: plan
 pbi: 62
 status: approved
-harness_version: 1.20.0
+harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
   requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
@@ -43,7 +43,7 @@ The detailed design of this PBI and its tasks. It follows `project:architecture.
 ## Summary
 Add the Compose project `shoplite`, the deploy and smoke commands, the daily backup and the thin page `/foundation` in 8 tasks (T-01..T-08).
 Critical path: T-04 → T-05 → T-06 → T-08 (4 PRs). T-01, T-02, T-03 and T-04 can start in parallel.
-Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3). Round 2 adds T-12 (smoke product list).
+Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3). Round 2 adds T-12 (smoke product list). Round 3 adds T-13 and T-14 (proof for REQ-20 and REQ-21).
 
 ## Design
 - Use the Physical view as it is: one host, environment `demo`, Compose project `shoplite`, files in `src/deploy/` (ADR-01, D-06).
@@ -173,6 +173,8 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-10 | Rework F-01: `smoke.js` finds the 2 ports, and its redirect check compares the port. Regression test: a `demo.env` in a temporary `HOME` moves the ports, and the smoke run calls them. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-08 | S |
 | T-11 | Rework F-01: the end-to-end tests use the host ports and give the host file to each Compose call. Regression test: the new helper gives `--env-file` and the moved ports. Files: `tests/deploy/host.js`, `tests/deploy/host.test.js`, `tests/deploy/e2e.test.js`, `README.md` | REQ-02, REQ-08 | T-09, T-10 | S |
 | T-12 | Rework F-01: the `products` check of `smoke.js` reads the list from `products`, as `GET /api/products` returns it. The fake shop uses the same field. Regression test: the check passes against the real `createApp` with 1 product. It fails before the fix. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-11 | S |
+| T-13 | Rework F-02: TC-64 fails when `gitleaks` is missing or a scan cannot run. It scans the repo history, the service logs, `/app` of the app image and `/etc/caddy` of the proxy image. Regression test with a fake command runner, no Docker: a missing `gitleaks` fails, and a finding in an image folder fails. Both fail before the fix. Files: `tests/deploy/secret-scan.js`, `tests/deploy/secret-scan.test.js`, `tests/deploy/e2e.test.js` | REQ-20 | T-12 | S |
+| T-14 | Rework F-03: TC-66 starts smoke with async `spawn`, so that the sampler runs during the smoke run. It samples `app`, `backup` and `proxy`, takes 1 more sample after smoke ends, and fails if a service has 0 good samples. Regression test with a real child process and a fake sampler, no Docker: an outside address that shows only while the child runs for `proxy` is reported. It fails before the fix. Files: `tests/deploy/outbound.js`, `tests/deploy/outbound.test.js`, `tests/deploy/e2e.test.js` | REQ-21 | T-13 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -184,6 +186,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 5. Rework round 1: T-09 and T-10 in parallel
 6. T-11 (after T-09 and T-10). Then do the person steps in Rework, deploy and run the demo
 7. Rework round 2: T-12. Then do the person steps in Round 2, deploy and run the demo
+8. Rework round 3: T-13, then T-14 (both change `e2e.test.js`). Then do the person steps in Round 3 and run the demo
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
@@ -197,6 +200,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 - [ ] T-08: one deploy and one smoke run on the `demo` host end with code 0.
 - [ ] T-11: `SHOPLITE_E2E=1 npm run test:deploy` passes on the `demo` host with the moved ports.
 - [ ] T-12: after the deploy on the `demo` host, the smoke command prints 5 `PASS` lines and exits 0.
+- [ ] T-13, T-14: TC-64 and TC-66 run and pass on the `demo` host with `SHOPLITE_E2E=1`. A skip is not a pass.
 
 ## Risks
 | Risk | Effect | Mitigation |
@@ -211,6 +215,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 | The end-to-end tests never ran on a host | A test can fail for a cause other than F-01 | Run them after T-11. The next demo records each new finding |
 | The SA chooses another option in H-01 or H-02 | T-03 and T-05 change | Both are 1 file each. Start T-03 and T-05 after the ADRs merge if possible |
 | The deploy step starts before a person writes `demo.env` | F-01 occurs again | Do the Round 2 person steps before the deploy step starts |
+| TC-66 samples TCP sockets each 0.5 s or slower | It can miss a very short connection or UDP traffic | Take a sample after smoke ends, when closed sockets are often in `TIME_WAIT`. The demo states this limit |
 
 ## Open questions
 ### Q1. Which name has the ignore file of the app image?
@@ -308,3 +313,15 @@ A person does this on the `demo` host. Do steps 1 to 4 before the next deploy st
 4. Decide Q3. With moved ports, REQ-08 is not true word for word, so the demo can fail it.
 5. Before `SHOPLITE_E2E=1 npm run test:deploy`, run `sudo -v` (deployment request T-11.1).
 6. These tests stop the `shoplite` project (TC-46). Run the deploy again after them, before the demo.
+
+### Round 3 (demo a7eb503)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-01 | needs a person. No task | The code does what Q3 A says: `demo.env` moves `proxy` to 7556 and 8556. Only a host change or a REQ-08 change can close it (D-02) |
+| F-02 | T-13, and person steps 2 and 3 | TC-64 returns with no failure when `gitleaks` is missing, and it has no image file scan (D-03) |
+| F-03 | T-14, and person step 3 | `spawnSync` blocks the event loop, so the sampler of TC-66 does not run during smoke (D-04) |
+
+A person does this on the `demo` host:
+1. F-01: choose one. (a) Free ports 80 and 443, remove the 2 port variables from `demo.env` and deploy. (b) Change REQ-08 to "the 2 proxy ports" and update the architecture. (c) Accept the deviation at the demo gate. Then run TC-56 from another host.
+2. F-02: install `gitleaks` (T-08.1). After T-13, TC-64 fails without it.
+3. F-02, F-03: after T-14 merges, run `sudo -v`, then `SHOPLITE_E2E=1 npm run test:deploy`. Record TC-64 and TC-66 for the demo. Deploy again after the run (TC-46 stops the project).
