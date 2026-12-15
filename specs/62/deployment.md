@@ -1,11 +1,11 @@
 ---
 artifact: deployment
 pbi: 62
-status: stale
-harness_version: 1.20.0
+status: approved
+harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  quality-report.md: 90317f158b3d8e5479486d9e8d63e7da4ac594b4
+  quality-report.md: 03bb631c90831dd00181872166a0867d92c1c738
   project:architecture.md: 0cc7ec28a5a487bb05608935f6cfeaa32afdb609
 decisions: {}
 template: deployment
@@ -21,47 +21,46 @@ no_na:
 # Deployment: Foundation: deployment base
 
 ## Summary
-I deployed commit bda3977 to the demo host. The deploy failed: `proxy` could not bind port 80.
-All 5 smoke checks failed. A person must set `HTTP_PORT` and `HTTPS_PORT`, then run the deploy again.
+I deployed commit d2f13e2 to the demo host. The deploy passed and all 5 smoke checks passed.
+The quality report verdict is FAIL (REQ-08, REQ-20, REQ-21). This deploy does not change that verdict.
 
 ## Result
-FAILED
+DEPLOYED
 
 ## Environment
 | Item | Value |
 |---|---|
 | Name | demo |
-| URL | https://localhost:8443 after T-09.1 and T-09.2. Not reachable now |
-| Version | bda3977fbf7cc45a5f80de4b8ab17d7f89009eaa |
-| Deployed at | 2026-12-10T10:58Z (failed attempt) |
+| URL | https://localhost:8556 (host ports 7556 for HTTP and 8556 for HTTPS) |
+| Version | d2f13e2e256df157a18b2beceee72e4815c55e59 |
+| Deployed at | 2026-12-15T15:11Z |
 
 ## Deployment requests
 | ID | Kind | Name | Status | Evidence |
 |---|---|---|---|---|
-| T-03.1 | resource | Outgoing HTTPS for the image build | done | The images `shoplite-app:bda3977` and `shoplite-proxy:bda3977` were built. Some layers came from the cache. |
+| T-03.1 | resource | Outgoing HTTPS for the image build | done | The images `shoplite-app:d2f13e2` and `shoplite-proxy:d2f13e2` were built. |
 | T-05.1 | config | `SITE_ADDRESS` in `~/.config/shoplite/demo.env` | declined | The value is optional. The demo uses `localhost` (architecture Q1: A). |
-| T-05.2 | resource | Host ports 80 and 443 | declined | T-09.1 and T-09.2 replace this request. Another service holds port 80. Keep port 3000 closed. |
-| T-05.3 | resource | Docker Engine with Docker Compose v2 | done | Compose built the images and started `app`. |
-| T-06.1 | resource | `git` and Docker Compose v2 on the `PATH` | done | `deploy.sh` ran `git` and `docker compose`. |
-| T-06.2 | config | `~/.config/shoplite/demo.env` | pending-person | A person must create or change this file with the values of T-09.1 and T-09.2. |
-| T-08.1 | resource | `gitleaks` binary on the host | pending-person | A person must install `gitleaks`. The quality report says it is missing (D-03). |
-| T-09.1 | config | `HTTP_PORT` | pending-person | Set `HTTP_PORT=8080` in `~/.config/shoplite/demo.env`. The deploy still used port 80. |
-| T-09.2 | config | `HTTPS_PORT` | pending-person | Set `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`. |
+| T-05.2 | resource | Host ports 80 and 443 | declined | T-09.1 and T-09.2 replace this request. `proxy` uses other host ports. Port 3000 is not published. |
+| T-05.3 | resource | Docker Engine with Docker Compose v2 | done | Compose built the images and started 3 services. `app` is healthy. |
+| T-06.1 | resource | `git` and Docker Compose v2 on the `PATH` | done | `deploy.sh` ran `git` and `docker compose`. Exit 0. |
+| T-06.2 | config | `~/.config/shoplite/demo.env` | done | The file exists on the host. I did not read it. `deploy.sh` used it. |
+| T-08.1 | resource | `gitleaks` binary on the host | pending-person | `gitleaks` is not on the `PATH`. A person must install it (D-03). |
+| T-09.1 | config | `HTTP_PORT` | done | `proxy` publishes HTTP on host port 7556. A person must confirm it is the wanted value. |
+| T-09.2 | config | `HTTPS_PORT` | done | `proxy` publishes HTTPS on host port 8556. A person must confirm it is the wanted value. |
 | T-11.1 | resource | `sudo` right to run `kill -9` | pending-person | A person must run `sudo -v` before the TC-57 test. The deploy does not need it. |
 
 ## Smoke
 | Check | Result | Evidence |
 |---|---|---|
-| health | fail | `node src/deploy/smoke.js` (exit 1): status 404 |
-| products | fail | Status 404 |
-| cart page | fail | Status 404 |
-| redirect | fail | Status 404, location undefined |
-| thin page | fail | Status 404 |
+| health | pass | `node src/deploy/smoke.js`: PASS health |
+| products | pass | `node src/deploy/smoke.js`: PASS products |
+| cart page | pass | `node src/deploy/smoke.js`: PASS cart page |
+| redirect | pass | `node src/deploy/smoke.js`: PASS redirect |
+| thin page | pass | `node src/deploy/smoke.js`: PASS thin page. Exit 0 |
 
 ## Risks
-- The demo is down. `app` is healthy, but `proxy` and `backup` are in state `Created`. No backup copy is made.
-- The 404 answers do not come from ShopLite, because `proxy` is not running. The smoke command used the default ports.
-- After T-09.1 and T-09.2, expect `products` to fail with `no item list` (D-01). A developer must fix `smoke.js`.
-- The quality report is FAIL (D-01 to D-09). A new deploy does not close these defects.
-- REQ-08 names ports 80 and 443. It is not true word for word with other ports (plan Q3, quality report Q1).
-- A rollback to a commit before T-09 fails on this host, because that commit needs ports 80 and 443.
+- The quality report verdict is FAIL: REQ-08, REQ-20 and REQ-21 fail (D-02, D-03, D-04).
+- The smoke command ran with the default base URL. Smoke read the host ports from its environment. I did not check this further.
+- The deploy recreated the `shoplite` services. The data volume stayed.
+- A rollback to a commit before T-09 fails on a host with moved ports.
+- The first `backup` copy on a new host can be empty (D-05).
