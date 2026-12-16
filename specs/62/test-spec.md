@@ -1,16 +1,17 @@
 ---
 artifact: test-spec
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
   requirements.md: e5a7dbbbe976867e962aada9b4c366a3ea6df548
-  plan.md: e4ff5b285bc008a64d9ea2152b5e7caad322e442
-  adr-log.md: 45934b3c0c21acc8e14a8649e58bb60fcf253511
+  plan.md: ca191154b3b26270784170308f59804807f4ee69
+  adr-log.md: b975035a4e608821b008ba2617bf3cb0f48406d9
 decisions:
   Q1: A (default)
   Q2: A (default)
+  Q3: A (default)
 template: test-spec
 section_lines:
   Test cases: 80
@@ -27,7 +28,7 @@ no_na:
 
 ## Summary
 78 test cases: 48 unit, 11 integration and 19 end-to-end. They cover REQ-01..REQ-21, TH-16..TH-24, D-14 and the testable quality targets.
-This update adds ADR-05 and T-22: TC-83 to TC-85 are new. Availability needs monitoring. The p95 load test is in P-01. 1 open question (Q2) uses default A.
+This update follows plan Rework round 5: TC-51 and TC-62 are stricter, and the live run order is new. No ID is new. 1 open question (Q3) uses default A. Availability needs monitoring. The p95 load test is in P-01.
 Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), TC-16 (15), TC-21 (77), TC-27 (26), TC-31 (30).
 
 ## Test cases
@@ -76,7 +77,7 @@ Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), 
 | TC-48 | REQ-20 | File list and config of the app image that Podman built (TH-18) | integration | No `.git`, `.env`, `*.db`, `tests`. User `node`, uid not 0. No secret in `Env` |
 | TC-49 | REQ-02 | `npm audit` and pinned Caddy version (TH-24) | integration | 0 high or critical findings. Caddy tag has a patch version |
 | TC-50 | REQ-16 | `@REQ-16 @REQ-17` Cucumber on `createApp` | integration | 200, "ShopLite", 1 link, 0 shop elements |
-| TC-51 | REQ-18 | `backup` container starts on Podman with the test database | integration | 1 copy in volume `backups` |
+| TC-51 | REQ-18 | `backup` container starts on Podman. Before it starts, volume `data` holds 5 products and 2 orders (plan Rework round 5, D-05) | integration | 1 copy in volume `backups`. The copy holds 5 products and 0 order rows. A copy of an empty database is not a pass |
 | TC-52 | REQ-02 | `@REQ-02` deploy on a clean `demo` host, with rootless Podman and no `sudo` | e2e | Exit 0. `podman compose ps` shows 3 running services. `app` healthy. 10 min or less |
 | TC-53 | REQ-05 | `@REQ-05` after a deploy, inspect images | e2e | Tag and label equal the printed commit ID |
 | TC-54 | REQ-06 | `@REQ-06` 3 products stored by a Podman deploy. Deploy same commit, then an earlier commit that has T-18, then current again (plan Q5) | e2e | Each exit 0 in 10 min or less. 3 products stay (Flexibility) |
@@ -87,7 +88,7 @@ Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), 
 | TC-59 | REQ-11 | `@REQ-11` smoke after the deploy, with no port variables in the shell (T-12 Definition of Done) | e2e | 5 `PASS`, 0 `FAIL`. Exit 0 |
 | TC-60 | REQ-12 | `@REQ-12` delete all products in a test copy, then smoke | e2e | `FAIL products`. Exit 1 |
 | TC-61 | REQ-13 | `@REQ-13` time 5 smoke runs | e2e | Each 30 s or less |
-| TC-62 | REQ-15 | `@REQ-15` smoke with `SMOKE_BASE_URL=https://example.org:<HTTPS>` mapped to the host | e2e | HTTPS checks `FAIL` with a TLS error. Exit 1 |
+| TC-62 | REQ-15 | `@REQ-15` smoke with `SMOKE_BASE_URL=https://example.org:<port>`, mapped to a TLS listener on the `demo` host. The listener completes the handshake with a self-signed certificate for `example.org` (D-15, Q3) | e2e | HTTPS checks `FAIL`, and the error names the failed certificate check. Exit 1. A `tlsv1 alert`, a refused connection or a timeout is not a pass |
 | TC-63 | REQ-16 | Thin page on `HTTPS` in Chrome, Edge, Firefox, WebKit at 360 px | e2e | 200 over HTTPS. No horizontal scroll (Compatibility) |
 | TC-64 | REQ-20 | `@REQ-20` secret scan with `gitleaks` (T-13) of repo history, service logs, `/app` of the app image and `/etc/caddy` of the proxy image. Owner of `/data` (T-13) | e2e | All 4 scans run with 0 findings. A missing `gitleaks` or a scan that cannot run fails the test, never skips it. `/data` owned by `node` (TH-22) |
 | TC-65 | REQ-21 | `app` and `backup` connect to `example.org:443` and `1.1.1.1:443`. `proxy` connects to a test listener on host `127.0.0.1`, direct and through `10.0.2.2` (ADR-05) | e2e | Each fails in 5 s or less. The listener gets 0 connections from `proxy`, and 1 from a control client on the host |
@@ -107,7 +108,7 @@ Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), 
 | TC-79 | REQ-21 | Real child process, fake sampler. Outline for `app`, `backup`, `proxy`: outside address only while the child runs, outside address only after it ends, 0 good samples, local addresses only (F-03 regression) | unit | Only local addresses pass. Each other case fails and names the service. The `proxy` case during the run fails before T-14 |
 | TC-80 | REQ-08 | T-15 check with local TCP servers and a fake connector, no Podman. Outline: `SHOPLITE_HOST`, `HTTP_PORT` or `HTTPS_PORT` missing or empty, HTTP refused, HTTPS refused, 3000 accepted, 3000 timeout, 3000 other error, all correct (TH-17) | unit | Only all correct exits 0. A missing value fails, with no fallback to a default port. Each other case exits 1 and names the port and the result or error code |
 | TC-81 | REQ-08 | On the `demo` host with `net.ipv4.ip_unprivileged_port_start` 1024: deploy with `HTTP_PORT=80`, then with `HTTPS_PORT=443`, each in a temp `HOME` | e2e | Each exit not 0, with no `deployed` line. The output names a failure to publish the port |
-| TC-82 | REQ-19 | Log settings of the 3 running Podman containers, from `podman inspect` (TH-21, Q2) | e2e | Each service has a log size limit of 10 MB or less. The test prints the driver and whether `max-file: 3` applies |
+| TC-82 | REQ-19 | Log settings of the 3 running Podman containers, from `podman inspect` (TH-21, decided Q2: A) | e2e | Each service has a log size limit of 10 MB or less. The test prints the driver and whether `max-file: 3` applies |
 | TC-83 | REQ-10 | Start `app` in a temp folder. Outline: `APP_SOCKET` unset, valid path, valid path with an old socket file from a killed process, invalid value (ADR-05, REQ-09 restart path) | unit | Unset: TCP listener as before. Valid: `GET /health` 200 on the socket, mode `0660`, no TCP listener. Old file: replaced, same result. Invalid: `config.js` stops the start |
 | TC-84 | REQ-08 | T-22 regression for D-14, on rootless Podman: real Compose file, own project name, free ports, limit 3. Clients A and B have different source addresses. A sends 4 requests, B sends 1, then A sends 1 with a false `X-Forwarded-For` | integration | A: 200, 200, 200, 429. B: 200 on its first request. A with the false header: 429. Fails on `7c2453b`. If the test cannot get 2 source addresses, it fails |
 | TC-85 | REQ-16 | On the deployed `demo` with the real limit: host 1 requests `/foundation` until it gets 429. Host 2, with another address, then requests it (plan Rework round 4, step 4) | e2e | Host 1: 429. Host 2: 200 with "ShopLite" while host 1 still gets 429. A run from 1 host is not a pass |
@@ -133,17 +134,20 @@ Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), 
 - Use no real secret and no production data. Make a test copy of the volume before TC-60.
 
 ## How to run
-1. Run `npm ci` with Node 22.
-2. Run unit tests: `npm test`.
-3. Run the Cucumber features: `npx cucumber-js`. One REQ: `npx cucumber-js --tags @REQ-15`.
-4. Run the tests in `tests/smoke/` and the fake-based tests in `tests/deploy/`: `node --test tests/smoke/smoke.test.js tests/deploy/deploy-script.test.js tests/deploy/host.test.js tests/deploy/secret-scan.test.js tests/deploy/outbound.test.js tests/deploy/remote-ports.test.js`.
-5. Run the Podman-gated tests: `npm run test:deploy` and `npm run test:proxy`. They skip with a message when Podman is not there.
-6. Before the first live run, a person does the plan Q5 cutover, installs `gitleaks` and checks the ports in `~/.config/shoplite/demo.env`.
-7. After T-20 merges, run `SHOPLITE_E2E=1 npm run test:deploy` as the deploy user, with no `sudo`. Deploy again after the run.
-8. From another host, run part 2 of TC-56: `SHOPLITE_HOST=<demo address> HTTP_PORT=<HTTP port> HTTPS_PORT=<HTTPS port> node tests/deploy/remote-ports.js`. Record the client host name with the output.
-9. Record the results for the demo. A skip of TC-48, TC-56, TC-57, TC-64, TC-65, TC-66, TC-84 or TC-85 is not a pass.
-10. Run TC-84 by name on rootless Podman: `node --test tests/proxy/client-address.test.js`. A skip is not a pass. After the deploy of T-22, a person runs TC-85 from 2 hosts.
-11. Run steps 2 to 4 in CI on each PR. Run step 5 where Podman is available. `npm test` alone misses `tests/deploy/` and `tests/proxy/` (D-06).
+1. Run `npm ci` with Node 22. Run unit tests: `npm test`. They include TC-26 and TC-39.
+2. Run the Cucumber features: `npx cucumber-js`. One REQ: `npx cucumber-js --tags @REQ-15`.
+3. Run `node --test tests/smoke/smoke.test.js tests/deploy/deploy-script.test.js tests/deploy/host.test.js tests/deploy/secret-scan.test.js tests/deploy/outbound.test.js tests/deploy/remote-ports.test.js`.
+4. Run `npm run test:deploy` and `npm run test:proxy` on rootless Podman. They skip with a message when Podman is not there.
+5. Run TC-84 by name: `node --test tests/proxy/client-address.test.js`.
+6. Run steps 1 to 3 in CI on each PR. `npm test` alone misses `tests/deploy/` and `tests/proxy/` (D-06).
+7. Steps 8 to 13 are the live run of plan Rework round 5, at `628dc9f`. A person runs them on the `demo` host, with no viewers.
+8. Check `gitleaks` and the ports in `demo.env`. Do the cutover T-18.5. Deploy, then run TC-59. Run TC-53 on the built images.
+9. Run TC-54, TC-55, TC-51, TC-60 on a copy of the volume, and TC-61.
+10. Run `SHOPLITE_E2E=1 npm run test:deploy` as the deploy user, with no `sudo` and no viewer connected (D-18). Make sure that TC-45 ran.
+11. Run TC-62 by hand, as written here (D-15). Run the `proxy` part of TC-65 by hand (D-17).
+12. Deploy `628dc9f` again (TC-46 stops the project). Run TC-63. Run TC-85 from 2 hosts.
+13. From another host, run TC-56 part 2: `SHOPLITE_HOST=<demo address> HTTP_PORT=<HTTP port> HTTPS_PORT=<HTTPS port> node tests/deploy/remote-ports.js`. Record the client host name (D-13).
+14. For each TC, record the commit, the command and the result for QE and the demo. A skip is not a pass.
 
 ## Coverage
 | REQ | Test cases |
@@ -171,12 +175,13 @@ Retired IDs, with the case that holds each: TC-04 (03), TC-07 (08), TC-13 (12), 
 | REQ-21 | TC-43, TC-65, TC-66, TC-79 |
 
 ## Open questions
-### Q2. Which log limit must TC-82 require on Podman (TH-21)?
-Why it matters: The plan asks for 10 MB × 3. It says that Podman possibly does not apply `max-file`, and this is not verified.
+### Q3. Which endpoint gives TC-62 its untrusted certificate?
+Why it matters: The `demo` proxy serves `localhost`. It can end a handshake for `example.org` with a TLS alert, and then smoke checks no certificate (D-15).
 | Option | Result | Cost |
 |---|---|---|
-| A. Fail only when a service has no size limit of 10 MB or less. Print whether `max-file` applies | The test proves that logs cannot fill the disk | The number of kept files can differ from the plan |
-| B. Fail unless both `max-size: 10m` and `max-file: 3` apply | The test checks the plan word for word | If Podman ignores `max-file`, the test fails until the TL changes the design |
+| A. A temporary TLS listener with a self-signed certificate for `example.org` | TC-62 proves that smoke rejects the certificate | A person runs it by hand until a task changes `e2e.test.js` |
+| B. The `demo` proxy, and each TLS error is a pass | No manual step | TC-62 can pass with no certificate check. TC-29 is then the only real proof of REQ-15 |
+| C. A temporary `shoplite` copy with an `example.org` site and `tls internal` | The test includes Caddy | A second Caddy configuration and more work on the host |
 Default used: A
-Why the default: TH-21 is about a full disk, and a size limit is the control for it.
-Reviewer action: choose A or B
+Why the default: The REQ-15 scenario starts from an untrusted certificate, and A is the smallest way to have one.
+Reviewer action: choose A, B or C
