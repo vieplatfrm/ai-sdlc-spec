@@ -89,7 +89,7 @@ Request path: browser, proxy, app, SQLite file.
 The deployment model. Every PBI follows it.
 
 - Environments: `local` (developer runs `npm start` and `npm test`, no deploy). `demo` (the only deployed environment. It serves the demo and the release).
-- Hosting: one Linux host that the team has, with Docker Engine, Compose, Node.js 22 and `curl`. The Compose project is `shoplite`. Only `proxy` publishes ports 80 and 443. Each service has `restart: unless-stopped`. `app` has a health check on `GET /health`.
+- Hosting: one Linux host that the team has, with Docker Engine, Compose, Node.js 22 and `curl`. The Compose project is `shoplite`. Only `proxy` publishes ports: 1 HTTP port and 1 HTTPS port. The defaults are 80 and 443, and the host file can set other ports. Each service has `restart: unless-stopped`. `app` has a health check on `GET /health`.
 - How to deploy: the DevOps step runs `commands.deploy`, then `commands.smoke`, from the root of the code repo on the merged default branch. A person adds this block to `harness-overrides.yaml` of the code repo:
 
 ```yaml
