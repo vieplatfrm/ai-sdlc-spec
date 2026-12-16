@@ -2,7 +2,7 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 62`. Do not edit it.
 
-Current step: QE-2 (in review)
+Current step: DevOps (in review)
 Workflow: technical
 
 | Step | State | PR | Artifact | Note |
@@ -33,6 +33,6 @@ Workflow: technical
 | Dev T-20 | done | #83 merged | - | - |
 | Dev T-21 | done | #84 merged | - | - |
 | Dev T-22 | done | #85 merged | - | - |
-| QE-2 | in review | this PR | specs/62/quality-report.md | - |
-| DevOps | waiting | #117 merged | specs/62/deployment.md | E2 quality-report.md status=stale; E5 quality-report.md was built from an older test-spec.md (a14e10 |
-| TL demo | waiting | #118 merged | specs/62/demo.md | E2 deployment.md status=stale; quality-report.md status=stale; E5 deployment.md was built from an ol |
+| QE-2 | done | #122 merged | specs/62/quality-report.md | - |
+| DevOps | in review | this PR | specs/62/deployment.md | - |
+| TL demo | waiting | #118 merged | specs/62/demo.md | E2 deployment.md status=stale; E5 deployment.md was built from an older quality-report.md (b77532f ! |
