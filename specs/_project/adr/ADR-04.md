@@ -1,11 +1,11 @@
 ---
 artifact: adr-madr
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  plan.md: c47ec8cd2147a35384afd189cbcb8d7e87da0980
+  plan.md: 553e8a02a9dc51cc1be9bbf92e2554ab93b52e45
 decisions: {}
 template: adr-madr
 ---
@@ -40,4 +40,6 @@ The run stage starts as the user `node`. The tag has the full Node.js patch vers
 - Bad: a patch tag can change when the publisher rebuilds it. Pin the image digest too if a build must be exactly the same.
 - Bad: a person must update the pinned version for security fixes. Record this in the dev notes.
 - Bad: option B can need a source build of native modules, and musl has small differences from glibc. Option C has no shell and adds a second image source.
+- Good: the image builds and runs on rootless Podman 4.9 with no change. `USER node` maps to an unprivileged host user, so a container escape gets no root right (ADR-01).
+- Bad: Podman can ask which registry to use for a short image name. Write the full name `docker.io/library/node:22.x.y-bookworm-slim` in `app.Dockerfile`, so a build with no terminal does not stop.
 - Architecture change: none. The Logical view already says "Same image as `app`" for `backup`.
