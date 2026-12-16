@@ -207,6 +207,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 9. A person does the cutover of Q5. Then DevOps deploys `develop` and runs smoke
 10. QE runs the live tests and the port check from another host. Then the demo runs
 11. Round 4: the SA answers H-03, then T-22. Steps 9 and 10 run only after T-22 merges, as in Rework round 4
+12. Round 5: no new task. A person does the steps of Rework round 5. Then QE runs, and the demo runs last
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop`, one PR for each task.
@@ -319,10 +320,7 @@ Design change. It replaces the `proxy` ports in Compose details:
 - `SMOKE_BASE_URL` still replaces the HTTPS address. The redirect check always uses the HTTP port.
 - In `e2e.test.js`, the health request uses the `get` function of `smoke.js`, because `fetch` rejects the local certificate.
 
-A person does this on the `demo` host before the next deploy:
-1. Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000.
-2. Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`.
-3. Install `gitleaks`, so that TC-64 scans for secrets (deployment request T-08.1).
+A person does this on the `demo` host before the next deploy: (1) Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000. (2) Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`. (3) Install `gitleaks`, so that TC-64 scans for secrets (deployment request T-08.1).
 
 After the deploy, the thin page is at `https://localhost:8443/foundation`.
 
@@ -336,13 +334,7 @@ After the deploy, the thin page is at `https://localhost:8443/foundation`.
 - D-01 is a code bug: `smoke.js` reads `items`, but the API returns `products`. T-12 fixes it.
 - D-02 to D-09 of the quality report get no task in this round (Q3, Q4).
 
-A person does this on the `demo` host. Do steps 1 to 4 before the next deploy step starts:
-1. Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000.
-2. Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env` of the user who runs the deploy.
-3. Install `gitleaks` (deployment request T-08.1).
-4. Decide Q3. With moved ports, REQ-08 is not true word for word, so the demo can fail it.
-5. Before `SHOPLITE_E2E=1 npm run test:deploy`, run `sudo -v` (deployment request T-11.1).
-6. These tests stop the `shoplite` project (TC-46). Run the deploy again after them, before the demo.
+A person does this on the `demo` host. Do steps 1 to 4 before the next deploy step starts: (1) Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000. (2) Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env` of the user who runs the deploy. (3) Install `gitleaks` (deployment request T-08.1). (4) Decide Q3. With moved ports, REQ-08 is not true word for word, so the demo can fail it. (5) Before `SHOPLITE_E2E=1 npm run test:deploy`, run `sudo -v` (deployment request T-11.1). (6) These tests stop the `shoplite` project (TC-46). Run the deploy again after them, before the demo.
 
 ### Round 3 (demo a7eb503)
 | Finding | Tasks | Cause |
@@ -370,3 +362,15 @@ A person does this, in this order:
 3. Run `SHOPLITE_E2E=1 npm run test:deploy`. It stops the project (TC-46), so deploy again after it.
 4. Run TC-56 part 2 from another host and the manual cases of D-07. From 2 hosts, check that a 429 for 1 host does not block the other. Run QE again.
 5. F-05: run the demo scenarios on `https://localhost:8443` and record the commit and the results. For an agent run, first allow `localhost:8080` and `localhost:8443` for the demo role (demo Q1: B).
+
+### Round 5 (demo ac53c5f)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-06 | needs a person. No task | 18 REQ have no demo proof on `628dc9f`. No app defect was seen, and the demo asks for no code task. A demo run that only reads, with QE results as citations, gives the same REWORK |
+
+A person does this at `628dc9f` on the `demo` host, and records the commit, command and result for each REQ (demo Q1: A):
+1. Keep viewers out (deployment Q1: A). Do the cutover T-18.5, deploy, and run smoke. Record the printed commit, exit codes and `config --services` (REQ-01, 02, 05, 11).
+2. Run TC-54, TC-55, TC-51 with seeded orders, TC-60 on a copy of the volume, and TC-61. Run TC-26 and TC-39 locally (REQ-06, 07, 12, 13, 14, 18, 19).
+3. Run `SHOPLITE_E2E=1 npm run test:deploy`, and make sure that TC-45 ran (REQ-03, 04, 08, 09, 15, 19, 20, 21). Read the TC-62 error: it must name the certificate (D-15). Do the `proxy` part of TC-65 by hand: the E2E test does not have it (D-17).
+4. Deploy `628dc9f` again (TC-46 stops the project). From another host, run TC-56 part 2. From 2 hosts, run TC-85. A skip is not a pass.
+5. Give the records to QE and run QE again. Then do the demo scenarios as a person, or first decide demo Q1: B for an agent. Demo Q1: C accepts the gaps instead, with a named owner.
