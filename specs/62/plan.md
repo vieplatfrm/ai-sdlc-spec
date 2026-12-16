@@ -208,6 +208,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 10. QE runs the live tests and the port check from another host. Then the demo runs
 11. Round 4: the SA answers H-03, then T-22. Steps 9 and 10 run only after T-22 merges, as in Rework round 4
 12. Round 5: no new task. A person does the steps of Rework round 5. Then QE runs, and the demo runs last
+13. Round 6: no new task. Step 12 is still open. QE and the demo run again only after a person records the runs, or decides demo Q1: B or C
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop`, one PR for each task.
@@ -310,15 +311,11 @@ Reviewer action: choose A or B
 - The 404 answers came from the other service. `smoke.js` and `e2e.test.js` also assume ports 80 and 443.
 
 Design change. It replaces the `proxy` ports in Compose details:
-- Ports: `${HTTP_PORT:-80}:80` and `${HTTPS_PORT:-443}:${HTTPS_PORT:-443}`.
-- `compose.yaml` passes `PUBLIC_HTTPS_PORT` to `proxy`, with the value `${HTTPS_PORT:-443}`.
-- Do not pass `HTTPS_PORT` to `proxy`: the Caddyfile already uses that name for `https_port`.
+- Ports: `${HTTP_PORT:-80}:80` and `${HTTPS_PORT:-443}:${HTTPS_PORT:-443}`. `compose.yaml` passes `PUBLIC_HTTPS_PORT` to `proxy`, with the value `${HTTPS_PORT:-443}`. Do not pass `HTTPS_PORT` to `proxy`: the Caddyfile already uses that name for `https_port`.
 - The Caddy site address gets the suffix `:{$PUBLIC_HTTPS_PORT:443}`, so that the HTTP redirect names the public port.
 - This redirect behaviour is not proven. The proxy test of T-09 sets a public port that differs from `https_port` and checks `Location`.
 - The proxy test that exists must set `PUBLIC_HTTPS_PORT` to its HTTPS port.
-- `smoke.js` reads each port from the environment, then from `~/.config/shoplite/demo.env`, then uses 80 or 443. It uses built-in modules only (REQ-14).
-- `SMOKE_BASE_URL` still replaces the HTTPS address. The redirect check always uses the HTTP port.
-- In `e2e.test.js`, the health request uses the `get` function of `smoke.js`, because `fetch` rejects the local certificate.
+- `smoke.js` reads each port from the environment, then from `~/.config/shoplite/demo.env`, then uses 80 or 443. It uses built-in modules only (REQ-14). `SMOKE_BASE_URL` still replaces the HTTPS address. The redirect check always uses the HTTP port. In `e2e.test.js`, the health request uses the `get` function of `smoke.js`, because `fetch` rejects the local certificate.
 
 A person does this on the `demo` host before the next deploy: (1) Check that ports 8080 and 8443 are free. If they are not, select 2 other free ports. Do not use 3000. (2) Write `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `~/.config/shoplite/demo.env`. (3) Install `gitleaks`, so that TC-64 scans for secrets (deployment request T-08.1).
 
@@ -374,3 +371,10 @@ A person does this at `628dc9f` on the `demo` host, and records the commit, comm
 3. Run `SHOPLITE_E2E=1 npm run test:deploy`, and make sure that TC-45 ran (REQ-03, 04, 08, 09, 15, 19, 20, 21). Read the TC-62 error: it must name the certificate (D-15). Do the `proxy` part of TC-65 by hand: the E2E test does not have it (D-17).
 4. Deploy `628dc9f` again (TC-46 stops the project). From another host, run TC-56 part 2. From 2 hosts, run TC-85. A skip is not a pass.
 5. Give the records to QE and run QE again. Then do the demo scenarios as a person, or first decide demo Q1: B for an agent. Demo Q1: C accepts the gaps instead, with a named owner.
+
+### Round 6 (demo f93c01d)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-06 | needs a person. No task | Same cause as round 5: 18 REQ have no demo proof on `628dc9f`. The demo saw no app defect and says to create no code task. Nobody has recorded the round 5 runs |
+
+- Do the round 5 steps (demo Q1: A). `628dc9f` is deployed and `gitleaks` is installed, but the cutover T-18.5 is still pending. No host file exists, so TC-55 needs a person to make one. Do not start another rework round or demo run before these records exist. It gives the same REWORK. If nobody can do the runs, decide demo Q1: B or C.
