@@ -1,13 +1,13 @@
 ---
 artifact: test-spec
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
-  plan.md: 5e5881a4856b4dbf500e01e6d0c3d4db5ec10bcc
-  adr-log.md: d71cc146a01c255c4239423df25924ece7fa55ab
+  requirements.md: aa5071445184e35c50d66658637ad79fad868ea1
+  plan.md: c47ec8cd2147a35384afd189cbcb8d7e87da0980
+  adr-log.md: 362ea235799ca9b1ad7c749b59cadfb94b967acf
 decisions:
   Q1: A (default)
 template: test-spec
@@ -25,7 +25,7 @@ no_na:
 # Test specification: Foundation: deployment base
 
 ## Summary
-78 test cases: 52 unit, 10 integration and 16 end-to-end. Rework round 3 adds TC-78 and TC-79 and makes TC-64 and TC-66 strict (T-13, T-14). TC-21 is retired: TC-77 holds its case.
+78 test cases: 52 unit, 10 integration and 16 end-to-end. The REQ-08 change and T-15 rewrite TC-56 and add TC-80. TC-04 and TC-21 are retired: TC-03 and TC-77 hold their cases.
 They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availability needs monitoring. The p95 load test is in P-01.
 1 open question uses default A.
 
@@ -34,8 +34,7 @@ They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availa
 |---|---|---|---|---|
 | TC-01 | REQ-01 | Parse `compose.yaml` | unit | Project name `shoplite`. Services exactly `proxy`, `app`, `backup` |
 | TC-02 | REQ-02 | Fake `docker` and `git`, all calls pass | unit | Calls in order: `build`, `up -d --wait`, `exec -T app node src/db/seed.js --if-empty`. Prints `deployed <id>`. Exit 0 |
-| TC-03 | REQ-03 | Fake `docker build` fails | unit | Exit not 0. No `up` call. No `deployed` line |
-| TC-04 | REQ-03 | Fake `docker up` fails. Then fake seed `exec` fails | unit | Each: exit not 0. No later call. No `deployed` line |
+| TC-03 | REQ-03 | Outline: fake `docker build` fails, fake `docker up` fails, fake seed `exec` fails | unit | Each: exit not 0. No later call. No `deployed` line. A failed build gives no `up` call |
 | TC-05 | REQ-03 | Work tree has 1 changed file and 1 new file (plan Q2, TH-23) | unit | Exit 1. 0 `docker` calls |
 | TC-06 | REQ-03 | `deploy.sh` runs from a subfolder of the repo | unit | Compose file path resolves from the repo root. Exit 0 |
 | TC-07 | REQ-04 | Fake `docker`: record the `up` arguments | unit | `--wait` and `--wait-timeout 120` |
@@ -86,7 +85,7 @@ They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availa
 | TC-53 | REQ-05 | `@REQ-05` after a deploy, inspect images | e2e | Tag and label equal the printed commit ID |
 | TC-54 | REQ-06 | `@REQ-06` 3 products stored. Deploy same commit, then earlier commit, then current again | e2e | Each exit 0 in 10 min or less. 3 products stay (Flexibility) |
 | TC-55 | REQ-07 | `@REQ-07` temp `HOME`, ports in the environment: deploy with no file, then with `SITE_ADDRESS=shoplite.localhost` (no port) in `demo.env` | e2e | Each exit 0. `proxy` has the value from the file |
-| TC-56 | REQ-08 | `@REQ-08` other host connects to `HTTP`, `HTTPS` and 3000. List the published ports of `shoplite` | e2e | `HTTP`, `HTTPS` accepted. 3000 refused. Only `proxy` publishes these 2 ports. If they are not 80 and 443, record a deviation from REQ-08 (plan Q3) |
+| TC-56 | REQ-08 | `@REQ-08` part 1, on the `demo` host: list the published ports of `shoplite`. Part 2, from another host: run the T-15 check against the 2 configured ports and 3000 (TH-17) | e2e | Only `proxy` publishes, and only the configured HTTP and HTTPS ports. Both accepted, 3000 refused. Moved ports pass, with no deviation message. Without part 2, TC-56 is not a pass |
 | TC-57 | REQ-09 | `@REQ-09` `sudo kill -9` the host PID of the `app` process | e2e | `GET /health` 200 in 60 s or less |
 | TC-58 | REQ-09 | `docker compose stop app`, then wait 90 s | e2e | `app` stays stopped |
 | TC-59 | REQ-11 | `@REQ-11` smoke after the deploy, with no port variables in the shell (T-12 Definition of Done) | e2e | 5 `PASS`, 0 `FAIL`. Exit 0 |
@@ -110,6 +109,7 @@ They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availa
 | TC-77 | REQ-12 | Outline: body with `items` only, `products` missing, `products` null, `products` not an array, `products: []` | unit | `FAIL products: <reason>` each. The other 4 checks run. Exit 1 |
 | TC-78 | REQ-20 | Fake command runner, no Docker. Outline: `gitleaks` missing, a scan or image export cannot run, 1 finding in each of the 4 targets, 0 findings (F-02 regression) | unit | Only 0 findings in all 4 targets pass. Each other case fails and names the cause or target. Missing `gitleaks` and an image finding fail before T-13 |
 | TC-79 | REQ-21 | Real child process, fake sampler. Outline for `app`, `backup`, `proxy`: outside address only while the child runs, outside address only after it ends, 0 good samples, local addresses only (F-03 regression) | unit | Only local addresses pass. Each other case fails and names the service. The `proxy` case during the run fails before T-14 |
+| TC-80 | REQ-08 | T-15 check with local TCP servers and a fake connector, no Docker. Outline: `SHOPLITE_HOST`, `HTTP_PORT` or `HTTPS_PORT` missing or empty, HTTP refused, HTTPS refused, 3000 accepted, 3000 timeout, 3000 other error, all correct (TH-17) | unit | Only all correct exits 0. A missing value fails, with no fallback to 80 or 443. Each other case exits 1 and names the port and the result or error code |
 
 ## Test data
 | Data set | Content | Source |
@@ -120,10 +120,10 @@ They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availa
 | Smoke servers | Local HTTP and HTTPS servers with one route set for each case. Self-signed certificate | Made at test start with `node:crypto` |
 | Backups | 0, 6, 7 and 10 empty copies with dates in the name | Temp folder |
 | Host files | `demo.env` with `HTTP_PORT` and `HTTPS_PORT` | Temp `HOME`. Never change the real file |
-| Scan and socket fakes | A command runner with a set result for each scan. A sampler with set remote addresses for each service and phase. Findings are made-up text, not real secrets | `tests/deploy/secret-scan.test.js`, `tests/deploy/outbound.test.js` |
+| Scan, socket and port fakes | A command runner with a set result for each scan. A sampler with set remote addresses for each service and phase. Local TCP servers and a connector with set error codes for TC-80. Findings are made-up text, not real secrets | `tests/deploy/*.test.js` |
 | Bad repos | Temp git clone with `RUN false` or a `/health` that gives 500 | Test helper |
 
-- Unit = Node test runner in one process. It uses static file reads, temp SQLite files, fake `docker` and `git` on `PATH`, and local servers. Integration = Cucumber + supertest on `createApp`, or one real Docker build (Docker-gated). End-to-end = real deploy on the `demo` host. There, `HTTP` and `HTTPS` mean the 2 proxy ports (8080 and 8443 in the plan).
+- Unit = Node test runner in one process. It uses static file reads, temp SQLite files, fake `docker` and `git` on `PATH`, and local servers. Integration = Cucumber + supertest on `createApp`, or one real Docker build (Docker-gated). End-to-end = real deploy on the `demo` host. There, `HTTP` and `HTTPS` mean the 2 proxy ports (80 and 443, or the values in the host file).
 - The fake shop of the smoke tests uses the API field `products`, not `items`. TC-76 uses no fake shop.
 - Use a fake clock for backup days and smoke limits. TC-24, TC-46 and TC-57 alone wait in real time.
 - Each smoke and deploy unit test uses a temp `HOME` and clears `HTTP_PORT` and `HTTPS_PORT`.
@@ -133,25 +133,25 @@ They cover REQ-01..REQ-21, TH-16..TH-24 and the testable quality targets. Availa
 1. Run `npm ci` with Node 22.
 2. Run unit tests: `npm test`.
 3. Run the Cucumber features: `npx cucumber-js`. One REQ: `npx cucumber-js --tags @REQ-15`.
-4. Run the rework tests with no Docker: `node --test tests/smoke/smoke.test.js tests/proxy/proxy.test.js tests/deploy/host.test.js tests/deploy/secret-scan.test.js tests/deploy/outbound.test.js`.
+4. Run the rework tests with no Docker: `node --test tests/smoke/smoke.test.js tests/proxy/proxy.test.js tests/deploy/host.test.js tests/deploy/secret-scan.test.js tests/deploy/outbound.test.js tests/deploy/remote-ports.test.js`.
 5. Run the Docker-gated tests: `npm run test:deploy`. They skip with a message when Docker is not there.
 6. On the `demo` host, install `gitleaks`. Set the chosen ports in `~/.config/shoplite/demo.env`. For 80 and 443, remove them.
 7. On the `demo` host, run `sudo -v`. Then run `SHOPLITE_E2E=1 npm run test:deploy`. Deploy again after the run, because TC-46 stops the project.
-8. From another host, run TC-56: `SHOPLITE_HOST=<demo address> HTTP_PORT=<HTTP port> HTTPS_PORT=<HTTPS port> npx cucumber-js --tags @REQ-08`.
-9. Record TC-64 and TC-66 from step 7 for the demo. A skip is not a pass.
-10. CI runs steps 2 to 5 on each PR. Run steps 6 to 9 after T-14 and before each demo.
+8. From another host, run part 2 of TC-56: `SHOPLITE_HOST=<demo address> HTTP_PORT=<HTTP port> HTTPS_PORT=<HTTPS port> node tests/deploy/remote-ports.js`. It needs no Docker and no host file.
+9. Record TC-56 (both parts), TC-64 and TC-66 for the demo. A skip is not a pass.
+10. Run steps 2 to 5 in CI on each PR. `npm test` alone misses `tests/deploy/` and `tests/proxy/` (quality report D-06). Run steps 6 to 9 after T-15 and before each demo.
 
 ## Coverage
 | REQ | Test cases |
 |---|---|
 | REQ-01 | TC-01, TC-44 |
 | REQ-02 | TC-02, TC-49, TC-52, TC-74, TC-75 |
-| REQ-03 | TC-03, TC-04, TC-05, TC-06, TC-45 |
+| REQ-03 | TC-03, TC-05, TC-06, TC-45 |
 | REQ-04 | TC-07, TC-08, TC-46 |
 | REQ-05 | TC-10, TC-11, TC-53 |
 | REQ-06 | TC-12, TC-13, TC-14, TC-54 |
 | REQ-07 | TC-15, TC-16, TC-55 |
-| REQ-08 | TC-17, TC-56, TC-67, TC-68, TC-69 |
+| REQ-08 | TC-17, TC-56, TC-67, TC-68, TC-69, TC-80 |
 | REQ-09 | TC-18, TC-57, TC-58 |
 | REQ-10 | TC-09, TC-47 |
 | REQ-11 | TC-19, TC-20, TC-59, TC-70, TC-71, TC-73, TC-76 |
