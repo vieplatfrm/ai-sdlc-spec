@@ -2,13 +2,13 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 62`. Do not edit it.
 
-Current step: TL demo (in review)
+Current step: TL (in review)
 Workflow: technical
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
 | TL requirements | done | #76 merged | specs/62/requirements.md | - |
-| TL | done | #113 merged | specs/62/plan.md | - |
+| TL | in review | this PR | specs/62/plan.md | - |
 | SA | done | #114 merged | specs/62/adr-log.md | - |
 | QE-1 | done | #115 merged | specs/62/test-spec.md | - |
 | Dev T-01 | done | #59 merged | - | - |
@@ -34,4 +34,4 @@ Workflow: technical
 | Dev T-21 | done | #84 merged | - | - |
 | QE-2 | done | #116 merged | specs/62/quality-report.md | - |
 | DevOps | done | #117 merged | specs/62/deployment.md | - |
-| TL demo | in review | this PR | specs/62/demo.md | - |
+| TL demo | done | #118 merged | specs/62/demo.md | - |
