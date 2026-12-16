@@ -157,12 +157,13 @@ Only the threats that this PBI adds. Project threats TH-01 to TH-15 stay. Local 
 | Safety | N/A: sample shop with made-up data | N/A: no safety risk |
 
 ## ADR requests
-No new request. ADR-01 and ADR-03 already decide Podman and the internal network on it (PR #112). The 2 earlier requests are done.
+Round 4 adds 1 request: H-03. ADR-01 and ADR-03 already decide Podman and the internal network on it (PR #112). H-01 and H-02 are done.
 
 | Handoff | Decision needed | Why an ADR |
 |---|---|---|
 | H-01 | Block run-time network access out of the host for `app` and `backup` with an internal Compose network | Done: ADR-03 |
 | H-02 | Choose the app base image: `node:22-bookworm-slim` or `node:22-alpine` | Done: ADR-04 |
+| H-03 | Choose how `proxy` gets the real client address on rootless Podman and still reaches `app` (D-14) | It can change the networks of ADR-03, and each later PBI uses this path |
 
 ## Tasks
 One task gives one PR. Each task lists the REQ tags it covers.
@@ -190,6 +191,7 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-19 | End-to-end tests on Podman: `host.js` and `e2e.test.js` call `podman`. TC-56 reads ports with `podman port` (rule 3). TC-57 kills with `podman unshare`, with no `sudo`. TC-75 no longer needs another service on 80 and 443. README describes the Podman deploy and the Q5 cutover. Regression test: the helper gives `podman`, the host file and an empty `DOCKER_CONFIG`. Files: `tests/deploy/host.js`, `tests/deploy/host.test.js`, `tests/deploy/e2e.test.js`, `README.md` | REQ-02, REQ-08, REQ-09, REQ-15, REQ-21 | T-18 | M |
 | T-20 | Secret scan on Podman: logs through `podman compose`, image export with `podman create`, `podman cp` and `podman rm`. Regression test with the fake runner: all 4 targets are scanned and no call uses `docker`. It fails before the change. Files: `tests/deploy/secret-scan.js`, `tests/deploy/secret-scan.test.js`, `tests/deploy/e2e.test.js` | REQ-20 | T-19 | S |
 | T-21 | Move the other gated tests to Podman: the REQ-01 scenario runs `podman compose ... config --services`, and the proxy tests run `podman`. Each skips with a message when Podman is not there. Regression check: the scenario and `npm run test:proxy` run with no skip on a host with Podman and no Docker. Files: `tests/features/deploy/compose.feature`, `tests/steps/compose.steps.js`, `tests/proxy/proxy.test.js` | REQ-01, REQ-08 | T-16 | S |
+| T-22 | Rework round 4, D-14: apply the H-03 answer, so that the rate limit of `proxy` counts each client address (TH-04). The person steps for F-05 need this fix. Regression test on rootless Podman, with the real Compose file, its own project name, free ports and limit 3: client A gets 429 on request 4, client B gets 200 on its first request, and A with a false `X-Forwarded-For` stays at 429. It fails on `7c2453b`. Done only when this test passes on rootless Podman: a skip is not a pass. Files: `src/deploy/compose.yaml`, `src/proxy/Caddyfile`, `tests/unit/compose.test.js`, `tests/proxy/client-address.test.js`, and only the files that the ADR names | REQ-16, REQ-08 | T-21, H-03 | M |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -204,6 +206,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 8. T-19 (after T-18), then T-20 (both change `e2e.test.js`)
 9. A person does the cutover of Q5. Then DevOps deploys `develop` and runs smoke
 10. QE runs the live tests and the port check from another host. Then the demo runs
+11. Round 4: the SA answers H-03, then T-22. Steps 9 and 10 run only after T-22 merges, as in Rework round 4
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop`, one PR for each task.
@@ -352,3 +355,18 @@ A person does this on the `demo` host:
 1. F-01: choose one. (a) Free ports 80 and 443, remove the 2 port variables from `demo.env` and deploy. (b) Change REQ-08 to "the 2 proxy ports" and update the architecture. (c) Accept the deviation at the demo gate. Then run TC-56 from another host.
 2. F-02: install `gitleaks` (T-08.1). After T-13, TC-64 fails without it.
 3. F-02, F-03: after T-14 merges, run `sudo -v`, then `SHOPLITE_E2E=1 npm run test:deploy`. Record TC-64 and TC-66 for the demo. Deploy again after the run (TC-46 stops the project).
+
+### Round 4 (demo 823ad7a)
+| Finding | Tasks | Cause |
+|---|---|---|
+| F-05 | needs a person. No task for F-05 itself. T-22 must merge first | No observation of the app exists: the harness blocks the demo role from `localhost`. The demo asks for no code task. D-14 is live and needs a fix and a new deploy before the proof (demo Q1: A, quality Q1: A) |
+
+T-22 fixes D-14: Caddy sees each client as `10.89.0.2`, so all clients share 1 limit. The proxy tests use `--network host` and do not see it.
+If the H-03 method changes loopback source addresses, the T-22 test uses 2 other client addresses. D-02, D-10 and the minor defects get no task.
+
+A person does this, in this order:
+1. Until T-22 is deployed, give the URL to no viewer (deployment Q1: A).
+2. After T-22 merges, do the cutover T-18.5: stop the Docker project `shoplite`, with no `-v`. Then DevOps deploys `develop` and runs smoke.
+3. Run `SHOPLITE_E2E=1 npm run test:deploy`. It stops the project (TC-46), so deploy again after it.
+4. Run TC-56 part 2 from another host and the manual cases of D-07. From 2 hosts, check that a 429 for 1 host does not block the other. Run QE again.
+5. F-05: run the demo scenarios on `https://localhost:8443` and record the commit and the results. For an agent run, first allow `localhost:8080` and `localhost:8443` for the demo role (demo Q1: B).
