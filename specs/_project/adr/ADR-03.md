@@ -1,11 +1,11 @@
 ---
 artifact: adr-madr
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  plan.md: c47ec8cd2147a35384afd189cbcb8d7e87da0980
+  plan.md: 553e8a02a9dc51cc1be9bbf92e2554ab93b52e45
 decisions: {}
 template: adr-madr
 ---
@@ -25,7 +25,7 @@ A flaw in a container can send data out (TH-20). Checkout, payment and order vie
 
 ## Considered options
 - A. Two Compose networks: `edge` (normal) for `proxy` only, and `backend` with `internal: true` for `proxy`, `app` and `backup`.
-- B. One normal Compose network, and host firewall rules (`iptables` `DOCKER-USER` chain) that drop outgoing traffic from `app` and `backup`.
+- B. One normal Compose network, and host firewall rules that drop outgoing traffic from `app` and `backup`. Rootless Podman has no root firewall chain for this, so a person must add root rules.
 - C. One normal Compose network, and no block. Code review keeps outgoing calls out of the code.
 
 ## Decision outcome
@@ -45,7 +45,8 @@ The host ports of `proxy` come from `HTTP_PORT` and `HTTPS_PORT`, with the defau
 - Bad: the `app` health check runs inside the container. A check from the host cannot reach `app` directly.
 - Good: a host can move the 2 proxy ports, and `proxy` is still the only service with published ports (D-04).
 - Good: REQ-08 now names the 2 proxy ports, so moved ports meet it word for word (PR #104, plan Q3: B). T-15 checks the 2 ports and port 3000 from another host.
-- Bad: use moved ports only with `localhost`, because a public name needs 80 and 443 for a trusted certificate.
 - Architecture change: add the networks `edge` and `backend` to the Physical view (hosting line) of `project:architecture.md`.
-- Architecture change: done in PR #104. The hosting line says "1 HTTP port and 1 HTTPS port", with the defaults 80 and 443.
-- Bad: option B needs root changes on the host that are outside Compose. Option C does not meet REQ-21 when a dependency changes.
+- Architecture change: done in PR #104 and PR #112. The hosting line says "1 HTTP port and 1 HTTPS port", with the defaults 8080 and 8443.
+- Good: the rule works the same on rootless Podman 4.9. A test on the `demo` host found no route out for `app` (ADR-01). T-19 moves TC-66 to Podman.
+- Bad: rootless Podman cannot publish a port below 1024. A public name with a trusted certificate needs a root port forward from 80 and 443. That forward must not reach `app`.
+- Bad: option B needs root changes on the host that are outside Compose, and the MVP has no root right (ADR-01). Option C does not meet REQ-21 when a dependency changes.
