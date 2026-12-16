@@ -1,11 +1,11 @@
 ---
 artifact: adr-log
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  plan.md: e4ff5b285bc008a64d9ea2152b5e7caad322e442
+  plan.md: ca191154b3b26270784170308f59804807f4ee69
 decisions: {}
 template: adr-log
 section_lines:
@@ -19,7 +19,7 @@ no_na:
 
 ## Summary
 This run created ADR-05 for H-03 and updated ADR-03. `proxy` keeps the real client address with the slirp4netns port handler and reaches `app` on a Unix socket (D-14).
-Earlier runs created ADR-03 (H-01) and ADR-04 (H-02). `app` and `backup` stay on the internal network `backend`. No ADR is superseded.
+Earlier runs created ADR-03 (H-01) and ADR-04 (H-02). Plan Rework round 5 adds no request, so this run adds no ADR. No ADR is superseded.
 
 ## ADRs
 One row for each request of the TL (`handoffs.md`) and each decision you made on your own. The ADR files are in `specs/_project/adr/`. If no ADR is needed, write `N/A: no ADR is needed, because <reason>.`
@@ -38,6 +38,7 @@ One row for each request of the TL (`handoffs.md`) and each decision you made on
 | SA (plan Podman move, Q5) | N/A | none | N/A: no ADR is needed, because the Q5 cutover is a one-time host step, not a lasting design decision (REQ-06) |
 | H-03 | ADR-05 | created | `proxy` uses `slirp4netns:port_handler=slirp4netns`, so the rate limit sees each client. `app` listens on a Unix socket in volume `run` (D-14, REQ-08, REQ-21) |
 | H-03 | ADR-03 | updated | `proxy` leaves `edge` and `backend`. `edge` is removed. The rule for `app` and `backup` stays (REQ-21) |
+| SA (plan Rework round 5, F-06) | N/A | none | N/A: no ADR is needed, because round 5 has only person steps for demo proof and no design change (REQ-01 to REQ-21) |
 
 ## Risks
 - ADR-05: the Compose provider sends `network_mode` through the Podman socket. If Podman 4.9 rejects the slirp4netns option there, T-22 fails. The fallback is pasta (option B), which needs the `passt` package.

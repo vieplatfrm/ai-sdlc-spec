@@ -2,15 +2,15 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 62`. Do not edit it.
 
-Current step: TL (in review)
+Current step: SA (in review)
 Workflow: technical
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
 | TL requirements | done | #76 merged | specs/62/requirements.md | - |
-| TL | in review | this PR | specs/62/plan.md | - |
-| SA | done | #120 merged | specs/62/adr-log.md | - |
-| QE-1 | done | #121 merged | specs/62/test-spec.md | - |
+| TL | done | #126 open | specs/62/plan.md | - |
+| SA | in review | this PR | specs/62/adr-log.md | - |
+| QE-1 | waiting | #121 merged | specs/62/test-spec.md | E2 adr-log.md status=stale; E5 adr-log.md was built from an older plan.md (e4ff5b2 != ca19115) |
 | Dev T-01 | done | #59 merged | - | - |
 | Dev T-02 | done | #60 merged | - | - |
 | Dev T-03 | done | #61 merged | - | - |
@@ -33,6 +33,6 @@ Workflow: technical
 | Dev T-20 | done | #83 merged | - | - |
 | Dev T-21 | done | #84 merged | - | - |
 | Dev T-22 | done | #85 merged | - | - |
-| QE-2 | done | #122 merged | specs/62/quality-report.md | - |
-| DevOps | done | #123 merged | specs/62/deployment.md | - |
-| TL demo | done | #124 merged | specs/62/demo.md | - |
+| QE-2 | waiting | #122 merged | specs/62/quality-report.md | E2 test-spec.md status=stale; E5 test-spec.md was built from an older adr-log.md (45934b3 != 73d1e3a |
+| DevOps | waiting | #123 merged | specs/62/deployment.md | E2 quality-report.md status=stale; E5 quality-report.md was built from an older test-spec.md (4903aa |
+| TL demo | waiting | #124 merged | specs/62/demo.md | E2 deployment.md status=stale; quality-report.md status=stale; E5 deployment.md was built from an ol |
