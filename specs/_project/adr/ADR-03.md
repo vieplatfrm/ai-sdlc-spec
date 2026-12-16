@@ -1,11 +1,11 @@
 ---
 artifact: adr-madr
 pbi: 62
-status: stale
-harness_version: 1.22.1
+status: approved
+harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  plan.md: dc612f17f26e5a78e69989d63ff8ef5a8da87e64
+  plan.md: 5e5881a4856b4dbf500e01e6d0c3d4db5ec10bcc
 decisions: {}
 template: adr-madr
 ---
@@ -38,10 +38,11 @@ The host ports of `proxy` come from `HTTP_PORT` and `HTTPS_PORT`, with the defau
 ## Consequences
 - Good: a code flaw or a changed package in `app` or `backup` cannot open a connection out of the host.
 - Good: a static test of `compose.yaml` checks that the rule is in the file (T-05).
-- Bad: no test proves 0 outgoing connections at run time yet. The end-to-end test of T-08 (TC-66) cannot prove REQ-21 (plan Q4).
+- Good: after T-14, the run-time test TC-66 samples `app`, `backup` and `proxy` while smoke runs, and 1 more time after it ends (REQ-21, plan Rework round 3, F-03).
+- Bad: TC-66 samples TCP sockets about each 0.5 s. It can miss a very short connection or UDP traffic. The internal network stays the real block for `app` and `backup`. The test is only evidence.
 - Good: no host firewall setup, so a clean host gets the same rule from the deploy command.
 - Bad: a later outside call from `app` (an email or a real payment provider) needs a new ADR that changes this rule. The brief permits no provider now (D-03).
-- Bad: `proxy` is on `edge`, so the rule does not block it. With a public DNS name, Caddy calls the ACME server for a certificate. With `localhost`, it makes no outside call.
+- Bad: `proxy` is on `edge`, so the rule does not block it. With a public DNS name, Caddy calls the ACME server for a certificate. With `localhost`, it makes no outside call, and TC-66 checks this.
 - Bad: the `app` health check runs inside the container. A check from the host cannot reach `app` directly.
 - Good: a host can move the 2 proxy ports, and `proxy` is still the only service with published ports (D-04).
 - Bad: with moved ports, REQ-08 does not pass word for word (plan Q3). Use moved ports only with `localhost`, because a public name needs 80 and 443 for a trusted certificate.
