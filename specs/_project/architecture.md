@@ -32,7 +32,7 @@ The 4+1 views of the whole project. A PBI plan records only what differs. ADRs a
 
 ## Summary
 ShopLite is one Node.js web application with one SQLite file, behind a Caddy proxy.
-Docker Compose runs it on one host, in one environment named `demo` (ADR-01, ADR-02).
+Rootless Podman runs it with `podman compose` on one host, in one environment named `demo` (ADR-01, ADR-02).
 The Foundation PBI is P-04 in the brief. It builds the deploy command and the smoke test.
 
 ## Scenarios view
@@ -44,7 +44,7 @@ These scenarios drive the design. The brief has goals (G-01 to G-03) and PBIs (P
 | SC-02 | A shopper places an order while another shopper buys the last item (P-01) | Reduce stock and create the order in one transaction |
 | SC-03 | A shopper pays twice by a repeated request (P-02) | The server sets the payment state once |
 | SC-04 | A shopper opens an order with no sign-in (P-03) | A random order reference, no cache, no referrer |
-| SC-05 | A person deploys the merged code and checks it (P-04, G-03) | Docker Compose, deploy command, smoke test, no paid service |
+| SC-05 | A person deploys the merged code and checks it (P-04, G-03) | Podman Compose, deploy command, smoke test, no paid service |
 | SC-06 | Old orders must go after 30 days (P-01) | Cleanup job. Backups hold no orders |
 
 ![Scenarios view](diagrams/sa-scenarios.svg)
@@ -89,7 +89,10 @@ Request path: browser, proxy, app, SQLite file.
 The deployment model. Every PBI follows it.
 
 - Environments: `local` (developer runs `npm start` and `npm test`, no deploy). `demo` (the only deployed environment. It serves the demo and the release).
-- Hosting: one Linux host that the team has, with Docker Engine, Compose, Node.js 22 and `curl`. The Compose project is `shoplite`. Only `proxy` publishes ports: 1 HTTP port and 1 HTTPS port. The defaults are 80 and 443, and the host file can set other ports. Each service has `restart: unless-stopped`. `app` has a health check on `GET /health`.
+- Hosting: one Linux host that the team has, with rootless Podman 4.9 or later, a Compose provider for `podman compose`, Node.js 22 and `curl`. The MVP needs no root right and no Docker Engine.
+- The Compose project is `shoplite`. Only `proxy` publishes ports: 1 HTTP port and 1 HTTPS port. The defaults are 8080 and 8443, because rootless Podman cannot publish a port below 1024 and other services often hold 80 and 443. The host file can set other ports from 1024 up.
+- Each service has `restart: unless-stopped`. `app` has a health check on `GET /health`.
+- Known MVP limit: the services do not start again after a host reboot or after the last logout of the user. That needs user linger and a systemd user unit, which a person sets up later.
 - How to deploy: the DevOps step runs `commands.deploy`, then `commands.smoke`, from the root of the code repo on the merged default branch. A person adds this block to `harness-overrides.yaml` of the code repo:
 
 ```yaml
@@ -101,7 +104,10 @@ commands:
 ```
 
 - Foundation PBI (P-04) must deliver, in `src/deploy/`: `compose.yaml`, `app.Dockerfile` (with its `.dockerignore`), `deploy.sh`, `smoke.js`, `backup.js`. The proxy builds from `src/proxy/Dockerfile`.
-- `deploy.sh`: stops at the first error. Reads the host file if it exists. Runs `docker compose up -d --build --wait`. Tags images with the commit. Runs the seed job with `--if-empty`, so existing data stays.
+- `deploy.sh`: stops at the first error. Reads the host file if it exists. Starts the user unit `podman.socket` and runs `podman compose up -d --build --wait`. Tags images with the commit. Runs the seed job with `--if-empty`, so existing data stays.
+- Podman rule 1: give the Compose client an empty `DOCKER_CONFIG`. If not, it sends a stored Docker Hub login to Podman and the image pull can fail.
+- Podman rule 2: a health check command in `compose.yaml` has no space inside one argument. The Docker API of Podman 4.9 splits it on spaces.
+- Podman rule 3: tests read published ports with `podman port`. The command `compose ps` does not show them all.
 - `smoke.js`: exits with an error if one check fails. Uses only Node.js built-in modules. Checks `/health`, a product list with 1 or more products, the cart page and the HTTP to HTTPS redirect. It accepts an untrusted certificate only for the host name `localhost`.
 - P-04 also delivers one thin page that is deployed and loads. Each later PBI adds one read-only smoke check for each new page that needs no existing order.
 - Rollback: a person checks out the previous good commit and runs the deploy command again.
@@ -116,7 +122,7 @@ commands:
 ## Decisions
 | ID | Decision | Record |
 |---|---|---|
-| D-01 | Run all containers with Docker Compose on one existing host | [ADR-01](adr/ADR-01.md) |
+| D-01 | Run all containers with rootless Podman and Compose on one existing host | [ADR-01](adr/ADR-01.md) |
 | D-02 | Keep one application and one SQLite file, also for orders and payment | [ADR-02](adr/ADR-02.md) |
 | D-03 | Simulate payment inside `app`. The brief permits no provider (brief Q4) | N/A: set by the brief |
 | D-04 | Publish only the proxy ports, so a client cannot bypass the proxy | [ADR-01](adr/ADR-01.md) |

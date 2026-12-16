@@ -14,8 +14,7 @@ template: adr-madr
 
 ## Context and problem statement
 REQ-21 permits 0 connections from the `shoplite` services to hosts outside the `demo` host at run time.
-REQ-08 permits outside connections only on the HTTP port and the HTTPS port of `proxy`. The defaults are 80 and 443.
-On the `demo` host, another service holds 80 and 443, so the host file moves the 2 proxy ports (F-01, plan Q3: B).
+REQ-08 permits outside connections only on the HTTP port and the HTTPS port of `proxy`. The defaults are 8080 and 8443 (ADR-01).
 A flaw in a container can send data out (TH-20). Checkout, payment and order view (P-01 to P-03) meet this rule again.
 
 ## Decision drivers
@@ -30,10 +29,10 @@ A flaw in a container can send data out (TH-20). Checkout, payment and order vie
 - C. One normal Compose network, and no block. Code review keeps outgoing calls out of the code.
 
 ## Decision outcome
-Chosen option: "A", because Docker gives an `internal` network no route out of the host, and the rule is one reviewed line in `compose.yaml`.
+Chosen option: "A", because Podman gives an `internal` network no route out of the host, and the rule is one reviewed line in `compose.yaml`.
 `proxy` is on both networks. It is the only service that can reach `app`, and the only service with published ports.
 `app` and `backup` have no `ports` entry.
-The host ports of `proxy` come from `HTTP_PORT` and `HTTPS_PORT`, with the defaults 80 and 443. This changes no part of the rule. The images are built before `up`, so the build still has network access for `npm ci`.
+The host ports of `proxy` come from `HTTP_PORT` and `HTTPS_PORT`, with the defaults 8080 and 8443. This changes no part of the rule. The images are built before `up`, so the build still has network access for `npm ci`.
 
 ## Consequences
 - Good: a code flaw or a changed package in `app` or `backup` cannot open a connection out of the host.

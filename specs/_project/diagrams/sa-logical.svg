@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="330" viewBox="0 0 1180 330" font-family="Helvetica, Arial, sans-serif">
-<!-- source-sha256: af113135d262a19e1f7f82895e431300a74648bc847e50cb302e22214b258e3e -->
+<!-- source-sha256: b3605c1a0e6335dfa20594c45d399fec85d305cc9df2c709065a4fdc2f03ac78 -->
 <defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
 <rect width="1180" height="330" fill="#ffffff"/>
 <text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Logical view: containers of ShopLite</text>
@@ -8,7 +8,7 @@
 <text x="100.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">HTML, cart in</text>
 <text x="100.0" y="186.0" font-size="16" text-anchor="middle" fill="#1e1e1e">localStorage</text>
 <rect x="230" y="60" width="920" height="240" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="240" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host boundary (Docker Compose, one host)</text>
+<text x="240" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host boundary (Podman Compose, one host)</text>
 <rect x="260" y="120" width="170" height="80" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
 <text x="345.0" y="146.0" font-size="16" text-anchor="middle" fill="#1e1e1e">proxy</text>
 <text x="345.0" y="166.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Caddy: TLS,</text>

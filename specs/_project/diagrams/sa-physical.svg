@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="Helvetica, Arial, sans-serif">
-<!-- source-sha256: 6ceda2f56553faae4a8f4df883b68d946bc1efc4a258bd6766ddda107f43ffd7 -->
+<!-- source-sha256: 62321c1bc4f54dff18bffea546881df3c9fe42bc2ba3f753552beb53764d97aa -->
 <defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
 <rect width="1280" height="400" fill="#ffffff"/>
 <text x="20" y="30" font-size="18" font-weight="bold" fill="#1e1e1e">Physical view: deployment of environment demo</text>
@@ -9,7 +9,7 @@
 <rect x="20" y="250" width="160" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
 <text x="100.0" y="291.0" font-size="16" text-anchor="middle" fill="#1e1e1e">Person (operator)</text>
 <rect x="330" y="60" width="930" height="320" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="340" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host (one Linux host): Docker Engine, Compose project shoplite</text>
+<text x="340" y="80" font-size="14" font-weight="bold" fill="#1e1e1e">Host (one Linux host): rootless Podman, Compose project shoplite</text>
 <rect x="360" y="140" width="170" height="70" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
 <text x="445.0" y="171.0" font-size="16" text-anchor="middle" fill="#1e1e1e">proxy</text>
 <text x="445.0" y="191.0" font-size="16" text-anchor="middle" fill="#1e1e1e">HTTP, HTTPS ports</text>
