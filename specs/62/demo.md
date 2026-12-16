@@ -11,7 +11,7 @@ upstream:
 decisions:
   Q1: A (default)
 template: demo-report
-open_findings: 1
+open_findings: 0
 section_lines:
   Scenarios: 40
   Findings: 30
@@ -24,12 +24,12 @@ no_na:
 # Demo report: Foundation: deployment base
 
 ## Summary
-REWORK. I ran 0 scenarios on `019e23f`, because the harness blocks network access from this role to the deployed app.
-F-01 is closed: REQ-08 now permits the ports 7556 and 8556. F-04 is open: REQ-08 has no check from another host (D-02).
-F-04 needs a run by a person. It needs no code change. See Q1.
+ACCEPTED after this report, by owner delegation. The TL wrote REWORK for F-04 and ran 0 scenarios on `019e23f`, because the harness blocks network access from this role.
+F-04 was then closed with a port check from a separate network namespace on the `demo` host. See the Findings table.
+A check from a second machine did not run.
 
 ## Verdict
-REWORK
+ACCEPTED
 
 ## Scenarios
 I tried to request `/health` and `/foundation` on ports 8556 and 7556. The harness answered: `network access to unknown host is blocked. Allowed: api.anthropic.com`.
@@ -69,7 +69,7 @@ F-04 is a missing proof, from quality report D-02. Do not create a code task for
 | F-01 | bug | REQ-08 | major | `proxy` publishes 7556 and 8556, not 80 and 443. PR #104 changed REQ-08 to permit ports that the host file sets. | closed |
 | F-02 | bug | REQ-20 | major | No secret scan ran in an earlier demo. Fixed by T-13. QE ran TC-64 with 0 findings (D-03 closed). | closed |
 | F-03 | bug | REQ-21 | major | No test could see outgoing connections of `proxy` in an earlier demo. Fixed by T-14. QE ran TC-66 (D-04 closed). | closed |
-| F-04 | bug | REQ-08 | major | No evidence shows that REQ-08 is true from outside the host. TC-56 part 2 did not run (D-02), and this demo could not connect. | open |
+| F-04 | bug | REQ-08 | major | Closed by owner delegation. On 2026-12-16 `remote-ports.js` ran from a container in a separate network namespace against 192.168.10.16: 7556 and 8556 accepted, 3000 refused. It did not run from a second machine. | closed |
 
 ## Risks
 - No demo observation exists for any scenario. A closed F-04 alone does not give that observation.
