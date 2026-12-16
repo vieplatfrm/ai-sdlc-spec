@@ -6,7 +6,7 @@ harness_version: 1.19.1
 template_version: 1.1.0
 upstream:
   project:brief.md: 87582c04d29528ec80f7a7cae7032600be699df7
-  project:architecture.md: 0cc7ec28a5a487bb05608935f6cfeaa32afdb609
+  project:architecture.md: 1df60e723a2ec31a71aae32dfc6600cf3b1c2193
 decisions:
   Q1: A (default)
   Q2: A (default)
@@ -63,7 +63,7 @@ One statement per requirement. Use "shall". Use measurable values. Use the names
 | REQ-05 | The deploy command shall tag each built image with the commit ID and print that commit ID. |
 | REQ-06 | The deploy command shall keep 100% of the stored products when it runs again on the same commit or on an earlier commit. |
 | REQ-07 | The deploy command shall use the values in `~/.config/shoplite/demo.env` when the file exists, and exit with code 0 when the file does not exist. |
-| REQ-08 | The `shoplite` project shall accept connections from outside the host only on the ports 80 and 443, both on `proxy`. |
+| REQ-08 | The `shoplite` project shall accept connections from outside the host only on the HTTP port and the HTTPS port of `proxy`. The defaults are 80 and 443, and the host file can set other ports. |
 | REQ-09 | The `shoplite` project shall make `app` answer requests again 60 seconds or less after the `app` process exits, unless a person stopped it. |
 | REQ-10 | The `app` service shall answer `GET /health` with status 200 in 1 second or less when it is ready. |
 | REQ-11 | The command `node src/deploy/smoke.js` shall run the checks `health`, `products`, `cart page`, `redirect` and `thin page`. |
@@ -128,13 +128,13 @@ Feature: Deployment base of ShopLite
   @REQ-08
   Scenario Outline: Only the proxy ports are open
     Given the deploy finished
-    When a client on another host connects to port <port>
+    When a client on another host connects to <port>
     Then the connection is <result>
     Examples:
-      | port | result   |
-      | 80   | accepted |
-      | 443  | accepted |
-      | 3000 | refused  |
+      | port                        | result   |
+      | the HTTP port of the proxy  | accepted |
+      | the HTTPS port of the proxy | accepted |
+      | port 3000                   | refused  |
 
   @REQ-09
   Scenario: The app starts again after it exits
@@ -221,7 +221,7 @@ ISO/IEC 25010:2023. Give a measurable target or `N/A: <reason>`.
 | Compatibility | The thin page loads in the latest 2 versions of Chrome, Edge, Firefox and Safari, at a width of 360 px or more (brief). |
 | Interaction capability | A deploy with its check needs 2 commands. Each failed smoke check prints its name. The thin page has no horizontal scroll at 360 px. |
 | Reliability | Availability 99.0% each month on one host (brief). `app` answers again 60 seconds or less after its process exits. |
-| Security | OWASP ASVS 5.0 level 1 (brief). HTTP redirects to HTTPS. Only ports 80 and 443 are open. 0 secret values in repos, images or logs. |
+| Security | OWASP ASVS 5.0 level 1 (brief). HTTP redirects to HTTPS. Only the 2 ports of `proxy` are open. 0 secret values in repos, images or logs. |
 | Maintainability | A new smoke check adds 1 function to `smoke.js`. `smoke.js` has 0 package dependencies. |
 | Flexibility | A rollback is 1 deploy of the earlier good commit and ends in 10 minutes or less. |
 | Safety | N/A: ShopLite is a sample shop with made-up data. It has no risk to life, health or the environment. |
