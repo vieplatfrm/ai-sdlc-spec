@@ -6,7 +6,7 @@ harness_version: 1.19.1
 template_version: 1.1.0
 upstream:
   project:brief.md: 87582c04d29528ec80f7a7cae7032600be699df7
-  project:architecture.md: 1df60e723a2ec31a71aae32dfc6600cf3b1c2193
+  project:architecture.md: d1141a6e9d1e9f026c2a8f4839b789c7378dbcbc
 decisions:
   Q1: A (default)
   Q2: A (default)
@@ -37,7 +37,7 @@ ShopLite has no deploy command, no smoke test, no restart rule and no backup (br
 P-01 (checkout) depends on P-04. P-02 and P-03 depend on P-01. All three wait for this PBI.
 
 ## Scope
-- The `demo` environment on one host, as the Compose project `shoplite` with the services `proxy`, `app` and `backup`.
+- The `demo` environment on one host, as the Compose project `shoplite` on rootless Podman, with the services `proxy`, `app` and `backup`.
 - The deploy files in `src/deploy/`: `compose.yaml`, `app.Dockerfile`, `.dockerignore`, `deploy.sh`, `smoke.js` and `backup.js`.
 - The deploy command `sh src/deploy/deploy.sh` and the smoke command `node src/deploy/smoke.js`.
 - The health check `GET /health` of `app`.
@@ -63,7 +63,7 @@ One statement per requirement. Use "shall". Use measurable values. Use the names
 | REQ-05 | The deploy command shall tag each built image with the commit ID and print that commit ID. |
 | REQ-06 | The deploy command shall keep 100% of the stored products when it runs again on the same commit or on an earlier commit. |
 | REQ-07 | The deploy command shall use the values in `~/.config/shoplite/demo.env` when the file exists, and exit with code 0 when the file does not exist. |
-| REQ-08 | The `shoplite` project shall accept connections from outside the host only on the HTTP port and the HTTPS port of `proxy`. The defaults are 80 and 443, and the host file can set other ports. |
+| REQ-08 | The `shoplite` project shall accept connections from outside the host only on the HTTP port and the HTTPS port of `proxy`. The defaults are 8080 and 8443, and the host file can set other ports from 1024 up. |
 | REQ-09 | The `shoplite` project shall make `app` answer requests again 60 seconds or less after the `app` process exits, unless a person stopped it. |
 | REQ-10 | The `app` service shall answer `GET /health` with status 200 in 1 second or less when it is ready. |
 | REQ-11 | The command `node src/deploy/smoke.js` shall run the checks `health`, `products`, `cart page`, `redirect` and `thin page`. |
@@ -86,14 +86,14 @@ Feature: Deployment base of ShopLite
 
   @REQ-01
   Scenario: Compose file defines the project
-    When a person runs "docker compose -f src/deploy/compose.yaml config --services"
+    When a person runs "podman compose -f src/deploy/compose.yaml config --services"
     Then the output lists exactly "proxy", "app" and "backup"
 
   @REQ-02
   Scenario: Deploy starts all services
     Given the merged default branch is checked out on the demo host
     When a person runs "sh src/deploy/deploy.sh"
-    Then the command exits with code 0 and "docker compose ps" shows 3 running services
+    Then the command exits with code 0 and "podman compose ps" shows 3 running services
 
   @REQ-03
   Scenario: A failed step stops the deploy
