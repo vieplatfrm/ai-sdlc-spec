@@ -1,13 +1,13 @@
 ---
 artifact: demo-report
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
-  deployment.md: 9dafef4b19f45f3e760560d0a46d23792fa85a7b
-  quality-report.md: 11d90af150f11d7ae7364e74d85dd3be42639331
+  requirements.md: aa5071445184e35c50d66658637ad79fad868ea1
+  deployment.md: e6bba22925847f4c57491fc2fbd657e2b92ffc0f
+  quality-report.md: 055a46b4fcba8c1bcda3f509f14929257a0fcce3
 decisions:
   Q1: A (default)
 template: demo-report
@@ -24,66 +24,69 @@ no_na:
 # Demo report: Foundation: deployment base
 
 ## Summary
-REWORK. REQ-08 fails: the deploy record for `e827aab` shows host ports 7556 and 8556, not 80 and 443 (F-01).
-F-02 and F-03 are closed on QE evidence.
-I ran no scenario myself, because the harness blocks network access to `localhost`. A person must decide how to accept this (Q1).
+REWORK. I ran 0 scenarios on `019e23f`, because the harness blocks network access from this role to the deployed app.
+F-01 is closed: REQ-08 now permits the ports 7556 and 8556. F-04 is open: REQ-08 has no check from another host (D-02).
+F-04 needs a run by a person. It needs no code change. See Q1.
 
 ## Verdict
 REWORK
 
 ## Scenarios
-I tried to open https://localhost:8556. The harness answered: `network access to localhost is blocked. Allowed: api.anthropic.com`.
-"not run" means that I did not see the behavior. The evidence in those rows is from other roles and is not a demo result.
+I tried to request `/health` and `/foundation` on ports 8556 and 7556. The harness answered: `network access to unknown host is blocked. Allowed: api.anthropic.com`.
+"not run" means that I did not see the behavior. The evidence column cites other roles. It is not a demo result.
+"Earlier" means that QE cites a run on an older commit.
 
 | REQ | Scenario | Result | Evidence |
 |---|---|---|---|
-| REQ-01 | Compose file defines the project | not run | QE: TC-44 lists `app`, `backup`, `proxy`. |
-| REQ-02 | Deploy starts all services | not run | DevOps: deploy of `e827aab`, 3 services, `app` healthy. |
-| REQ-03 | A failed step stops the deploy | not run | QE: TC-45 pass with a real failed build. |
-| REQ-04 | An app that is not healthy fails the deploy | not run | QE: unit pass. TC-46 last passed on `bda3977`. |
-| REQ-05 | Deploy tags images with the commit | not run | DevOps: built `shoplite-app:e827aab` and `shoplite-proxy:e827aab`. |
-| REQ-06 | Deploy again keeps the products | not run | QE: TC-54 last passed on `bda3977`. No earlier-commit run on `e827aab`. |
-| REQ-07 | Host file is optional | not run | QE: unit pass. TC-55 last passed on `bda3977`. |
-| REQ-08 | Only the proxy ports are open | fail | Not connected by me. DevOps `docker ps` record (T-09.1, T-09.2): `proxy` publishes 7556 and 8556. No check ran from another host. |
-| REQ-09 | The app starts again after it exits | not run | QE: TC-57 and TC-58 last passed on `bda3977`. |
-| REQ-10 | Health check answers | not run | DevOps: smoke check `health` pass. QE: TC-47 pass. |
-| REQ-11 | Smoke command runs all checks | not run | DevOps: 5 of 5 checks pass on `e827aab`, exit 0. |
-| REQ-12 | Smoke command reports a failed check | not run | QE: unit pass. TC-60 (live) not run. |
-| REQ-13 | Smoke command is short | not run | QE: TC-61, 5 live runs on `d2f13e2`, each 0.15 s or less. |
-| REQ-14 | Smoke file has no package dependency | not run | QE: TC-26 and TC-27 pass. |
-| REQ-15 | Certificate trust depends on the host name | not run | QE: TC-62 pass live on `d2f13e2`. |
-| REQ-16 | The thin page loads with no shop feature | not run | DevOps: smoke check `thin page` pass. No person or agent opened it in a browser (TC-63 not run). |
-| REQ-17 | The thin page loads with no shop feature | not run | QE: TC-33 pass. |
-| REQ-18 | Daily backup has no orders | not run | QE: tests pass, TC-51 found 2 daily copies. First copy on a new host can be empty (D-05). |
-| REQ-19 | Old copies are deleted | not run | QE: TC-39 to TC-41 pass. |
-| REQ-20 | No secret values | not run | QE: TC-64 pass with `gitleaks` 8.30.1, 0 findings, with exclusions. |
-| REQ-21 | No outside connections | not run | QE: TC-65 and TC-66 pass live on `d2f13e2`. Limits: D-12, TCP only. |
+| REQ-01 | Compose file defines the project | not run | QE: TC-01 and TC-44, local pass. |
+| REQ-02 | Deploy starts all services | not run | DevOps: deploy of `019e23f`, 3 services, `app` healthy. |
+| REQ-03 | A failed step stops the deploy | not run | QE: local pass, with a real failed build. |
+| REQ-04 | An app that is not healthy fails the deploy | not run | QE: unit pass. TC-46 earlier (D-09, D-10). |
+| REQ-05 | Deploy tags images with the commit | not run | DevOps: built both images with tag `019e23f`. |
+| REQ-06 | Deploy again keeps the products | not run | QE: unit pass. TC-54 earlier (D-07). |
+| REQ-07 | Host file is optional | not run | QE: unit pass. TC-55 earlier (D-07). |
+| REQ-08 | Only the proxy ports are open | not run | QE: TC-56 part 1 pass on the host. Part 2, from another host, did not run (D-02). |
+| REQ-09 | The app starts again after it exits | not run | QE: TC-18 pass. TC-57 and TC-58 earlier (D-08, D-10). |
+| REQ-10 | Health check answers | not run | DevOps: smoke check `health` pass. The smoke record gives no response time. |
+| REQ-11 | Smoke command runs all checks | not run | DevOps: 5 of 5 checks pass on `019e23f`, exit 0. |
+| REQ-12 | Smoke command reports a failed check | not run | QE: local pass. TC-60 (live) not run. |
+| REQ-13 | Smoke command is short | not run | QE: TC-61, 5 live runs on `e827aab`, each 0.14 s or less. |
+| REQ-14 | Smoke file has no package dependency | not run | QE: TC-26 and TC-27, local pass. |
+| REQ-15 | Certificate trust depends on the host name | not run | QE: TC-62 pass live on `e827aab`. |
+| REQ-16 | The thin page loads with no shop feature | not run | DevOps: smoke check `thin page` pass. QE: the browser test TC-63 did not run. |
+| REQ-17 | The thin page loads with no shop feature | not run | QE: TC-33, local pass. |
+| REQ-18 | Daily backup has no orders | not run | QE: TC-51 found 2 daily copies on `e827aab`. First copy on a new host can be empty (D-05). |
+| REQ-19 | Old copies are deleted | not run | QE: TC-39 to TC-41, local pass. |
+| REQ-20 | No secret values | not run | QE: TC-48 and TC-64 live on `e827aab`, 0 findings, with exclusions. |
+| REQ-21 | No outside connections | not run | QE: TC-65 and TC-66 live on `e827aab`, 0 outside addresses. Limits: D-12, TCP only. |
 
 ## Findings
-F-01 comes from the deploy record and quality report D-02. I did not observe it on the host.
+I observed no wrong behavior of the app, because I observed no behavior of the app.
+F-04 is a missing proof, from quality report D-02. Do not create a code task for it.
 
 | ID | Kind | REQ | Severity | Description | Status |
 |---|---|---|---|---|---|
-| F-01 | bug | REQ-08 | major | `proxy` publishes the host ports 7556 and 8556, not 80 and 443. The text of REQ-08 is not true on this host (D-02). | open |
-| F-02 | bug | REQ-20 | major | No secret scan ran in the earlier demo. T-13 fixed the test, and QE ran TC-64 with 0 findings (D-03 closed). | closed |
-| F-03 | bug | REQ-21 | major | No test could see outgoing connections of `proxy` in the earlier demo. T-14 fixed the test, and QE ran TC-66 live with 0 outside addresses (D-04 closed). | closed |
+| F-01 | bug | REQ-08 | major | `proxy` publishes 7556 and 8556, not 80 and 443. PR #104 changed REQ-08 to permit ports that the host file sets. | closed |
+| F-02 | bug | REQ-20 | major | No secret scan ran in an earlier demo. Fixed by T-13. QE ran TC-64 with 0 findings (D-03 closed). | closed |
+| F-03 | bug | REQ-21 | major | No test could see outgoing connections of `proxy` in an earlier demo. Fixed by T-14. QE ran TC-66 (D-04 closed). | closed |
+| F-04 | bug | REQ-08 | major | No evidence shows that REQ-08 is true from outside the host. TC-56 part 2 did not run (D-02), and this demo could not connect. | open |
 
 ## Risks
-- No demo observation exists for any scenario. An ACCEPTED verdict after a fix of F-01 still needs a run or a person with host access.
-- Live QE tests ran on `d2f13e2`. QE reports that only `tests/deploy/` and `docs/` changed up to `e827aab`. I did not check this.
+- No demo observation exists for any scenario. A closed F-04 alone does not give that observation.
+- Live QE tests ran on `e827aab`. QE reports the same `src/` in `019e23f`. I did not check this. Only the 5 smoke checks ran live on `019e23f`.
+- The output of `remote-ports.js` does not name the client host (D-13). The person must record both host names.
 - The code repo branch `main` has only the initial commit. A deploy from `main` does not give this app.
 - A rollback to a commit before T-09 fails on a host with moved ports.
-- How to close REQ-08 is Q1 of the quality report. This report does not decide it.
 
-### Q1. Who runs the demo scenarios on the deployed app?
-Why it matters: The harness blocks `localhost` for this role, so the demo step cannot see the app.
+### Q1. How does this demo get its missing observations?
+Why it matters: This role cannot reach the app, so another demo run with the same policy also gives 0 observations.
 
 | Option | Result | Cost |
 |---|---|---|
-| A. Keep REWORK. A person runs the main scenarios on the host | Acceptance rests on an observation | Manual work on the host and from 1 other host |
-| B. Allow `localhost:7556` and `localhost:8556` for the demo role, then run the demo again | The agent observes the HTTP scenarios | A policy change. Host commands and other-host checks stay manual |
-| C. Accept DevOps and QE evidence as demo evidence | No more runs | The demo is no longer an independent check |
+| A. Keep REWORK. A person runs TC-56 part 2 from another host and the thin page scenario in a browser | F-04 can close on a real observation, with no code task | Manual work on 2 hosts. Then a new QE run and a new demo |
+| B. Allow ports 7556 and 8556 on the `demo` host for the demo role | The agent observes the HTTP scenarios itself | A policy change. Host commands and the other-host check stay manual |
+| C. Accept DevOps and QE evidence, and accept D-02 as a risk at the gate | No more runs | No independent demo, and no proof of the ports from outside |
 
 Default used: A
-Why the default: It needs no policy change and claims nothing that nobody in this step saw.
+Why the default: Only A tests REQ-08 as written, and it needs no policy change.
 Reviewer action: choose A, B or C
