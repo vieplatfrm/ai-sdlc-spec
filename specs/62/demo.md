@@ -1,16 +1,17 @@
 ---
 artifact: demo-report
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
   requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
-  deployment.md: 98a4a86a8953bc0a9b289b16f1ddef70845135c4
-  quality-report.md: 03bb631c90831dd00181872166a0867d92c1c738
-decisions: {}
+  deployment.md: 9dafef4b19f45f3e760560d0a46d23792fa85a7b
+  quality-report.md: 11d90af150f11d7ae7364e74d85dd3be42639331
+decisions:
+  Q1: A (default)
 template: demo-report
-open_findings: 3
+open_findings: 1
 section_lines:
   Scenarios: 40
   Findings: 30
@@ -23,49 +24,66 @@ no_na:
 # Demo report: Foundation: deployment base
 
 ## Summary
-REWORK. Commit d2f13e2 is deployed and the 5 smoke checks pass. REQ-08, REQ-20 and REQ-21 fail, so 3 findings are open.
-My tools could not reach the deployed app. I used `deployment.md` and `quality-report.md` as evidence.
+REWORK. REQ-08 fails: the deploy record for `e827aab` shows host ports 7556 and 8556, not 80 and 443 (F-01).
+F-02 and F-03 are closed on QE evidence.
+I ran no scenario myself, because the harness blocks network access to `localhost`. A person must decide how to accept this (Q1).
 
 ## Verdict
 REWORK
 
 ## Scenarios
-Evidence comes from `deployment.md` and `quality-report.md`. A network block stopped me from opening https://localhost:8556. "not run" means I have no evidence of my own.
+I tried to open https://localhost:8556. The harness answered: `network access to localhost is blocked. Allowed: api.anthropic.com`.
+"not run" means that I did not see the behavior. The evidence in those rows is from other roles and is not a demo result.
 
 | REQ | Scenario | Result | Evidence |
 |---|---|---|---|
-| REQ-01 | Compose file defines the project | pass | Deploy record: 3 services started. I did not list them myself. |
-| REQ-02 | Deploy starts all services | pass | Deploy record: DEPLOYED, `app` healthy, 3 services, commit d2f13e2. |
-| REQ-03 | A failed step stops the deploy | not run | I could not break a build on the host. Quality report: TC-45 pass in a copy. |
-| REQ-04 | An app that is not healthy fails the deploy | not run | I could not stop `app` health on the host. Quality report: unit pass. |
-| REQ-05 | Deploy tags images with the commit | pass | Deploy record: images `shoplite-app:d2f13e2` and `shoplite-proxy:d2f13e2`. |
-| REQ-06 | Deploy again keeps the products | not run | I did not deploy again. Deploy record: the data volume stayed. |
-| REQ-07 | Host file is optional | pass | Deploy record: `deploy.sh` used the host file and exited 0. I did not test a missing file. |
-| REQ-08 | Only the proxy ports are open | fail | Deploy record: `proxy` publishes 7556 and 8556, not 80 and 443. Port 3000 is not published. I did not connect from another host. |
-| REQ-09 | The app starts again after it exits | not run | I could not stop the app process. TC-57 needs `sudo` (pending person). |
-| REQ-10 | Health check answers | pass | Deploy record: `app` healthy, smoke check `health` pass. I did not time it. |
-| REQ-11 | Smoke command runs all checks | pass | Deploy record: 5 of 5 checks pass, exit 0. I did not run the command. |
-| REQ-12 | Smoke command reports a failed check | not run | I could not empty the product list. Quality report: TC-21 to TC-23 pass. |
-| REQ-13 | Smoke command is short | not run | No timing in the deploy record. Quality report: TC-61 not run. |
-| REQ-14 | Smoke file has no package dependency | not run | I did not read `smoke.js`. Quality report: TC-26 and TC-27 pass. |
-| REQ-15 | Certificate trust depends on the host name | not run | I did not run the command. Quality report: TC-28, TC-29 and TC-62 pass. |
-| REQ-16 | The thin page loads with no shop feature | pass | Deploy record: smoke check `thin page` pass. I did not open the page in a browser. |
-| REQ-17 | The thin page loads with no shop feature | not run | I did not inspect the page. Quality report: TC-33 pass. |
-| REQ-18 | Daily backup has no orders | not run | I could not run the backup. Quality report: tests pass. First copy on a new host can be empty (D-05). |
-| REQ-19 | Old copies are deleted | not run | I could not run 8 backups. Quality report: TC-39 to TC-41 pass. |
-| REQ-20 | No secret values | fail | Deploy record: `gitleaks` is not on the host (T-08.1). No secret scan ran. |
-| REQ-21 | No outside connections | fail | Quality report: TC-66 cannot see a connection (D-04). No proof for `proxy`. |
+| REQ-01 | Compose file defines the project | not run | QE: TC-44 lists `app`, `backup`, `proxy`. |
+| REQ-02 | Deploy starts all services | not run | DevOps: deploy of `e827aab`, 3 services, `app` healthy. |
+| REQ-03 | A failed step stops the deploy | not run | QE: TC-45 pass with a real failed build. |
+| REQ-04 | An app that is not healthy fails the deploy | not run | QE: unit pass. TC-46 last passed on `bda3977`. |
+| REQ-05 | Deploy tags images with the commit | not run | DevOps: built `shoplite-app:e827aab` and `shoplite-proxy:e827aab`. |
+| REQ-06 | Deploy again keeps the products | not run | QE: TC-54 last passed on `bda3977`. No earlier-commit run on `e827aab`. |
+| REQ-07 | Host file is optional | not run | QE: unit pass. TC-55 last passed on `bda3977`. |
+| REQ-08 | Only the proxy ports are open | fail | Not connected by me. DevOps `docker ps` record (T-09.1, T-09.2): `proxy` publishes 7556 and 8556. No check ran from another host. |
+| REQ-09 | The app starts again after it exits | not run | QE: TC-57 and TC-58 last passed on `bda3977`. |
+| REQ-10 | Health check answers | not run | DevOps: smoke check `health` pass. QE: TC-47 pass. |
+| REQ-11 | Smoke command runs all checks | not run | DevOps: 5 of 5 checks pass on `e827aab`, exit 0. |
+| REQ-12 | Smoke command reports a failed check | not run | QE: unit pass. TC-60 (live) not run. |
+| REQ-13 | Smoke command is short | not run | QE: TC-61, 5 live runs on `d2f13e2`, each 0.15 s or less. |
+| REQ-14 | Smoke file has no package dependency | not run | QE: TC-26 and TC-27 pass. |
+| REQ-15 | Certificate trust depends on the host name | not run | QE: TC-62 pass live on `d2f13e2`. |
+| REQ-16 | The thin page loads with no shop feature | not run | DevOps: smoke check `thin page` pass. No person or agent opened it in a browser (TC-63 not run). |
+| REQ-17 | The thin page loads with no shop feature | not run | QE: TC-33 pass. |
+| REQ-18 | Daily backup has no orders | not run | QE: tests pass, TC-51 found 2 daily copies. First copy on a new host can be empty (D-05). |
+| REQ-19 | Old copies are deleted | not run | QE: TC-39 to TC-41 pass. |
+| REQ-20 | No secret values | not run | QE: TC-64 pass with `gitleaks` 8.30.1, 0 findings, with exclusions. |
+| REQ-21 | No outside connections | not run | QE: TC-65 and TC-66 pass live on `d2f13e2`. Limits: D-12, TCP only. |
 
 ## Findings
+F-01 comes from the deploy record and quality report D-02. I did not observe it on the host.
+
 | ID | Kind | REQ | Severity | Description | Status |
 |---|---|---|---|---|---|
-| F-01 | bug | REQ-08 | major | `proxy` publishes the host ports 7556 and 8556, not 80 and 443. The text of REQ-08 is not true on this host (quality report D-02). | open |
-| F-02 | bug | REQ-20 | major | No secret scan ran. `gitleaks` is not on the host (T-08.1), and the test passes without it (quality report D-03). | open |
-| F-03 | bug | REQ-21 | major | No test can see outgoing connections of `proxy` (quality report D-04). REQ-21 has no proof. | open |
+| F-01 | bug | REQ-08 | major | `proxy` publishes the host ports 7556 and 8556, not 80 and 443. The text of REQ-08 is not true on this host (D-02). | open |
+| F-02 | bug | REQ-20 | major | No secret scan ran in the earlier demo. T-13 fixed the test, and QE ran TC-64 with 0 findings (D-03 closed). | closed |
+| F-03 | bug | REQ-21 | major | No test could see outgoing connections of `proxy` in the earlier demo. T-14 fixed the test, and QE ran TC-66 live with 0 outside addresses (D-04 closed). | closed |
 
 ## Risks
-- I did not run the scenarios on the app. A person or a run with access to the host must confirm the "pass" rows.
-- Open question: how to treat the demo access gap. Option A: record the gap and give REWORK (default). Option B: wait for a run with host access. I used A.
-- Q1 of the quality report is open: change REQ-08 to "the 2 proxy ports", or accept the deviation.
+- No demo observation exists for any scenario. An ACCEPTED verdict after a fix of F-01 still needs a run or a person with host access.
+- Live QE tests ran on `d2f13e2`. QE reports that only `tests/deploy/` and `docs/` changed up to `e827aab`. I did not check this.
+- The code repo branch `main` has only the initial commit. A deploy from `main` does not give this app.
 - A rollback to a commit before T-09 fails on a host with moved ports.
-- Backup, restart and certificate scenarios have no demo evidence.
+- How to close REQ-08 is Q1 of the quality report. This report does not decide it.
+
+### Q1. Who runs the demo scenarios on the deployed app?
+Why it matters: The harness blocks `localhost` for this role, so the demo step cannot see the app.
+
+| Option | Result | Cost |
+|---|---|---|
+| A. Keep REWORK. A person runs the main scenarios on the host | Acceptance rests on an observation | Manual work on the host and from 1 other host |
+| B. Allow `localhost:7556` and `localhost:8556` for the demo role, then run the demo again | The agent observes the HTTP scenarios | A policy change. Host commands and other-host checks stay manual |
+| C. Accept DevOps and QE evidence as demo evidence | No more runs | The demo is no longer an independent check |
+
+Default used: A
+Why the default: It needs no policy change and claims nothing that nobody in this step saw.
+Reviewer action: choose A, B or C
