@@ -1,11 +1,11 @@
 ---
 artifact: adr-log
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  plan.md: 553e8a02a9dc51cc1be9bbf92e2554ab93b52e45
+  plan.md: e4ff5b285bc008a64d9ea2152b5e7caad322e442
 decisions: {}
 template: adr-log
 section_lines:
@@ -18,9 +18,8 @@ no_na:
 # ADR log: Foundation: deployment base
 
 ## Summary
-This PBI created 2 ADRs: ADR-03 (internal network, H-01) and ADR-04 (app base image, H-02). Both handoffs are done.
-This run: the plan moves the deploy to rootless Podman (T-16 to T-21, PR #112). ADR-03 and ADR-04 get Podman consequences. No decision changes.
-No ADR is superseded. ADR-01 already records Podman (PR #112). ADR-02 needs no change.
+This run created ADR-05 for H-03 and updated ADR-03. `proxy` keeps the real client address with the slirp4netns port handler and reaches `app` on a Unix socket (D-14).
+Earlier runs created ADR-03 (H-01) and ADR-04 (H-02). `app` and `backup` stay on the internal network `backend`. No ADR is superseded.
 
 ## ADRs
 One row for each request of the TL (`handoffs.md`) and each decision you made on your own. The ADR files are in `specs/_project/adr/`. If no ADR is needed, write `N/A: no ADR is needed, because <reason>.`
@@ -37,8 +36,14 @@ One row for each request of the TL (`handoffs.md`) and each decision you made on
 | SA (plan Podman move, T-16 to T-21) | ADR-03 | updated | Defaults 8080 and 8443. Rule tested on rootless Podman. Option B needs root. A public name needs a root forward from 80 and 443 (REQ-08, REQ-21) |
 | SA (plan Podman move, T-16 to T-21) | ADR-04 | updated | Same base image on Podman. Use the full image name, so a short-name prompt cannot stop the build (REQ-20) |
 | SA (plan Podman move, Q5) | N/A | none | N/A: no ADR is needed, because the Q5 cutover is a one-time host step, not a lasting design decision (REQ-06) |
+| H-03 | ADR-05 | created | `proxy` uses `slirp4netns:port_handler=slirp4netns`, so the rate limit sees each client. `app` listens on a Unix socket in volume `run` (D-14, REQ-08, REQ-21) |
+| H-03 | ADR-03 | updated | `proxy` leaves `edge` and `backend`. `edge` is removed. The rule for `app` and `backup` stays (REQ-21) |
 
 ## Risks
+- ADR-05: the Compose provider sends `network_mode` through the Podman socket. If Podman 4.9 rejects the slirp4netns option there, T-22 fails. The fallback is pasta (option B), which needs the `passt` package.
+- ADR-05: T-22 must also change the start file of `app` and `config.js` for `APP_SOCKET`. The plan file list of T-22 permits files that the ADR names.
+- ADR-05: the slirp4netns port handler is slower. The p95 load test of P-01 must go through `proxy`.
+- The architecture Physical view and `sa-physical` still show `edge`. A person or the next architecture update must change them.
 - ADR-03 does not block `proxy`. With a public DNS name, Caddy calls the ACME server. A later PBI with a real domain must check REQ-21 again.
 - A public name needs 80 and 443. Rootless Podman cannot publish them, so a person must add a root port forward. That forward must reach only `proxy`.
 - ADR-04 asks for the full image name. No task in the plan names it. The Developer can add it in T-18, or the TL can add a task.
