@@ -1,16 +1,16 @@
 ---
 artifact: plan
 pbi: 62
-status: stale
+status: approved
 harness_version: 1.23.0
 template_version: 1.1.0
 upstream:
-  requirements.md: 32714175a5b6e02a7988cac1c3b4096b48e8ab5d
-  project:architecture.md: 0cc7ec28a5a487bb05608935f6cfeaa32afdb609
+  requirements.md: aa5071445184e35c50d66658637ad79fad868ea1
+  project:architecture.md: 1df60e723a2ec31a71aae32dfc6600cf3b1c2193
 decisions:
   Q1: A (default)
   Q2: A (default)
-  Q3: A (default)
+  Q3: B
   Q4: A (default)
 template: plan
 section_lines:
@@ -41,9 +41,9 @@ no_na:
 The detailed design of this PBI and its tasks. It follows `project:architecture.md` (environments, hosting, configuration and secrets). Say only what differs from it.
 
 ## Summary
-Add the Compose project `shoplite`, the deploy and smoke commands, the daily backup and the thin page `/foundation` in 8 tasks (T-01..T-08).
-Critical path: T-04 → T-05 → T-06 → T-08 (4 PRs). T-01, T-02, T-03 and T-04 can start in parallel.
-Rework round 1 adds T-09 to T-11, so that the host can move the 2 proxy ports (F-01, Q3). Round 2 adds T-12 (smoke product list). Round 3 adds T-13 and T-14 (proof for REQ-20 and REQ-21).
+Add the Compose project `shoplite`, the deploy and smoke commands, the daily backup and the thin page `/foundation` in 15 tasks. T-01 to T-14 are merged.
+REQ-08 now permits moved proxy ports, so F-01 needs no change to the runtime code.
+The only new task is T-15: a REQ-08 check that a person can run from another host. The critical path is T-15 (1 PR).
 
 ## Design
 - Use the Physical view as it is: one host, environment `demo`, Compose project `shoplite`, files in `src/deploy/` (ADR-01, D-06).
@@ -74,7 +74,7 @@ Differences from the project architecture:
 | `src/deploy/smoke.js` | new | `node src/deploy/smoke.js`. Env `SMOKE_BASE_URL` (default `https://localhost`). Prints `PASS <name>` or `FAIL <name>: <reason>` |
 
 Compose details:
-- `proxy`: ports `80:80` and `443:443`, `APP_UPSTREAM=app:3000`, `SITE_ADDRESS=${SITE_ADDRESS:-localhost}`, volume `caddy_data`. Networks `edge` and `backend`.
+- `proxy`: ports `${HTTP_PORT:-80}:80` and `${HTTPS_PORT:-443}:${HTTPS_PORT:-443}`, `PUBLIC_HTTPS_PORT=${HTTPS_PORT:-443}`, `APP_UPSTREAM=app:3000`, `SITE_ADDRESS=${SITE_ADDRESS:-localhost}`, volume `caddy_data`. Networks `edge` and `backend`.
 - `app`: no `ports`. `DB_PATH=/data/catalog.db`. Health check with `node -e` and `fetch` on `http://127.0.0.1:3000/health`, interval 5 s, timeout 1 s, retries 3, start period 10 s. Network `backend` only.
 - `backup`: volumes `data` and `backups`. Network `backend` only.
 - All services: `restart: unless-stopped`, log driver `json-file` with `max-size: 10m` and `max-file: 3`.
@@ -109,7 +109,7 @@ Deploy (`sh src/deploy/deploy.sh`), with `set -eu` (REQ-03):
 Smoke (`node src/deploy/smoke.js`) (REQ-11 to REQ-15):
 1. Run the checks in order. Each request has a timeout of 5 s. The full run has a limit of 30 s.
 2. `health`: `GET /health` is 200 with `status` `ok`. `products`: `GET /api/products` has 1 or more items.
-3. `cart page`: `GET /cart` is 200. `redirect`: `GET http://<host>/` is 301 or 308 to `https://<host>/`.
+3. `cart page`: `GET /cart` is 200. `redirect`: `GET http://<host>:<HTTP port>/` is 301 or 308 to `https://<host>:<HTTPS port>/`. The ports come from the environment, then the host file, then 80 and 443.
 4. `thin page`: `GET /foundation` is 200, has "ShopLite", has 1 link to `/products`, and has no "checkout", "payment" or "order" text.
 5. TLS: `rejectUnauthorized` is `false` only when the host name is exactly `localhost` (REQ-15).
 6. Print one line for each check. Exit 1 if 1 or more checks failed. A check that throws is a failed check.
@@ -120,6 +120,13 @@ Backup (REQ-18, REQ-19):
 3. Open the copy. Delete order rows if the table exists. Run `VACUUM`. Rename the copy.
 4. Delete all copies except the newest `BACKUP_KEEP`. On an error, log the message with no data and try again at the next hour.
 
+Port check from another host (T-15, REQ-08). It needs no Docker, no deploy and no host file:
+1. Read `SHOPLITE_HOST`, `HTTP_PORT` and `HTTPS_PORT`. Fail if one is missing. Never use 80 or 443 as a fallback: another service can answer there.
+2. Connect to the 2 ports. Each connection must be accepted.
+3. Connect to port 3000. It must be refused. A timeout or another error is a failure.
+4. Print one result for each port. Exit 1 if 1 or more results are wrong.
+5. TC-56 on the `demo` host still proves that only `proxy` publishes, and only these 2 ports.
+
 Restart (REQ-09): Docker starts an exited process again by `restart: unless-stopped`. `docker compose stop` is the only stop that it keeps.
 
 ## Threats
@@ -128,7 +135,7 @@ Only the threats that this PBI adds. Project threats TH-01 to TH-15 stay. Local 
 | ID | Threat | STRIDE | Control | ASVS |
 |---|---|---|---|---|
 | TH-16 | The smoke command trusts a fake certificate for a real host name | Spoofing | Skip the certificate check only for the host name `localhost`. Test both cases (REQ-15) | v5.0.0-12.3.2 |
-| TH-17 | A client reaches the app port and bypasses TLS and the rate limit | Spoofing | Only `proxy` publishes ports. `app` has no `ports` entry. Static test of `compose.yaml` (REQ-08) | v5.0.0-12.2.1 |
+| TH-17 | A client reaches the app port and bypasses TLS and the rate limit | Spoofing | Only `proxy` publishes ports: 1 HTTP and 1 HTTPS. `app` has no `ports` entry. Static test of `compose.yaml`, TC-56 and the T-15 check (REQ-08) | v5.0.0-12.2.1 |
 | TH-18 | The image holds `.git`, `.env`, a database file or the tests | Information disclosure | Ignore file excludes them. A test reads the file list of the image (REQ-20) | v5.0.0-13.4.1 |
 | TH-19 | A backup copy keeps order rows or their free pages | Information disclosure | Delete order rows, then `VACUUM` the copy. Keep 7 copies (REQ-18, REQ-19) | v5.0.0-14.2.7 |
 | TH-20 | A flaw in a container sends data to an outside host | Information disclosure | `app` and `backup` only on the internal network `backend` (REQ-21) | v5.0.0-13.2.4 |
@@ -145,7 +152,7 @@ Only the threats that this PBI adds. Project threats TH-01 to TH-15 stay. Local 
 | Compatibility | Latest 2 versions of 4 browsers, 360 px | Plain HTML with the existing `styles.css` and a viewport tag. No script |
 | Interaction capability | 2 commands. Failed check names. No scroll at 360 px | `deploy.sh` and `smoke.js`. One `FAIL <name>` line for each check |
 | Reliability | 99.0% each month. App back in 60 s or less | `restart: unless-stopped`, health check, `--wait`, log rotation |
-| Security | ASVS L1, HTTPS redirect, ports 80 and 443 only, 0 secrets | TH-16 to TH-24. No secret in the design. Internal network for `app` |
+| Security | ASVS L1, HTTPS redirect, only the 2 ports of `proxy` open, 0 secrets | TH-16 to TH-24. No secret in the design. Internal network for `app` |
 | Maintainability | 1 function for each new check. 0 packages in `smoke.js` | Check list in `smoke.js`. Built-in modules `node:https` and `node:http` only |
 | Flexibility | Rollback is 1 deploy, 10 min or less | Data in a named volume. Seed with `--if-empty`. Images tagged with the commit |
 | Safety | N/A: sample shop with made-up data | N/A: no safety risk |
@@ -175,6 +182,7 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-12 | Rework F-01: the `products` check of `smoke.js` reads the list from `products`, as `GET /api/products` returns it. The fake shop uses the same field. Regression test: the check passes against the real `createApp` with 1 product. It fails before the fix. Files: `src/deploy/smoke.js`, `tests/smoke/smoke.test.js` | REQ-02, REQ-11 | T-11 | S |
 | T-13 | Rework F-02: TC-64 fails when `gitleaks` is missing or a scan cannot run. It scans the repo history, the service logs, `/app` of the app image and `/etc/caddy` of the proxy image. Regression test with a fake command runner, no Docker: a missing `gitleaks` fails, and a finding in an image folder fails. Both fail before the fix. Files: `tests/deploy/secret-scan.js`, `tests/deploy/secret-scan.test.js`, `tests/deploy/e2e.test.js` | REQ-20 | T-12 | S |
 | T-14 | Rework F-03: TC-66 starts smoke with async `spawn`, so that the sampler runs during the smoke run. It samples `app`, `backup` and `proxy`, takes 1 more sample after smoke ends, and fails if a service has 0 good samples. Regression test with a real child process and a fake sampler, no Docker: an outside address that shows only while the child runs for `proxy` is reported. It fails before the fix. Files: `tests/deploy/outbound.js`, `tests/deploy/outbound.test.js`, `tests/deploy/e2e.test.js` | REQ-21 | T-13 | S |
+| T-15 | REQ-08 check from another host, as in Behaviour. Remove the "deviation from REQ-08" message from TC-56. README gives the command. Regression test with local TCP servers, no Docker: missing port variables fail, and an open app port fails. It fails before the change. Files: `tests/deploy/remote-ports.js`, `tests/deploy/remote-ports.test.js`, `tests/deploy/e2e.test.js`, `README.md` | REQ-08 | T-14 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -187,6 +195,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 6. T-11 (after T-09 and T-10). Then do the person steps in Rework, deploy and run the demo
 7. Rework round 2: T-12. Then do the person steps in Round 2, deploy and run the demo
 8. Rework round 3: T-13, then T-14 (both change `e2e.test.js`). Then do the person steps in Round 3 and run the demo
+9. After the REQ-08 change: T-15. Then a person runs its check from another host. QE, DevOps and the demo run again on the new requirements
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
@@ -200,7 +209,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 - [ ] T-08: one deploy and one smoke run on the `demo` host end with code 0.
 - [ ] T-11: `SHOPLITE_E2E=1 npm run test:deploy` passes on the `demo` host with the moved ports.
 - [ ] T-12: after the deploy on the `demo` host, the smoke command prints 5 `PASS` lines and exits 0.
-- [ ] T-13, T-14: TC-64 and TC-66 run and pass on the `demo` host with `SHOPLITE_E2E=1`. A skip is not a pass.
+- [ ] T-13, T-14: TC-64 and TC-66 run and pass on the `demo` host with `SHOPLITE_E2E=1`. A skip is not a pass. T-15: its check passes from another host against the `demo` ports.
 
 ## Risks
 | Risk | Effect | Mitigation |
@@ -212,9 +221,9 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 | A volume from an earlier run has files owned by `root` | `app` cannot write `catalog.db` | T-03 sets `/data` owner. T-08 tests a deploy on a clean host and a second deploy |
 | The `example.org` check needs a name that points to the host | REQ-15 test is wrong | Use the `servername` and `lookup` options of `node:https` to send `example.org` to `127.0.0.1` |
 | A public host name with moved ports gets no trusted certificate | Browsers reject the site | Move the ports only with `localhost`. Keep 80 and 443 for a public name |
-| The end-to-end tests never ran on a host | A test can fail for a cause other than F-01 | Run them after T-11. The next demo records each new finding |
+| The host firewall blocks the moved ports, or drops port 3000 with no answer | The T-15 check fails from another host | A person opens the 2 ports. The output names the port and the error code, so the person can see the cause |
 | The SA chooses another option in H-01 or H-02 | T-03 and T-05 change | Both are 1 file each. Start T-03 and T-05 after the ADRs merge if possible |
-| The deploy step starts before a person writes `demo.env` | F-01 occurs again | Do the Round 2 person steps before the deploy step starts |
+| The deploy step starts before a person writes `demo.env` | `proxy` tries 80 and 443, which another container holds | Do the Round 2 person steps before the deploy step starts |
 | TC-66 samples TCP sockets each 0.5 s or slower | It can miss a very short connection or UDP traffic | Take a sample after smoke ends, when closed sockets are often in `TIME_WAIT`. The demo states this limit |
 
 ## Open questions
@@ -244,7 +253,7 @@ Why the default: The DevOps step deploys a clean merged branch, so A has no cost
 Reviewer action: choose A or B
 
 ### Q3. Which ports does REQ-08 permit when the `demo` host moves the proxy ports?
-Why it matters: REQ-08, the Security target and the Physical view name ports 80 and 443. The reviewer chose other ports (`deployment.md` Q1: B).
+Why it matters: REQ-08, the Security target and the Physical view named only ports 80 and 443. The reviewer chose other ports (`deployment.md` Q1: B). PR #104 then decided B.
 
 | Option | Result | Cost |
 |---|---|---|
@@ -252,9 +261,9 @@ Why it matters: REQ-08, the Security target and the Physical view name ports 80 
 | B. As A, and a person first changes REQ-08 to "the 2 proxy ports" | The demo checks a true requirement | A requirements change and an architecture update before the demo |
 | C. A person frees ports 80 and 443. Skip T-09 to T-11 | No change to code or requirements | The other service on the host must stop or move |
 
-Default used: A
-Why the default: It follows the reviewer choice and keeps the intent of REQ-08: only `proxy` is a public entry point.
-Reviewer action: choose A, B or C
+Default used: B
+Why the default: A person merged the REQ-08 change in PR #104. The architecture has the same rule.
+Reviewer action: B
 
 ### Q4. Does round 2 also fix the major test defects D-03 and D-04 of the quality report?
 Why it matters: TC-64 and TC-66 cannot prove REQ-20 and REQ-21. The open finding F-01 does not name them.
