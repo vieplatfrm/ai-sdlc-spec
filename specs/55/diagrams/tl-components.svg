@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: a290043abb66e526a39042c78c454c95fcbeaca133f6a9778288ef6f08e3c78b -->
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1060" height="470" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#1e1e1e">Components of PBI 55: checkout and place order</text>
+<rect x="20" y="90" width="170" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="105.0" y="120" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Browser</text>
+<text x="105.0" y="142" font-size="13" text-anchor="middle" fill="#1e1e1e">localStorage cart</text>
+<rect x="260" y="90" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="360.0" y="120" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout-page.mjs</text>
+<text x="360.0" y="142" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-08)</text>
+<rect x="260" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="360.0" y="250" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/router.js</text>
+<text x="360.0" y="272" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-06, T-07)</text>
+<rect x="540" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640.0" y="250" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/service.js</text>
+<text x="640.0" y="272" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-04, T-06)</text>
+<rect x="540" y="90" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640.0" y="120" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/input.js</text>
+<text x="640.0" y="142" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-02)</text>
+<rect x="540" y="350" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640.0" y="380" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/orders.js</text>
+<text x="640.0" y="402" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-03)</text>
+<rect x="820" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920.0" y="250" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/cleanup.js</text>
+<text x="920.0" y="272" font-size="13" text-anchor="middle" fill="#1e1e1e">new (T-05)</text>
+<rect x="820" y="350" width="200" height="70" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920.0" y="380" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">SQLite file</text>
+<text x="920.0" y="402" font-size="13" text-anchor="middle" fill="#1e1e1e">orders, order_lines (T-01)</text>
+<rect x="820" y="90" width="200" height="70" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920.0" y="120" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e">catalog repository</text>
+<text x="920.0" y="142" font-size="13" text-anchor="middle" fill="#1e1e1e">exists: stock, price</text>
+<line x1="190" y1="125.0" x2="260" y2="125.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="231.0" y="119.0" font-size="13" fill="#1e1e1e">cart</text>
+<line x1="360.0" y1="160" x2="360.0" y2="220" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="366.0" y="184.0" font-size="13" fill="#1e1e1e">POST</text>
+<line x1="460" y1="255.0" x2="540" y2="255.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<line x1="640.0" y1="220" x2="640.0" y2="160" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="646.0" y="184.0" font-size="13" fill="#1e1e1e">check</text>
+<line x1="640.0" y1="290" x2="640.0" y2="350" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="646.0" y="314.0" font-size="13" fill="#1e1e1e">place</text>
+<line x1="740" y1="385.0" x2="820" y2="385.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="786.0" y="379.0" font-size="13" fill="#1e1e1e">1 transaction</text>
+<line x1="640.0" y1="220" x2="920.0" y2="160" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="786.0" y="184.0" font-size="13" fill="#1e1e1e">read</text>
+<line x1="920.0" y1="290" x2="920.0" y2="350" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="926.0" y="314.0" font-size="13" fill="#1e1e1e">delete</text>
+</svg>
