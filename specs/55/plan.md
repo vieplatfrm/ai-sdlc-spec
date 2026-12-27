@@ -137,6 +137,7 @@ One task gives one PR. Each task lists the REQ tags it covers.
 | T-07 | Place route: `POST /checkout/orders`, status codes, field errors, confirmation view, generic 503. Features | REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15 | T-06 | M |
 | T-08 | Page script `checkout-page.mjs`: read the store, make the token, send forms, keep values, clear the cart on success. Link from the cart page. Browser and axe tests | REQ-13, REQ-14, REQ-17 | T-07 | M |
 | T-09 | Evidence: smoke check for `/checkout`, proxy rate limit test for `/checkout`, 100 competing placements, load test at 50 requests/s with 10,000 products | REQ-10, REQ-17 | T-05, T-08 | S |
+| T-10 | Fix F-01: `checkout-page.mjs` sends `seenTotal`, the total of the last review, in the `POST /checkout/orders` body. On 409 "Prices changed" it shows the message and the new total, keeps the cart and the form values. Regression test: a browser scenario in `tests/features/checkout/browser.feature` that changes a price between review and place and expects "Prices changed. Review your cart". It fails before the fix. A unit test of the request body checks that `seenTotal` is present. Files: `src/public/checkout-page.mjs`, `src/checkout/views.js` (a total in the page, if missing), `tests/features/checkout/browser.feature`, `tests/unit/checkout-page.test.js` | REQ-12 | T-08 | S |
 
 Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines or fewer and 10 files or fewer.
 
@@ -148,6 +149,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 5. T-07
 6. T-08
 7. T-09
+8. T-10 (rework round 1, needs only T-08; it can run before or after T-09)
 
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
@@ -159,6 +161,7 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 - [ ] `npm audit` shows 0 high or critical findings.
 - [ ] Pages: the axe check shows 0 WCAG 2.2 AA errors (T-06, T-08).
 - [ ] T-09: 0 orders with stock below 0 in 100 competing placements, and p95 500 ms or less.
+- [ ] T-10: the regression test fails before the fix and passes after it. The browser shows "Prices changed. Review your cart" when a price changes after the review.
 
 ## Risks
 | Risk | Effect | Mitigation |
@@ -173,3 +176,8 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 
 ## Open questions
 None
+
+## Rework
+### Round 1 (demo cf70cee)
+- F-01 (bug, REQ-12): fixed by T-10. Cause: the server checks `seenTotal`, but `checkout-page.mjs` never sends it (T-08 and T-07 tests used the service, not the browser path).
+- Person action on the host (no task, not a finding): requirements and deployment Q1 default A applies. To set `CLEANUP_INTERVAL_MIN`, a person adds the name to the `app` environment in `src/deploy/compose.yaml`. Stock of product 3 is 0 on the demo host. Reset the demo data before the next demo.
