@@ -1,11 +1,11 @@
 ---
 artifact: deployment
 pbi: 55
-status: stale
+status: approved
 harness_version: 1.24.0
 template_version: 1.1.0
 upstream:
-  quality-report.md: ddd81c2be3137c0fc49b548d7a361c7a1a4ae4d0
+  quality-report.md: d16e104398cda6f54636254faa7975372e09de83
   project:architecture.md: d1141a6e9d1e9f026c2a8f4839b789c7378dbcbc
 decisions:
   Q1: A (default)
@@ -22,7 +22,7 @@ no_na:
 # Deployment: Checkout and place order
 
 ## Summary
-I deployed commit bb56627 (PBI #55 and the merged code) to the demo host with Podman Compose.
+I deployed commit 4b61997 (PBI #55, tasks T-01 to T-10) to the demo host with Podman Compose.
 The deploy command and all 6 smoke checks passed. One optional request is declined: the default value applies.
 
 ## Result
@@ -33,15 +33,15 @@ DEPLOYED
 |---|---|
 | Name | demo (rootless Podman, project `shoplite`) |
 | URL | https://localhost:8443 |
-| Version | bb56627115de17fcb20f0baf4158572c155d9fdd |
-| Deployed at | 2026-12-27T17:04Z |
+| Version | 4b61997caa7866dd2dedd6de8fb79d19d0b7fae8 |
+| Deployed at | 2026-12-27T17:41Z |
 
 ## Deployment requests
 | ID | Kind | Name | Status | Evidence |
 |---|---|---|---|---|
 | T-01.1 | config | CLEANUP_INTERVAL_MIN | declined | Optional. `compose.yaml` does not pass this name to the app container, so I cannot set it. The default of 60 minutes applies. To change it, a person must add the name to the `app` environment in `src/deploy/compose.yaml`. |
 
-Tasks T-02 to T-09 have no deployment request. The database tables are created by the app code (T-01). No migration step ran.
+Tasks T-02 to T-10 have no deployment request. The database tables are created by the app code (T-01). No migration step ran.
 
 ## Smoke
 | Check | Result | Evidence |
