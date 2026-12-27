@@ -1,11 +1,11 @@
 ---
 artifact: adr-log
 pbi: 55
-status: stale
+status: approved
 harness_version: 1.24.0
 template_version: 1.1.0
 upstream:
-  plan.md: 5c951388954f8dc425638636de9dd1e66b6c0bb5
+  plan.md: 9477bb6fa15cca8f5efabc9d0eeece9323071bfb
 decisions: {}
 template: adr-log
 section_lines:
@@ -19,7 +19,7 @@ no_na:
 
 ## Summary
 This PBI created 3 ADRs (ADR-06, ADR-07, ADR-08), one for each request of the TL. No existing ADR is updated or superseded.
-ADR-08 changes one line of the architecture Process view: the cleanup runs each hour, not each day.
+Rework round 1 (T-10, fix F-01) needs no ADR. ADR-08 changes one line of the architecture Process view: the cleanup runs each hour.
 
 ## ADRs
 One row for each request of the TL (`handoffs.md`) and each decision you made on your own. The ADR files are in `specs/_project/adr/`. If no ADR is needed, write `N/A: no ADR is needed, because <reason>.`
@@ -29,6 +29,7 @@ One row for each request of the TL (`handoffs.md`) and each decision you made on
 | H-01 | ADR-06 | created | Tables `orders` and `order_lines`, integer minor units, epoch seconds, `payment_state` TEXT with CHECK |
 | H-02 | ADR-07 | created | Client-made 128-bit token, UNIQUE index, lookup in one immediate transaction. P-02 uses the same pattern |
 | H-03 | ADR-08 | created | Cleanup in `app` at start and each `CLEANUP_INTERVAL_MIN` minutes (default 60) |
+| T-10 (rework, no handoff) | N/A | none | N/A: no ADR is needed, because T-10 only makes the page script send `seenTotal`, as the merged plan already specifies (REQ-12, TH-03) |
 
 ## Risks
 | Risk | Effect | Mitigation |
