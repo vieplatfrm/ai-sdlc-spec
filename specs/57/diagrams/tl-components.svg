@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: 2ae199310549b74dc3dbc8fdb61328c4fdd5521d83769a214030696283b2a4d5 -->
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="1060" height="470" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#1e1e1e">Components of PBI 57: view an order</text>
+<rect x="20" y="90" width="200" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="120" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Browser</text>
+<text x="120" y="142" font-size="12" text-anchor="middle" fill="#1e1e1e">opens /orders/&lt;reference&gt;</text>
+<rect x="260" y="90" width="200" height="70" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="360" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Caddy proxy</text>
+<text x="360" y="142" font-size="12" text-anchor="middle" fill="#1e1e1e">exists: TLS, rate limit</text>
+<rect x="540" y="90" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">orders/router.js</text>
+<text x="640" y="142" font-size="12" text-anchor="middle" fill="#1e1e1e">new (T-05)</text>
+<rect x="820" y="90" width="200" height="70" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">checkout/views.js</text>
+<text x="920" y="142" font-size="12" text-anchor="middle" fill="#1e1e1e">change: link (T-06)</text>
+<rect x="260" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="360" y="250" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">orders/views.js</text>
+<text x="360" y="272" font-size="12" text-anchor="middle" fill="#1e1e1e">new (T-04)</text>
+<rect x="540" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640" y="250" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">orders/service.js</text>
+<text x="640" y="272" font-size="12" text-anchor="middle" fill="#1e1e1e">new (T-03)</text>
+<rect x="820" y="220" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920" y="250" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">reference.js, money.js</text>
+<text x="920" y="272" font-size="12" text-anchor="middle" fill="#1e1e1e">new (T-01)</text>
+<rect x="20" y="350" width="200" height="70" rx="8" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="120" y="380" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">deploy/smoke.js</text>
+<text x="120" y="402" font-size="12" text-anchor="middle" fill="#1e1e1e">change: 404 check (T-06)</text>
+<rect x="540" y="350" width="200" height="70" rx="8" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="640" y="380" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">orders/repository.js</text>
+<text x="640" y="402" font-size="12" text-anchor="middle" fill="#1e1e1e">new (T-02)</text>
+<rect x="820" y="350" width="200" height="70" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920" y="380" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">SQLite file</text>
+<text x="920" y="402" font-size="12" text-anchor="middle" fill="#1e1e1e">orders, order_lines (P-01)</text>
+<line x1="190" y1="125" x2="260" y2="125" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<line x1="460" y1="125" x2="540" y2="125" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="480.0" y="117.0" font-size="12" fill="#1e1e1e">GET</text>
+<line x1="640" y1="160" x2="640" y2="220" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="646.0" y="202.0" font-size="12" fill="#1e1e1e">view</text>
+<line x1="540" y1="255" x2="460" y2="255" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="480.0" y="247.0" font-size="12" fill="#1e1e1e">render</text>
+<line x1="740" y1="255" x2="820" y2="255" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="760.0" y="247.0" font-size="12" fill="#1e1e1e">check, format</text>
+<line x1="640" y1="290" x2="640" y2="350" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="646.0" y="332.0" font-size="12" fill="#1e1e1e">read</text>
+<line x1="740" y1="385" x2="820" y2="385" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="760.0" y="377.0" font-size="12" fill="#1e1e1e">SELECT</text>
+<text x="20" y="440" font-size="12" fill="#1e1e1e">Green: new. Orange: change. Grey: exists. The page reads only; it never writes.</text></svg>
