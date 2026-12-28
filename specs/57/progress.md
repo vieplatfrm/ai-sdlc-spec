@@ -2,7 +2,7 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 57`. Do not edit it.
 
-Current step: DevOps (in review)
+Current step: BA demo (in review)
 Workflow: sdlc
 
 | Step | State | PR | Artifact | Note |
@@ -19,5 +19,5 @@ Workflow: sdlc
 | Dev T-06 | done | #102 merged | - | - |
 | Dev T-07 | done | #103 merged | - | - |
 | QE-2 | done | #151 merged | specs/57/quality-report.md | - |
-| DevOps | in review | this PR | - | - |
-| BA demo | waiting | - | - | E1 missing: deployment.md |
+| DevOps | done | #152 merged | specs/57/deployment.md | - |
+| BA demo | in review | this PR | - | - |
