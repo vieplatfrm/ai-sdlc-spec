@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="Helvetica, Arial, sans-serif">
+<!-- source-sha256: aff6ab58b4e04d93cce07d78dbb516be31708c8fb3ce9aa0f03a9a59c39ea1f0 -->
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#1e1e1e">Components of PBI 56: pay with test payment</text>
+<rect x="20" y="90" width="200" height="70" rx="8" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="120.0" y="116" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">browser</text>
+<text x="120.0" y="138" font-size="12" text-anchor="middle" fill="#1e1e1e">pay-page.mjs</text>
+<rect x="300" y="90" width="230" height="90" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="415.0" y="116" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">src/payment/router.js</text>
+<text x="415.0" y="138" font-size="12" text-anchor="middle" fill="#1e1e1e">GET and POST /pay/:reference</text>
+<text x="415.0" y="160" font-size="12" text-anchor="middle" fill="#1e1e1e">headers, 405, JSON only</text>
+<rect x="620" y="90" width="230" height="90" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="735.0" y="116" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">src/payment/service.js</text>
+<text x="735.0" y="138" font-size="12" text-anchor="middle" fill="#1e1e1e">viewPayment, pay</text>
+<text x="735.0" y="160" font-size="12" text-anchor="middle" fill="#1e1e1e">no HTTP code</text>
+<rect x="300" y="250" width="230" height="80" rx="8" fill="#e7f5ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="415.0" y="276" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">src/payment/views.js</text>
+<text x="415.0" y="298" font-size="12" text-anchor="middle" fill="#1e1e1e">pay page, result, errors</text>
+<rect x="620" y="250" width="230" height="90" rx="8" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="735.0" y="276" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">src/payment/store.js</text>
+<text x="735.0" y="298" font-size="12" text-anchor="middle" fill="#1e1e1e">payOrder: one transaction</text>
+<text x="735.0" y="320" font-size="12" text-anchor="middle" fill="#1e1e1e">unpaid to paid</text>
+<rect x="300" y="380" width="230" height="70" rx="8" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="415.0" y="406" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">src/orders/repository.js</text>
+<text x="415.0" y="428" font-size="12" text-anchor="middle" fill="#1e1e1e">readOrderByReference (exists)</text>
+<rect x="620" y="400" width="230" height="70" rx="8" fill="#ffe8cc" stroke="#1e1e1e" stroke-width="2"/>
+<text x="735.0" y="426" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e">SQLite</text>
+<text x="735.0" y="448" font-size="12" text-anchor="middle" fill="#1e1e1e">orders, payments (new)</text>
+<line x1="220" y1="125.0" x2="300" y2="135.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="260.0" y="124.0" font-size="12" text-anchor="middle" fill="#1e1e1e">fetch JSON</text>
+<line x1="530" y1="135.0" x2="620" y2="135.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<line x1="415.0" y1="180" x2="415.0" y2="250" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<line x1="735.0" y1="180" x2="735.0" y2="250" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<line x1="620" y1="135.0" x2="530" y2="415.0" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="575.0" y="269.0" font-size="12" text-anchor="middle" fill="#1e1e1e">read</text>
+<line x1="735.0" y1="340" x2="735.0" y2="400" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text x="735.0" y="364.0" font-size="12" text-anchor="middle" fill="#1e1e1e">write</text>
+</svg>
