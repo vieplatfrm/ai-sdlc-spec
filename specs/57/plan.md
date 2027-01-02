@@ -7,7 +7,8 @@ template_version: 1.1.0
 upstream:
   requirements.md: 5532b600bb98ef7ce76ffffa728d87099497c5fd
   project:architecture.md: d1141a6e9d1e9f026c2a8f4839b789c7378dbcbc
-decisions: {}
+decisions:
+  Q1: B (default)
 template: plan
 section_lines:
   Design: 40
@@ -146,6 +147,8 @@ Size: S = 1 or 2 commits, M = 3 or 4 commits. Each commit has 300 changed lines 
 
 PBI 55 (P-01) must be merged and deployed before T-02. This PBI needs its tables.
 
+Rework round 1 adds no task. F-01 is a new requirement and needs a person.
+
 ## Definition of Done
 - [ ] Code and tests merged into `develop` through one PR.
 - [ ] Every linked scenario passes. A scenario of a REQ in many tasks passes when the last of these tasks merges.
@@ -168,4 +171,20 @@ PBI 55 (P-01) must be merged and deployed before T-02. This PBI needs its tables
 | Money for a currency with another minor unit | Wrong decimals | The shop uses EUR only. `formatMinor` has a test for 2 decimals and throws for a currency it does not know |
 
 ## Open questions
-None
+### Q1. Who adds a requirement for whole words in the table header at 360 px (F-01)?
+Why it matters: F-01 is a new need. No REQ covers it, so no task can fix it.
+
+| Option | Result | Cost |
+|---|---|---|
+| A. Add a REQ to PBI 57 | One small CSS task in a next round | Reopens the requirements |
+| B. Open a new PBI | PBI 57 closes. The need has an owner | A new PBI |
+| C. Accept and close F-01 | No change | The header still wraps inside the word |
+
+Default used: B
+Why the default: The page is usable and the finding is minor. A new PBI keeps PBI 57 closed.
+Reviewer action: choose A, B or C
+
+## Rework
+
+### Round 1 (demo 3d6e887)
+- F-01: needs a person. The finding is of kind `requirement`. The header "Quantity" breaks inside the word at 360 px. No REQ asks that words stay whole. A person must add a new requirement, for example in PBI 57 or a new PBI. The page is still usable (severity minor). No task is planned here.

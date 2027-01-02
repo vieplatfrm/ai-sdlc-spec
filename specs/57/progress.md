@@ -2,13 +2,13 @@
 
 The harness writes this file with each spec PR. It shows the state when that PR opened. For the live state run `harness status --pbi 57`. Do not edit it.
 
-Current step: BA demo (in review)
+Current step: TL (in review)
 Workflow: sdlc
 
 | Step | State | PR | Artifact | Note |
 |---|---|---|---|---|
 | BA | done | #147 merged | specs/57/requirements.md | - |
-| TL | done | #148 merged | specs/57/plan.md | - |
+| TL | in review | this PR | specs/57/plan.md | - |
 | SA | done | #149 merged | specs/57/adr-log.md | - |
 | QE-1 | done | #150 merged | specs/57/test-spec.md | - |
 | Dev T-01 | done | #97 merged | - | - |
@@ -20,4 +20,4 @@ Workflow: sdlc
 | Dev T-07 | done | #103 merged | - | - |
 | QE-2 | done | #151 merged | specs/57/quality-report.md | - |
 | DevOps | done | #152 merged | specs/57/deployment.md | - |
-| BA demo | in review | this PR | - | - |
+| BA demo | done | #153 merged | specs/57/demo.md | - |
